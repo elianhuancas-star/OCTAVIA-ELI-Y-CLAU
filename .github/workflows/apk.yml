@@ -1,7 +1,7 @@
 # Construye el APK de Android en la nube de GitHub (no hace falta Android Studio).
-# Se ejecuta solo al cambiar esta configuración, o a mano: GitHub → Actions → «APK de Android» → Run workflow.
+# Se ejecuta solo cada vez que cambia la app, o a mano: GitHub → Actions → «APK de Android» → Run workflow.
 # Al terminar, el APK queda en la web: https://octavia-eli-y-clau.vercel.app/descargas/octavia.apk
-# (y también en «Artifacts» de la ejecución).
+# y descargas/version.json avisa a las apps instaladas que hay una versión nueva.
 name: APK de Android
 
 on:
@@ -9,10 +9,20 @@ on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
+      - 'config.js'
+      - 'biblioteca/repertorio_piano.json'
+      - 'biblioteca/repertorio_lirico.json'
+      - 'assets/**'
+      - 'vendor/**'
       - 'capacitor.config.json'
       - 'package.json'
       - 'scripts/preparar-www.js'
       - '.github/workflows/apk.yml'
+
+concurrency:
+  group: apk
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -35,16 +45,36 @@ jobs:
       - name: Instalar Capacitor
         run: npm install
 
-      - name: Preparar la web del APK
+      - name: Versión de esta compilación
+        id: ver
+        run: echo "build=$(date -u +%Y%m%d%H%M)-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+
+      - name: Preparar la app (va dentro del APK)
         run: node scripts/preparar-www.js
         env:
-          # El APK abre la web publicada: siempre muestra la última versión sin reinstalar.
-          OCTAVIA_URL: ${{ vars.OCTAVIA_URL || 'https://octavia-eli-y-clau.vercel.app' }}
+          OCTAVIA_BUILD: ${{ steps.ver.outputs.build }}
 
       - name: Crear el proyecto Android
         run: |
           npx cap add android
           npx cap sync android
+
+      - name: Ícono y pantalla de inicio de Octavia
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#2F49C9' --iconBackgroundColorDark '#2F49C9' --splashBackgroundColor '#2F49C9' --splashBackgroundColorDark '#2F49C9'
+
+      - name: Llave fija de Octavia (para que las actualizaciones se instalen encima)
+        run: |
+          if [ ! -f firma/octavia.keystore ]; then
+            if [ "${{ github.event.repository.private }}" != "true" ]; then
+              echo "::warning::El repositorio es público: este APK usa una llave temporal (para actualizar habrá que desinstalar la versión anterior). Pásalo a privado para activar la llave fija."
+              exit 0
+            fi
+            mkdir -p firma
+            keytool -genkeypair -keystore firma/octavia.keystore -alias androiddebugkey -storepass android -keypass android \
+              -keyalg RSA -keysize 2048 -validity 12000 -dname "CN=Octavia, O=Octavia, C=PE"
+          fi
+          mkdir -p ~/.android
+          cp firma/octavia.keystore ~/.android/debug.keystore
 
       - name: Compilar el APK
         run: |
@@ -59,14 +89,16 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
-      - name: Publicar el APK en la web (descargas/octavia.apk)
+      - name: Publicar el APK y su versión en la web
         run: |
           mkdir -p descargas
           cp android/app/build/outputs/apk/debug/app-debug.apk descargas/octavia.apk
+          printf '{"build":"%s"}\n' "${{ steps.ver.outputs.build }}" > descargas/version.json
           git checkout -- capacitor.config.json
           git config user.name "octavia-bot"
           git config user.email "octavia-bot@users.noreply.github.com"
-          git add descargas/octavia.apk
-          git commit -m "APK de Android actualizado" || echo "Sin cambios en el APK"
+          git add descargas/octavia.apk descargas/version.json
+          if [ -f firma/octavia.keystore ] && [ "${{ github.event.repository.private }}" = "true" ]; then git add firma/octavia.keystore; fi
+          git commit -m "APK de Android ${{ steps.ver.outputs.build }}" || echo "Sin cambios"
           git pull --rebase origin main
           git push origin HEAD:main
