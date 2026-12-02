@@ -1890,7 +1890,8 @@ const TIEMPOS=[30,45,60,90,120,180];
 const CORTE_RUTINA='2026-12-02';
 const rutinaNueva=f=>String(f||'')>=CORTE_RUTINA;
 const diaVideo=(f,desc)=>parseD(f).getDay()===((+(desc==null?S.perfil.descanso:desc)||0)+6)%7;
-function bloquesDe(f,desc){if(!rutinaNueva(f))return DIA;return DIA.filter(b=>b.id!=='lento'&&(b.id!=='video'||diaVideo(f,desc)))}
+const REPERTORIO={n:'Repertorio',s:'pasajes, tempo y continuidad'};
+function bloquesDe(f,desc){if(!rutinaNueva(f))return DIA;return DIA.filter(b=>b.id!=='lento'&&(b.id!=='video'||diaVideo(f,desc))).map(b=>b.id==='pasada'?Object.assign({},b,REPERTORIO):b)}
 /* Explicación de cada bloque del plan del día, con ejemplos prácticos (método de Claudia) */
 const EXPL={
  control:{q:'Comprender la obra antes de estudiarla',d:'Viene después de la lectura a primera vista. No es un análisis profundo: es entender cómo está hecha la obra para estudiarla bien. Así evitas, por ejemplo, estudiar 4 compases cortando por la mitad una frase que dura 8.',
@@ -1952,7 +1953,8 @@ function desafiosObra(o){const out=[];const pas=id=>(o.fragmentos||[]).filter(f=
   return out}
 function mantenimiento(o){return (o.mantener||[]).filter(x=>x&&(x.desde||x.que))}
 function avanzada(o){return o.col===4&&(o.fragmentos||[]).length&&(o.fragmentos||[]).every(f=>f.estado==='seguro')}
-function obrasAuto(b){const O=S.obras;
+function obrasAuto(b,f){const O=S.obras;
+  if(b==='pasada'&&rutinaNueva(f||diaSel()))return O.filter(o=>o.col===3||o.col===4||(o.col===5&&(o.repaso||mantenimiento(o).length)));
   if(b==='control')return O.filter(o=>o.col===2);
   if(b==='lectura')return O.filter(o=>o.col===1);
   if(b==='lento')return O.filter(o=>o.col===3||o.col===4);
@@ -1960,7 +1962,9 @@ function obrasAuto(b){const O=S.obras;
   if(b==='reto')return O.filter(o=>(o.col===3||o.col===4)&&desafiosObra(o).length);
   return []}
 const ROW_OBRAS=['control','lectura','lento','pasada','reto'];
-function obrasDe(b,ses){const sel=(ses.planObras||{})[b];if(Array.isArray(sel))return sel.map(id=>S.obras.find(o=>o.id===id)).filter(Boolean);return obrasAuto(b)}
+function obrasDe(b,ses,f){const sel=(ses.planObras||{})[b];if(Array.isArray(sel))return sel.map(id=>S.obras.find(o=>o.id===id)).filter(Boolean);return obrasAuto(b,f||ses.fecha)}
+/* Meta de la obra para «Repertorio»: la misma que mostraba «Repertorio lento» (tempo o compases); mantenimiento en las terminadas */
+function principalRep(o){if(o.col===5&&!o.repaso&&mantenimiento(o).length)return principal('pasada',o);if(o.col===5)return (o.repaso?'Repaso · ':'')+(o.tempoActual?'♩ '+o.tempoActual:'pasajes y continuidad');return principal('lento',o)}
 function principal(b,o){
   const a=analisisObra(o);
   if(b==='control'){if(!a.total)return 'Anota el total de compases en la Ficha';let c1=0;for(let i=1;i<=a.total;i++){if(!String((o.armonia||{})[i]||'').trim()&&!a.rep.has(i)){c1=i;break}}
@@ -1976,10 +1980,10 @@ function chipObra(o,b,editable){return '<span class="pchip b'+o.col+'" title="'+
 function chipFijo(txt,k){return '<span class="pchip cat c'+k+'">'+esc(txt)+'</span>'}
 /* Contenido de cada renglón: chips + «lo principal» */
 function filaContenido(b,ses,f){
-  if(ROW_OBRAS.includes(b.id)){const obs=obrasDe(b.id,ses);
+  if(ROW_OBRAS.includes(b.id)){const obs=obrasDe(b.id,ses,f);const rep=b.id==='pasada'&&rutinaNueva(f);
     const add=S.ui.addRow===b.id?'<select class="padd" data-plan-add="'+b.id+'" aria-label="Añadir obra a '+b.n+'"><option value="">Elige una obra…</option>'+S.obras.filter(o=>(o.col<5||o.repaso)&&!obs.some(x=>x.id===o.id)).map(o=>'<option value="'+o.id+'">'+esc(o.titulo)+' · '+COLS[o.col].n+'</option>').join('')+'</select>':'<button class="padd-b" data-act="plan-anadir" data-b="'+b.id+'" aria-label="Añadir obra a '+b.n+'">'+ic('plus','sm')+'</button>';
     const corto=o=>{const t=String(o.titulo||'').split(/[,(]/)[0].trim();return t.length>22?t.slice(0,21)+'…':t};
-    let chips=obs.map(o=>chipObra(o,b.id,true)).join(''),lines=obs.map(o=>(obs.length>1?'<b class="pl-o">'+esc(corto(o))+':</b> ':'')+esc(principal(b.id,o))).join('<span class="pl-sep"> · </span>');
+    let chips=obs.map(o=>chipObra(o,b.id,true)).join(''),lines=obs.map(o=>(obs.length>1?'<b class="pl-o">'+esc(corto(o))+':</b> ':'')+esc(rep?principalRep(o):principal(b.id,o))).join('<span class="pl-sep"> · </span>');
     if(!obs.length){if(b.id==='lectura'){chips=chipFijo('Pieza nueva',4);lines='Primera vista · 3 impresiones'}else lines='<span class="vacio-s">'+(b.id==='reto'?'Sin desafío elegido: márcalo en Fragmentos o Construcción.':'Ninguna obra en esta columna del tablero.')+'</span>'}
     return {chips:chips+add,lines}}
   if(b.id==='calent'){const lib=((S.recursos||{}).biblioteca||[]);const its=(S.perfil.tecnica||[]).map(id=>lib.find(x=>x.id===id)).filter(Boolean);
@@ -3014,6 +3018,7 @@ function renderModal(){
     const h=o.historial||[];const mins=minutosObra(o.id,S.role==='prof'?S.t.sesiones:S.sesiones);
     b='<div class="summary"><div class="k"><b class="mono">'+(o.creado?fmtCorto(ymd(new Date(o.creado))):'—')+'</b><small>inicio</small></div><div class="k"><b class="mono">'+(o.terminadaEn?fmtCorto(o.terminadaEn):'—')+'</b><small>terminada</small></div><div class="k"><b class="mono" style="color:var(--brand)">'+hm(mins)+'</b><small>dedicados con el temporizador</small></div></div>'+
      (h.length?'<div class="log">'+h.map((x,i)=>{const fin=h[i+1]?parseD(h[i+1].fecha):new Date();const dd=Math.max(0,Math.round((fin-parseD(x.fecha))/864e5));return '<div><span class="mono">'+fmtCorto(x.fecha)+'</span><span>'+COLS[x.col].n+' <span class="muted">· '+(h[i+1]?dd+(dd===1?' día':' días'):'actual')+'</span></span></div>'}).join('')+'</div>':'<p class="hint">El recorrido de la obra por las columnas aparecerá aquí.</p>')+
+     ((o.registro||[]).length?'<h4 style="margin:6px 0 0">Registro de Repertorio</h4><div class="log">'+(o.registro||[]).slice(-20).reverse().map(x=>'<div><span class="mono">'+fmtCorto(x.fecha)+'</span><span>'+Math.max(1,Math.round((x.seg||0)/60))+' min'+(x.frag?' · c. '+esc(x.frag):'')+(x.meta?'<br><span class="muted">'+esc(x.meta)+'</span>':'')+'</span></div>').join('')+'</div>':'')+
      (o.col===5?'<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-bind="repaso"'+(o.repaso?' checked':'')+'> Reactivar como repaso (por ejemplo, antes de un recital)</label>'+cierreObra(o):'');
   }
   const cur=o.col;
@@ -3183,7 +3188,10 @@ async function guardarBloque(){
   cur.fecha=f;cur.seg=(cur.seg||0)+secs;cur.bloques=cur.bloques||{};cur.bloques[b]=(cur.bloques[b]||0)+secs;
   const ob=S.obras.find(o=>o.id===S.work.obraId);
   cur.entradas=(cur.entradas||[]).concat([{bloque:b,seg:secs,obraId:ob?ob.id:'',obraTitulo:ob?ob.titulo:(rutinaSemana(S.rutinas,+S.perfil.ciclo).r.bloques.find(x=>x.id===b)||{}).n||'',frag:S.work.frag||'',meta:S.work.meta||'',t:Date.now()}]).slice(-80);
-  try{await encolar(path,()=>S.db.doc(path).set(cur));S.sesiones[f]=cur;S.timer={run:false,start:0,acc:0,bloque:S.timer.bloque};guardarTimer();
+  try{await encolar(path,()=>S.db.doc(path).set(cur));S.sesiones[f]=cur;
+    if(ob&&b==='pasada'&&rutinaNueva(f)){const po='alumnos/'+S.uid+'/obras/'+ob.id;const reg=(ob.registro||[]).concat([{fecha:f,bloque:'Repertorio',seg:secs,frag:S.work.frag||'',meta:S.work.meta||'',t:Date.now()}]).slice(-120);ob.registro=reg;
+      try{await encolar(po,()=>S.db.doc(po).update({registro:reg}))}catch(x){}}
+    S.timer={run:false,start:0,acc:0,bloque:S.timer.bloque};guardarTimer();
     const antes=S.st.hoyMin;recalcular();
     if(antes<S.st.min&&S.st.hoyMin>=S.st.min){celebrar();toast('Día cumplido. Tu racha suma: '+S.st.racha)}else toast((secs<60?secs+' s':Math.round(secs/60)+' min')+' guardados en '+(ob?ob.titulo:'tu rutina'));
     sincronizar();render(true)}
@@ -3298,12 +3306,12 @@ const ACT={
  'plan-quitar':t=>{const f=diaSel(),ses=sesionDe(f),b=t.dataset.b;const ids=obrasDe(b,ses).map(o=>o.id).filter(id=>id!==t.dataset.id);guardarPlan(f,{planObras:{...(ses.planObras||{}),[b]:ids}})},
  'plan-anadir':t=>{S.ui.addRow=t.dataset.b;render(true);const s=document.querySelector('[data-plan-add]');if(s)s.focus()},
  'atril-fold':()=>{S.ui.atrilOpen=!S.ui.atrilOpen;render(true)},
- 'plan-play':t=>{const b=DIA.find(x=>x.id===t.dataset.b);if(!b)return;const f=today(),ses=sesionDe(f);
+ 'plan-play':t=>{const b=bloquesDe(today()).find(x=>x.id===t.dataset.b)||DIA.find(x=>x.id===t.dataset.b);if(!b)return;const f=today(),ses=sesionDe(f);
    if(b.id==='cierre'){S.ui.diario=true;render(true);const ta=$('#d-nota');if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}return}
    const {r}=rutinaSemana(S.rutinas,+S.perfil.ciclo);const bl=r.bloques||[];const rb=bl.find(x=>x.id===b.r)?b.r:(bl[0]&&bl[0].id);if(!rb){toast('Propón tu rutina de la semana para usar el temporizador.','bad');return}
    if(S.timer.bloque!==rb&&(S.timer.run||S.timer.acc>0)){toast('Guarda o descarta el bloque en curso antes de empezar otro.','bad');return}
    let o=null,frag='',meta='';
-   if(ROW_OBRAS.includes(b.id)){o=obrasDe(b.id,ses)[0]||null;if(o){meta=principal(b.id,o);if(b.id==='lento'&&o.col===3){const fr=fragActual(o);if(fr)frag=fr.desde+'–'+fr.hasta}}}
+   if(ROW_OBRAS.includes(b.id)){const rep=b.id==='pasada'&&rutinaNueva(f);o=obrasDe(b.id,ses,f)[0]||null;if(o){meta=rep?principalRep(o):principal(b.id,o);if((b.id==='lento'||rep)&&o.col===3){const fr=fragActual(o);if(fr)frag=fr.desde+'–'+fr.hasta}}}
    else if(b.id==='objetivo'){const ea=obraEnAtril();if(ea){o=ea.o;if(ea.f&&ea.f.desde)frag=ea.f.desde+'–'+ea.f.hasta}meta=ses.objetivo||''}
    else if(b.id==='calent'){const lib=((S.recursos||{}).biblioteca||[]);meta=(S.perfil.tecnica||[]).map(id=>lib.find(x=>x.id===id)).filter(Boolean).map(x=>x.n).join(', ')}
    S.work.obraId=o?o.id:'';S.work.frag=frag;S.work.meta=meta?b.n+': '+meta:b.n;S.work.elegido=true;if(o&&+o.tempoActual)S.work.bpm=+o.tempoActual;ls.set('octavia.work',S.work);
