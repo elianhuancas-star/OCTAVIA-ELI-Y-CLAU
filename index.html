@@ -66,6 +66,21 @@ html.nativa input,html.nativa textarea,html.nativa [contenteditable],html.nativa
 .app-nueva span{flex:1}.app-nueva a{background:#2F49C9;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;white-space:nowrap}
 .app-nueva button{background:none;border:0;color:#fff;font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
 /* Partitura anotable, zonas y cuaderno */
+.pz-video{background:var(--surface);border:1px solid var(--line);border-radius:14px;max-width:1100px;margin:0 auto 12px}
+.pz-video>summary{cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font-weight:700;list-style:none}
+.pz-video>summary::-webkit-details-marker{display:none}
+.pz-video>summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);opacity:.6;transition:transform .15s}
+.pz-video[open]>summary::after{transform:rotate(-135deg)}
+.pz-video-c{padding:0 12px 12px;display:flex;flex-direction:column;gap:6px}
+.pz-video-r{width:100%;max-width:760px;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.pz-video-r iframe{width:100%;height:100%;border:0;display:block}
+.pz-video-yt{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--brand);font-weight:600;font-size:.85rem}
+.pz-video-sin{max-width:1100px;margin:0 auto 12px;font-size:.85rem;display:flex;align-items:center;gap:6px}
+.pz-est details>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-height:44px;font-weight:700;list-style:none}
+.pz-est details>summary::-webkit-details-marker{display:none}
+.pz-est-acts{margin:8px 0 12px}
+.pz-prev{display:flex;flex-direction:column;gap:12px;max-height:75vh;overflow:auto;border-radius:10px}
+.pz-prev .pz-zona{pointer-events:none}
 .pz-card{display:flex;flex-direction:column;gap:6px;margin:2px 0}
 .pz-cont{font-size:12px;font-weight:600;color:var(--aviso)}
 .pz-card-b{display:flex;gap:6px;flex-wrap:wrap}.pz-card-b .btn{flex:1;justify-content:center}
@@ -2452,7 +2467,7 @@ function vEstudiar(){
    (entradas.length?'<div class="log">'+entradas.map(e=>'<div><span class="mono">'+Math.round((e.seg||0)/60)+' min</span><span><b>'+esc(e.obraTitulo||'')+'</b>'+(e.frag?' · c. '+esc(e.frag):'')+(e.meta?'<br><span class="muted">'+esc(e.meta)+'</span>':'')+'</span></div>').join('')+'</div>':'<p class="hint">Lo que guardes con el temporizador aparece aquí.</p>')+
    '<form data-form="nota" style="display:flex;flex-direction:column;gap:10px"><label class="f" for="d-nota">Cierre: ¿qué salió hoy y qué falta para mañana?<textarea id="d-nota" name="nota" placeholder="Salieron los c. 1–8 manos juntas. Mañana: enlazar con el 9.">'+esc(hoyS.nota||'')+'</textarea></label><button class="btn btn-sm" type="submit" style="align-self:flex-start">Guardar en el diario</button></form></section>';
   return '<div class="wrap page"><div class="page-head ph-coral"><div class="t"><span class="eyebrow">Ciclo '+ROMAN[c-1]+' · mínimo '+S.st.min+' min al día</span><h1>Estudiar</h1></div></div>'+
-   '<div class="study"><div class="col">'+timer+log+'</div><div class="col">'+tecnicaCard()+rutinaCard(r,c)+'</div></div></div>';
+   '<div class="study"><div class="col">'+timer+pzEstudiarCard(ob)+log+'</div><div class="col">'+tecnicaCard()+rutinaCard(r,c)+'</div></div></div>';
 }
 function rutinaCard(r,c){
   const edit=S.rutEdit;
@@ -2816,6 +2831,7 @@ async function bibAsignar(){
       if(snap.docs.some(d=>normTit(d.data().titulo)===normTit(x.titulo))){ya.push(nom);continue}
       const nid=uidGen(),path='alumnos/'+id+'/obras/'+nid;
       await encolar(path,()=>S.db.doc(path).set({titulo:x.titulo||'',compositor:x.autor||'',catalogo:x.catalogo||'',compases:x.compases||'',tonalidad:x.tonalidad||'',compas:x.compas||'',enlace:x.enlace||'',motivo:'Asignada por tu profesora',
+        ...(x.video&&/^[\w-]{11}$/.test(x.video.id||'')?{youtube:'https://www.youtube.com/watch?v='+x.video.id,youtubeId:x.video.id,youtubeInicio:0}:{}),
         col:0,creado:Date.now(),historial:[{col:0,fecha:today()}],fragmentos:[],mapa:[],armonia:{},desafios:[],focos:[],deBiblioteca:x.id}));ok.push(nom)}
     catch(e){mal.push(nom)}}
   S.ui.bibBusy=false;S.ui.bibSel=[];
@@ -2938,6 +2954,8 @@ function renderModal(){
     '<label class="f s3" for="m-aut">Compositor<input id="m-aut" data-bind="compositor" value="'+esc(o.compositor)+'" placeholder="J. S. Bach"></label><label class="f s3" for="m-cat">Catálogo u opus<input id="m-cat" data-bind="catalogo" value="'+esc(o.catalogo)+'" placeholder="BWV 772"></label>'+
     '<label class="f s3" for="m-ton">Tonalidad<input id="m-ton" data-bind="tonalidad" value="'+esc(o.tonalidad)+'" placeholder="Do mayor"></label><label class="f s3" for="m-cps">Compás<input id="m-cps" data-bind="compas" value="'+esc(o.compas)+'" placeholder="4/4"></label>'+
     '<label class="f s6" for="m-url">Enlace de Google Drive<input id="m-url" type="url" data-bind="enlace" value="'+esc(o.enlace)+'" placeholder="https://drive.google.com/file/d/…"></label>'+
+    '<label class="f s6" for="m-yt">Enlace de YouTube (video de referencia)<input id="m-yt" type="url" inputmode="url" data-bind="youtube" value="'+esc(o.youtube||'')+'" placeholder="https://youtu.be/… o https://www.youtube.com/watch?v=…"></label>'+
+    (o.youtubeId?'<p class="hint">'+ic('play','sm')+' Video guardado. Ábrelo en la obra con «Partitura» → «Video de referencia». Para quitarlo, borra el enlace y guarda.</p>':'')+
     '<label class="f s6" for="m-mot">¿Por qué esta obra o quién la asignó?<input id="m-mot" data-bind="motivo" value="'+esc(o.motivo)+'" placeholder="Asignada para la audición de diciembre"></label></div>'+
     (o.enlace?'<a class="btn" href="'+esc(o.enlace)+'" target="_blank" rel="noopener" style="align-self:flex-start">'+ic('link','sm')+' Abrir partitura en Drive</a>':'<p class="hint">En Drive, comparte el PDF como “Cualquier persona con el enlace · Lector” para que tu profesora pueda abrirlo.</p>');
   }else if(M.tab==='lectura'){
@@ -3027,6 +3045,7 @@ function panelDuplicar(M){
 function copiaObra(o,D){
   const hoy=today();
   const c={titulo:o.titulo||'',compositor:o.compositor||'',catalogo:o.catalogo||'',compases:o.compases||'',tonalidad:o.tonalidad||'',compas:o.compas||'',enlace:o.enlace||'',motivo:o.motivo||'',
+    ...(o.youtubeId?{youtube:o.youtube||'',youtubeId:o.youtubeId,youtubeInicio:+o.youtubeInicio||0}:{}),
     col:0,creado:Date.now(),historial:[{col:0,fecha:hoy}],fragmentos:[],mapa:[],armonia:{},desafios:[],focos:[],copiaDe:o.id||null};
   if(D.analisis){c.mapa=clone(o.mapa||[]);c.armonia=clone(o.armonia||{})}
   if(D.frag)c.fragmentos=(o.fragmentos||[]).map(f=>({desde:f.desde,hasta:f.hasta,dif:f.dif||'a',estado:'sin',desafio:f.desafio||'',escalon:0}));
@@ -3089,10 +3108,28 @@ function renderDlgNombre(){
 }
 function setPath(o,p,v){const k=p.split('.');let x=o;for(let i=0;i<k.length-1;i++){const n=k[i+1];if(x[k[i]]==null)x[k[i]]=/^\d+$/.test(n)&&k[i]!=='armonia'?[]:{};x=x[k[i]]}x[k[k.length-1]]=v}
 function obraBase(){return S.role==='prof'?'alumnos/'+S.tSel+'/obras':'alumnos/'+S.uid+'/obras'}
+function ytSeg(t){t=String(t||'').trim();if(!t)return 0;if(/^\d+s?$/.test(t))return parseInt(t,10);const m=t.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?$/i);return m?((+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)):0}
+function ytParse(u){
+  u=String(u||'').trim();if(!u)return null;let url;
+  try{url=new URL(/^[a-z]+:\/\//i.test(u)?u:'https://'+u)}catch(e){return false}
+  if(!/^https?:$/.test(url.protocol))return false;
+  const h=url.hostname.toLowerCase().replace(/^(www\.|m\.|music\.)/,'');let id='';
+  if(h==='youtu.be')id=url.pathname.split('/')[1]||'';
+  else if(h==='youtube.com'||h==='youtube-nocookie.com'){
+    if(url.pathname==='/watch')id=url.searchParams.get('v')||'';
+    else{const m=url.pathname.match(/^\/(shorts|embed|live|v)\/([^/?#]+)/);if(m)id=m[2]}}
+  else return false;
+  if(!/^[\w-]{11}$/.test(id))return false;
+  const t=url.searchParams.get('t')||url.searchParams.get('start')||((url.hash||'').match(/t=([^&]+)/)||[])[1]||'';
+  return {id,inicio:ytSeg(t)};
+}
 async function guardarObra(){
   const M=S.modal,o=M.d;
   o.titulo=(o.titulo||'').trim();if(!o.titulo){M.err='Escribe el título de la obra.';M.tab='ficha';renderModal();return}
-  if(o.enlace&&!/^https:\/\/(drive|docs)\.google\.com\//.test(o.enlace)){M.err='El enlace debe empezar con https://drive.google.com/ o https://docs.google.com/.';M.tab='ficha';renderModal();return}
+  if(o.enlace&&!/^https:\/\/((drive|docs)\.google\.com|imslp\.org)\//.test(o.enlace)){M.err='El enlace debe empezar con https://drive.google.com/ o https://docs.google.com/ (o ser de IMSLP).';M.tab='ficha';renderModal();return}
+  o.youtube=String(o.youtube||'').trim();
+  if(o.youtube){const y=ytParse(o.youtube);if(!y){M.err='Este enlace no es de YouTube. Copia el enlace del video, por ejemplo https://youtu.be/… o https://www.youtube.com/watch?v=…';M.tab='ficha';renderModal();const i=$('#m-yt');if(i)i.focus();return}o.youtubeId=y.id;o.youtubeInicio=y.inicio}
+  else{o.youtube='';delete o.youtubeId;delete o.youtubeInicio}
   ['compases','tempoActual','tempoMeta'].forEach(k=>{if(o[k]!==''&&o[k]!=null)o[k]=+o[k]||''});
   (o.fragmentos||[]).forEach(f=>{f.desde=+f.desde||'';f.hasta=+f.hasta||'';f.dif=f.dif||'a';f.estado=f.estado||'sin'});
   (o.mapa||[]).forEach(s=>{s.desde=+s.desde||'';s.hasta=+s.hasta||'';s.tipo=s.tipo||'nueva'});
@@ -3431,12 +3468,31 @@ function pzRender(){
     '<button role="tab" aria-selected="false" data-act="pz-etapas">'+ic('board','sm')+' Etapas</button></div>';
   const err=ov.err?'<div class="ov-err" role="alert"><b>No se pudo completar</b><p>'+esc(ov.err)+'</p><button class="btn btn-sm" data-act="pz-err-x">'+ic('x','sm')+' Cerrar aviso</button></div>':'';
   const cuerpo=ov.tab==='cuaderno'?pzVistaCuaderno():pzVistaPartitura();
-  box.innerHTML='<div class="ov'+(ov.tab==='partitura'&&ov.herr!=='mover'?' dibujando':'')+'" role="dialog" aria-modal="true" aria-label="'+esc(o.titulo)+'">'+
-    '<header class="ov-h"><button class="btn btn-sm" data-act="pz-cerrar">'+ic('left','sm')+' Volver</button><div class="ov-t"><b>'+esc(o.titulo)+'</b><small class="muted">'+esc([o.compositor,o.catalogo].filter(Boolean).join(' · '))+'</small></div>'+
-    '<span class="chip">'+pzPl(zs.length,'pasaje difícil','pasajes difíciles')+' · '+pzPl(res,'resuelto','resueltos')+'</span></header>'+tabs+err+'<div class="ov-b">'+cuerpo+'</div>'+pzDlgZona()+pzDlgLibro()+'</div>';
-  const nsc=box.querySelector('.ov');if(nsc)nsc.scrollTop=top;const nps=box.querySelector('.pz-scroll');if(nps)nps.scrollLeft=left;
+  const cab='<header class="ov-h"><button class="btn btn-sm" data-act="pz-cerrar">'+ic('left','sm')+' Volver</button><div class="ov-t"><b>'+esc(o.titulo)+'</b><small class="muted">'+esc([o.compositor,o.catalogo].filter(Boolean).join(' · '))+'</small></div>'+
+    '<span class="chip">'+pzPl(zs.length,'pasaje difícil','pasajes difíciles')+' · '+pzPl(res,'resuelto','resueltos')+'</span></header>'+tabs;
+  let raiz=box.querySelector('.ov');
+  if(!raiz){box.innerHTML='<div class="ov" role="dialog" aria-modal="true"><div data-r="cab"></div><div data-r="err"></div><div data-r="video"></div><div class="ov-b" data-r="body"></div><div data-r="dlg"></div></div>';raiz=box.querySelector('.ov')}
+  raiz.className='ov'+(ov.tab==='partitura'&&ov.herr!=='mover'?' dibujando':'');raiz.setAttribute('aria-label',o.titulo||'Obra');
+  const zona=k=>raiz.querySelector('[data-r="'+k+'"]');
+  zona('cab').innerHTML=cab;zona('err').innerHTML=err;zona('body').innerHTML=cuerpo;zona('dlg').innerHTML=pzDlgZona()+pzDlgLibro();
+  const kv=ov.tab==='partitura'?'v:'+(o.youtubeId||'')+':'+(+o.youtubeInicio||0):'';const rv=zona('video');
+  if(rv.dataset.k!==kv){rv.dataset.k=kv;rv.innerHTML=kv?pzVideoPanel(o):''}
+  const nps=box.querySelector('.pz-scroll');if(nps)nps.scrollLeft=left;
   if(ov.tab==='partitura')requestAnimationFrame(pzAjustarCanvas);
   if(ov.tab==='cuaderno'){const ed=$('#pz-cuad');if(ed&&ov.cuad&&!ed.dataset.ok){ed.innerHTML=ov.cuad.html||PZ_PLANTILLA;ed.dataset.ok='1'}}
+}
+function pzVideoPanel(o){
+  if(!o.youtubeId)return '<p class="pz-video-sin muted">'+ic('play','sm')+' Agrega un video de referencia desde el Atril: abre la obra, pestaña Ficha, «Enlace de YouTube».</p>';
+  const t=+o.youtubeInicio||0;
+  return '<details class="pz-video" data-yt="'+esc(o.youtubeId)+'" data-t="'+t+'"><summary>'+ic('play','sm')+' Video de referencia'+(t?' <small class="muted">(desde '+Math.floor(t/60)+':'+String(t%60).padStart(2,'0')+')</small>':'')+'</summary>'+
+    '<div class="pz-video-c"><div class="pz-video-r"></div><a class="pz-video-yt" href="https://www.youtube.com/watch?v='+encodeURIComponent(o.youtubeId)+(t?'&t='+t+'s':'')+'" target="_blank" rel="noopener">'+ic('link','sm')+' Abrir en YouTube</a></div></details>';
+}
+function pzVideoToggle(d){
+  const r=d.querySelector('.pz-video-r');if(!r)return;
+  if(!d.open){r.innerHTML='';return}
+  if(r.querySelector('iframe'))return;
+  const id=d.dataset.yt,t=+d.dataset.t||0;
+  r.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&playsinline=1&autoplay=1'+(t?'&start='+t:'')+'" title="Video de referencia" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 }
 function pzVistaPartitura(){
   const ov=OV();const pags=ov.paginas;
@@ -3570,6 +3626,7 @@ async function pzGuardarAnot(){
   const data={trazos:ov.anot.trazos,zonas:ov.anot.zonas,upd:Date.now()};
   const n=ov.anot.zonas.length,r=ov.anot.zonas.filter(z=>z.resuelto).length;
   try{await encolar(p,()=>S.db.doc(p).set(data));
+    if(S.pzPrev)S.pzPrev[ov.id]={anot:{trazos:data.trazos.slice(),zonas:data.zonas.slice()}};
     const o=pzObra();if(o&&(o.zonasN!==n||o.zonasRes!==r)){o.zonasN=n;o.zonasRes=r;await encolar(po,()=>S.db.doc(po).update({zonasN:n,zonasRes:r}))}
   }catch(e){if(OV()){OV().err='No se guardaron tus anotaciones: '+pzMotivo(e);pzRender()}}
 }
@@ -3697,6 +3754,38 @@ async function pzLibUsar(lid,oid){
   if(OV()){OV().prog='';pzRender()}
 }
 
+/* ── Estudiar: la partitura de la obra elegida, con sus trazos y zonas (solo lectura; para rayar se abre la vista completa) ── */
+function pzEstudiarCard(o){
+  if(!o||S.role!=='alumno')return '';
+  const pags=o.paginas||[];
+  if(!pags.length)return '<section class="card pz-est"><div class="sec-h"><h3>'+ic('note')+'Partitura con tus trazos</h3></div><p class="hint">«'+esc(o.titulo)+'» aún no tiene partitura. Súbela en PDF o fotos y verás aquí lo que rayes.</p><button class="btn btn-sm" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">'+ic('plus','sm')+' Subir partitura</button></section>';
+  S.pzPrev=S.pzPrev||{};const c=S.pzPrev[o.id];const abierto=!!S.ui.estPart;
+  let cont='';
+  if(abierto){
+    if(!c||c.cargando){if(!c)setTimeout(()=>pzPrevCargar(o),0);cont='<p class="vacio">Cargando tu partitura…</p>'}
+    else if(c.err)cont='<p class="vacio">No se pudo cargar: '+esc(c.err)+'</p>';
+    else{cont='<div class="pz-prev">'+pags.map((p,i)=>{const u=S.pzUrl[p.url];
+      return '<figure class="pz-pag"><div class="pz-hoja" style="aspect-ratio:'+(p.ancho||1600)+'/'+(p.alto||2263)+'">'+(u?'<img class="pzp-img" src="'+esc(u)+'" alt="Página '+(i+1)+'" draggable="false">':'')+
+        '<canvas class="pz-cv pzp-cv" data-o="'+o.id+'" data-p="'+p.id+'"></canvas><div class="pz-zonas">'+(c.anot.zonas||[]).filter(z=>z.p===p.id).map(z=>{const t=pzTipo(z.tipo);return '<span class="pz-zona'+(z.resuelto?' res':'')+'" style="left:'+(z.x*100)+'%;top:'+(z.y*100)+'%;width:'+(z.w*100)+'%;height:'+(z.h*100)+'%;--zc:'+t[2]+'"><span>'+esc(t[1])+' · E'+(z.escalon||1)+'</span></span>'}).join('')+'</div></div>'+
+        '<figcaption><span>Página '+(i+1)+' de '+pags.length+'</span></figcaption></figure>'}).join('')+'</div>';
+      setTimeout(pzPrevDibujar,0)}
+  }
+  return '<section class="card pz-est"><details id="pz-est"'+(abierto?' open':'')+'><summary><span>'+ic('note','sm')+' Partitura con tus trazos</span><small class="muted">'+esc(o.titulo)+' · '+pzPl(pags.length,'página','páginas')+'</small></summary>'+
+    '<div class="pz-est-acts"><button class="btn btn-sm btn-primary" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">'+ic('pen','sm')+' Rayar en pantalla completa</button></div>'+cont+'</details></section>';
+}
+async function pzPrevCargar(o){
+  S.pzPrev=S.pzPrev||{};S.pzPrev[o.id]={cargando:true};
+  try{const a=await S.db.doc('alumnos/'+S.uid+'/anotaciones/'+o.id).get();const d=a.exists?a.data():{};
+    await ALM.resolver((o.paginas||[]).map(p=>p.url));S.pzPrev[o.id]={anot:{trazos:Array.isArray(d.trazos)?d.trazos:[],zonas:Array.isArray(d.zonas)?d.zonas:[]}}}
+  catch(e){S.pzPrev[o.id]={err:pzMotivo(e)}}
+  if(S.view==='estudiar'&&!S.ui.ov)render(true);
+}
+function pzPrevDibujar(){
+  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  document.querySelectorAll('.pzp-cv').forEach(cv=>{const c=(S.pzPrev||{})[cv.dataset.o];if(!c||!c.anot)return;const r=cv.getBoundingClientRect();if(!r.width)return;
+    cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const cx=cv.getContext('2d');cx.clearRect(0,0,cv.width,cv.height);
+    const L=c.anot.trazos.filter(t=>t.p===cv.dataset.p);L.filter(t=>t.t==='resaltador').forEach(t=>pzTrazar(cx,t,cv.width,cv.height));L.filter(t=>t.t!=='resaltador').forEach(t=>pzTrazar(cx,t,cv.width,cv.height))});
+}
 /* ── Acciones ── */
 Object.assign(ACT,{
   'pz-abrir':(t,e)=>{e.stopPropagation();pzAbrir(t.dataset.id,t.dataset.tab)},
@@ -3746,7 +3835,10 @@ Object.assign(ACT,{
     if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(e.clientX,e.clientY);if(r){const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}}
     if(h)document.execCommand('insertHTML',false,pzLimpiar(h));else if(tx)document.execCommand('insertText',false,tx)});
   box.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('#pz-cuad'))return;const h=e.clipboardData&&e.clipboardData.getData('text/html');if(h){e.preventDefault();document.execCommand('insertHTML',false,pzLimpiar(h))}});
-  let tR;window.addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if(OV()&&OV().tab==='partitura')pzAjustarCanvas()},150)});
+  box.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pz-video'))pzVideoToggle(d)},true);
+  document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='pz-est'){const was=!!S.ui.estPart;S.ui.estPart=d.open;if(d.open&&!was)render(true)}},true);
+  document.addEventListener('load',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('pzp-img'))pzPrevDibujar()},true);
+  let tR;window.addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if(OV()&&OV().tab==='partitura')pzAjustarCanvas();pzPrevDibujar()},150)});
   box.addEventListener('load',e=>{if(e.target.tagName==='IMG')pzAjustarCanvas()},true);
 })();
 
