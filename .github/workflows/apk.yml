@@ -80,7 +80,16 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          # Si falla, reintenta una vez (descargas cortadas) y deja el error visible como anotación pública.
+          if ! ./gradlew assembleDebug --no-daemon > ../gradle.log 2>&1; then
+            echo "Primer intento fallido; reintentando…"
+            if ! ./gradlew assembleDebug --no-daemon --stacktrace > ../gradle.log 2>&1; then
+              grep -E "What went wrong|FAILURE|error:|Could not|> " ../gradle.log | head -25 | while IFS= read -r l; do echo "::error::$l"; done
+              tail -40 ../gradle.log
+              exit 1
+            fi
+          fi
+          tail -5 ../gradle.log
 
       - name: Guardar el APK (Artifacts)
         uses: actions/upload-artifact@v4
