@@ -94,6 +94,8 @@ html.nativa input,html.nativa textarea,html.nativa [contenteditable],html.nativa
 .ov.ov-embed{position:relative;inset:auto;z-index:auto;height:100%;padding:8px;background:var(--bg)}
 .ov-embed .pz-subir,.ov-embed .pz-lista,.ov-embed .pz-prog{display:none}
 .ov-embed .pz-barra{top:-8px}
+.ov-embed .pz-video{margin:0 0 8px}
+.focus-drv .pz-video{width:100%;margin:0 0 12px;color:var(--ink);text-align:left}
 .concentra.con-pz .focus-doc{flex-direction:column}
 .fpz{flex:1;min-height:0;display:flex;flex-direction:column}
 .fpz>.ov{flex:1;min-height:0}
@@ -2398,7 +2400,7 @@ function renderFocus(){
     if(S.ui.ov&&S.ui.ov.embed&&(!conPz||S.ui.ov.id!==ob.id))pzCerrar();
     doc.dataset.src=src;
     if(conPz){doc.innerHTML='<div class="fmini" id="fmini"></div><div class="fpz" id="fpz"></div>';pzEnganchar($('#fpz'));pzIncrustar(ob.id)}
-    else doc.innerHTML=dE?'<div class="focus-empty focus-drv"><input class="pz-oculto" type="file" id="drv-in-pdf" accept="application/pdf,.pdf" tabindex="-1" aria-hidden="true">'+drvPanel(ob,true)+'</div>':
+    else doc.innerHTML=dE?'<div class="focus-empty focus-drv"><input class="pz-oculto" type="file" id="drv-in-pdf" accept="application/pdf,.pdf" tabindex="-1" aria-hidden="true">'+(ob.youtubeId?pzVideoPanel(ob):'')+drvPanel(ob,true)+'</div>':
      '<div class="focus-empty">'+ic('note')+'<b>'+(ob?'Esta obra no tiene partitura enlazada':'Sin obra en el atril')+'</b><span>'+(ob?'Agrega el enlace de Google Drive en la Ficha de la obra para verla aquí, junto al temporizador.':'Elige una obra en Estudiar o ponla en el atril desde Hoy.')+'</span></div>'}
   el.classList.toggle('sin-doc',!src);el.classList.toggle('con-pz',conPz);el.classList.toggle('panel',!!S.ui.fpanel);
   if(conPz&&$('#fmini')){const t0=elapsed();$('#fmini').innerHTML='<div class="fm-row" role="toolbar" aria-label="Temporizador y metrónomo">'+
@@ -3639,7 +3641,7 @@ function pzRender(){
   raiz.className='ov'+(ov.embed?' ov-embed':'')+(ov.tab==='partitura'&&ov.herr!=='mover'?' dibujando':'');raiz.setAttribute('aria-label',o.titulo||'Obra');
   const zona=k=>raiz.querySelector('[data-r="'+k+'"]');
   zona('cab').innerHTML=cab;zona('err').innerHTML=err;zona('body').innerHTML=cuerpo;zona('dlg').innerHTML=pzDlgZona()+pzDlgLibro();
-  const kv=ov.tab==='partitura'&&!ov.embed?'v:'+(o.youtubeId||'')+':'+(+o.youtubeInicio||0):'';const rv=zona('video');
+  const kv=ov.tab==='partitura'&&(!ov.embed||o.youtubeId)?'v:'+(o.youtubeId||'')+':'+(+o.youtubeInicio||0):'';const rv=zona('video');
   if(rv.dataset.k!==kv){rv.dataset.k=kv;rv.innerHTML=kv?pzVideoPanel(o):''}
   const nps=box.querySelector('.pz-scroll');if(nps)nps.scrollLeft=left;
   if(ov.tab==='partitura')requestAnimationFrame(pzAjustarCanvas);
@@ -4107,6 +4109,7 @@ function pzEnganchar(box){
       await encolar(po,()=>S.db.doc(po).update({paginas,drive:d}));o.paginas=paginas;o.drive=d;toast('Partitura lista para editar')}
     catch(x){const d={estado:'error',id:driveId(o.enlace),msg:'No se pudo usar ese PDF: '+pzMotivo(x),t:Date.now()};o.drive=d;try{await encolar(po,()=>S.db.doc(po).update({drive:d}))}catch(y){}}
     finally{delete S.drvEnCurso[id];render(true);renderFocus()}});
+  document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pz-video')&&!d.closest('#obrav,#fpz'))pzVideoToggle(d)},true);
   document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='pz-est'){const was=!!S.ui.estPart;S.ui.estPart=d.open;if(d.open&&!was)render(true)}},true);
   document.addEventListener('load',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('pzp-img'))pzPrevDibujar()},true);
   let tR;window.addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if(OV()&&OV().tab==='partitura')pzAjustarCanvas();pzPrevDibujar()},150)});
