@@ -1422,6 +1422,19 @@ thead th{background:transparent;color:var(--suave);font:700 12px/1.2 var(--f-bod
 .fc-sec .etq{color:#A9B2C2}
 .fc-comps{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
 .fc-comps button{appearance:none;min-height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:800 16px/1 var(--f-body);cursor:pointer;font-variant-numeric:tabular-nums}
+.fc-todos summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;cursor:pointer}
+.fc-todos summary::-webkit-details-marker{display:none}
+.fc-todos summary::after{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 0;transition:transform .15s}
+.fc-todos[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.fc-todos-n{font-size:.78rem;opacity:.75;margin-left:auto}
+.fc-comps-v{max-height:240px;overflow-y:auto;padding:2px}
+.fc-comps-v span{display:grid;place-items:center;min-height:40px;border-radius:10px;border:1px solid rgba(255,255,255,.3);color:#fff;font:700 14px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.fc-comps-v span.ok{background:var(--exito-suave);border-color:var(--exito-suave);color:var(--exito-oscuro)}
+.fc-comps-v span.rep{border-style:dashed;opacity:.6}
+.fm-todos{background:var(--tinta);color:#fff;padding:0 10px 8px;border-top:1px solid rgba(255,255,255,.12)}
+.fm-todos .fc-comps-v{max-height:150px}
+.fm-todos .fc-comps-v span{min-height:34px;font-size:13px}
+.fm-todos .fc-esc{margin:6px 0 0;font-size:.72rem;opacity:.75}
 .fc-comps button.ok{background:var(--exito-suave);border-color:var(--exito-suave);color:var(--exito-oscuro)}
 .fc-esc{font-size:13px;color:#C9D0DC}
 .fc-foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;font-size:13px;color:#A9B2C2;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
@@ -2417,6 +2430,15 @@ function renderFocus(){
   if(f&&f.desde&&f.hasta){const seg=new Set(f.estado==='seguro'?range(+f.desde,+f.hasta):(f.compSeguros||[]));
     comps='<div class="fc-sec"><span class="etq">Compases · toca para marcar seguro</span><div class="fc-comps">'+range(+f.desde,Math.min(+f.hasta,+f.desde+23)).map(cc=>'<button class="'+(seg.has(cc)?'ok':'')+'" data-act="compas-seguro" data-c="'+cc+'" aria-pressed="'+seg.has(cc)+'" aria-label="Compás '+cc+(seg.has(cc)?', seguro':'')+'">'+cc+'</button>').join('')+'</div>'+
      (f.dif==='c'?'<p class="fc-esc">Escalón '+((f.escalon||0)+1)+' de 7: '+esc(ESCALERA[f.escalon||0])+'</p>':'')+'</div>'}
+  /* Desplegable con todos los compases de la obra (p. ej. en Lectura a primera vista, sin fragmento elegido) */
+  if(!comps&&ob&&+ob.compases>0){const tot=Math.min(+ob.compases,400),seg=new Set(),rp=analisisObra(ob).rep;
+    (ob.fragmentos||[]).forEach(x=>{const a=+x.desde,b=+x.hasta;if(!a||!b)return;if(x.estado==='seguro')range(a,b).forEach(c=>seg.add(c));else(x.compSeguros||[]).forEach(c=>seg.add(+c))});
+    const nSeg=range(1,tot).filter(c=>seg.has(c)).length;
+    comps='<details class="fc-sec fc-todos"'+(S.ui.fcomps?' open':'')+'><summary><span class="etq">Compases de la obra · '+tot+'</span><span class="fc-todos-n mono">'+nSeg+' seguros</span></summary>'+
+     '<div class="fc-comps fc-comps-v" role="list" aria-label="Compases de la obra">'+range(1,tot).map(c=>'<span role="listitem" class="'+(seg.has(c)?'ok':'')+(rp.has(c)?' rep':'')+'" aria-label="Compás '+c+(seg.has(c)?', seguro':'')+(rp.has(c)?', repetido':'')+'">'+c+'</span>').join('')+'</div>'+
+     '<p class="fc-esc">Verde: compás seguro. Punteado: se repite (ya está en otro lugar).</p></details>';
+    /* En teléfono el panel lateral no se ve: el mismo desplegable va bajo la barra de la partitura */
+    if(conPz&&$('#fmini'))$('#fmini').insertAdjacentHTML('beforeend',comps.replace('fc-sec fc-todos','fc-sec fc-todos fm-todos'))}
   $('#focus-ctl').innerHTML=
    '<div class="fc-top"><span class="etq">Modo concentración</span><button class="fc-x" data-act="focus-salir" aria-label="Salir del modo concentración">'+ic('x','sm')+' Salir</button></div>'+
    '<div class="fc-obra"><span class="antetitulo">'+(ob?esc(bl?bl.n:'Rutina'):'Sin obra')+'</span><h2>'+(ob?esc(ob.titulo):esc(bl?bl.n:'Estudio libre'))+(f&&f.desde?' <span>· c. '+f.desde+'–'+f.hasta+'</span>':'')+'</h2>'+(S.work.meta?'<p>'+esc(S.work.meta)+'</p>':'')+'</div>'+
@@ -4109,7 +4131,8 @@ function pzEnganchar(box){
       await encolar(po,()=>S.db.doc(po).update({paginas,drive:d}));o.paginas=paginas;o.drive=d;toast('Partitura lista para editar')}
     catch(x){const d={estado:'error',id:driveId(o.enlace),msg:'No se pudo usar ese PDF: '+pzMotivo(x),t:Date.now()};o.drive=d;try{await encolar(po,()=>S.db.doc(po).update({drive:d}))}catch(y){}}
     finally{delete S.drvEnCurso[id];render(true);renderFocus()}});
-  document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pz-video')&&!d.closest('#obrav,#fpz'))pzVideoToggle(d)},true);
+  document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('fc-todos'))S.ui.fcomps=d.open},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pz-video')&&!d.closest('#obrav,#fpz'))pzVideoToggle(d)},true);
   document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='pz-est'){const was=!!S.ui.estPart;S.ui.estPart=d.open;if(d.open&&!was)render(true)}},true);
   document.addEventListener('load',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('pzp-img'))pzPrevDibujar()},true);
   let tR;window.addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if(OV()&&OV().tab==='partitura')pzAjustarCanvas();pzPrevDibujar()},150)});
