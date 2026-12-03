@@ -11,3 +11,10 @@ window.OCTAVIA_SUPABASE = {
   // 'correo': entra con un código que llega a su Gmail.
   acceso: 'cuenta'
 };
+/* Google Drive: descarga automática de la partitura al pegar el enlace en la Ficha de la obra.
+   Clave de API de Google Cloud con «Google Drive API» activada, restringida a los sitios de Octavia
+   (https://octavia-eli-y-clau.vercel.app/* y https://localhost/* para el APK).
+   Vacía: Octavia avisa y deja subir el PDF a mano. */
+window.OCTAVIA_GOOGLE = {
+  apiKey: ''
+};

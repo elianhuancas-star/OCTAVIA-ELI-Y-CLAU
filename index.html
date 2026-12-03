@@ -83,6 +83,38 @@ html.nativa input,html.nativa textarea,html.nativa [contenteditable],html.nativa
 .pz-est-acts{margin:8px 0 12px}
 .pz-prev{display:flex;flex-direction:column;gap:12px;max-height:75vh;overflow:auto;border-radius:10px}
 .pz-prev .pz-zona{pointer-events:none}
+.pz-drv{font-size:12px;font-weight:700;border-radius:8px;padding:4px 8px;align-self:flex-start;border:0;font-family:inherit}
+.pz-drv.descargando{background:var(--acento-suave);color:var(--acento)}
+.pz-drv.lista{background:var(--exito-suave);color:var(--exito-oscuro)}
+.pz-drv.err{background:var(--aviso-suave);color:var(--aviso);cursor:pointer;min-height:32px}
+.drv-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:1100px;margin:0 auto 12px;width:100%;color:var(--ink);text-align:left}
+.drv-panel.err{border-color:var(--aviso);background:var(--aviso-suave)}
+.drv-panel p{margin:0;overflow-wrap:anywhere}
+.focus-drv{max-width:560px;width:100%}
+.ov.ov-embed{position:relative;inset:auto;z-index:auto;height:100%;padding:8px;background:var(--bg)}
+.ov-embed .pz-subir,.ov-embed .pz-lista,.ov-embed .pz-prog{display:none}
+.ov-embed .pz-barra{top:-8px}
+.concentra.con-pz .focus-doc{flex-direction:column}
+.fpz{flex:1;min-height:0;display:flex;flex-direction:column}
+.fpz>.ov{flex:1;min-height:0}
+.fmini{display:none}
+.fm-row{display:flex;align-items:center;gap:6px;padding:6px 8px;overflow-x:auto;scrollbar-width:none;background:var(--tinta);color:#fff}
+.fm-row::-webkit-scrollbar{display:none}
+.fm-b{min-width:44px;height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;color:#fff;display:inline-grid;place-items:center;flex:none;cursor:pointer;font:600 13px var(--f-body)}
+.fm-b:disabled{opacity:.4}
+.fm-go{background:var(--acento);border-color:var(--acento)}
+.fm-clock{font-size:18px;font-weight:700;min-width:62px;text-align:center;flex:none}
+.fm-metro{display:inline-flex;align-items:center;gap:4px;flex:none}
+.fm-metro .mono{min-width:52px;text-align:center;font-weight:700}
+.fm-son[aria-pressed="true"]{background:rgba(255,255,255,.16)}
+.fm-txt{padding:0 10px}
+.fm-link{color:#C9D0DC;font-size:12px;white-space:nowrap;flex:none;padding:0 4px}
+@media (max-width:900px){
+  .fmini{display:block;position:sticky;top:0;z-index:6}
+  .concentra.con-pz:not(.panel) .focus-ctl{display:none}
+  .concentra.con-pz .focus-doc{min-height:calc(100dvh - env(safe-area-inset-top,0px));height:calc(100dvh - env(safe-area-inset-top,0px))}
+  .concentra.con-pz.panel .focus-doc{height:auto;min-height:85vh}
+}
 .pz-card{display:flex;flex-direction:column;gap:6px;margin:2px 0}
 .pz-cont{font-size:12px;font-weight:600;color:var(--aviso)}
 .pz-card-b{display:flex;gap:6px;flex-wrap:wrap}.pz-card-b .btn{flex:1;justify-content:center}
@@ -2277,6 +2309,7 @@ async function focusAbrir(){
   const b=$('#focus-ctl [data-act]');if(b)b.focus();
 }
 function focusCerrar(){
+  if(S.ui.ov&&S.ui.ov.embed)pzCerrar();
   S.ui.focus=false;document.body.style.overflow='';renderFocus();
   try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
   try{if(wakeLock){wakeLock.release();wakeLock=null}}catch(e){}
@@ -2284,18 +2317,31 @@ function focusCerrar(){
 document.addEventListener('visibilitychange',async()=>{if(S.ui.focus&&document.visibilityState==='visible'&&navigator.wakeLock){try{wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}});
 function renderFocus(){
   const el=$('#focus');if(!el)return;
-  if(!S.ui.focus||S.role!=='alumno'||S.estado!=='listo'||!S.perfil){if(!el.hidden){el.hidden=true;$('#focus-doc').innerHTML='';$('#focus-doc').dataset.src=''}return}
+  if(!S.ui.focus||S.role!=='alumno'||S.estado!=='listo'||!S.perfil){if(S.ui.ov&&S.ui.ov.embed)pzCerrar();if(!el.hidden){el.hidden=true;$('#focus-doc').innerHTML='';$('#focus-doc').dataset.src=''}return}
   el.hidden=false;
   /* Si el alumno eligió "sin obra" (técnica, lectura…), no se muestra la obra del atril */
   const ea=obraEnAtril();const ob=S.work.obraId?(S.obras.find(o=>o.id===S.work.obraId)||null):(S.work.elegido?null:(ea&&ea.o)||null);
   const frs=ob?(ob.fragmentos||[]):[];const f=frs.find(x=>(x.desde+'–'+x.hasta)===S.work.frag)||(ea&&ob&&ea.o.id===ob.id?ea.f:null);
   const {r}=rutinaSemana(S.rutinas,+S.perfil.ciclo);const bl=(r.bloques||[]).find(b=>b.id===S.timer.bloque);
   /* Partitura: solo se vuelve a cargar si cambia el enlace */
-  const src=ob?driveEmbed(ob.enlace):'';const doc=$('#focus-doc');
-  if(doc.dataset.src!==src||!doc.innerHTML){doc.dataset.src=src;
-    doc.innerHTML=src?'<iframe src="'+esc(src)+'" title="Partitura de '+esc(ob.titulo)+'" allow="autoplay" referrerpolicy="no-referrer"></iframe>':
+  const conPz=!!(ob&&(ob.paginas||[]).length);const dE=ob&&!conPz?drvEstado(ob):null;
+  const src=conPz?'pz:'+ob.id:(dE?'drv:'+ob.id+':'+dE.k+':'+(dE.k==='error'?dE.t:''):'');const doc=$('#focus-doc');
+  if(doc.dataset.src!==src||!doc.innerHTML){
+    if(S.ui.ov&&S.ui.ov.embed&&(!conPz||S.ui.ov.id!==ob.id))pzCerrar();
+    doc.dataset.src=src;
+    if(conPz){doc.innerHTML='<div class="fmini" id="fmini"></div><div class="fpz" id="fpz"></div>';pzEnganchar($('#fpz'));pzIncrustar(ob.id)}
+    else doc.innerHTML=dE?'<div class="focus-empty focus-drv"><input class="pz-oculto" type="file" id="drv-in-pdf" accept="application/pdf,.pdf" tabindex="-1" aria-hidden="true">'+drvPanel(ob,true)+'</div>':
      '<div class="focus-empty">'+ic('note')+'<b>'+(ob?'Esta obra no tiene partitura enlazada':'Sin obra en el atril')+'</b><span>'+(ob?'Agrega el enlace de Google Drive en la Ficha de la obra para verla aquí, junto al temporizador.':'Elige una obra en Estudiar o ponla en el atril desde Hoy.')+'</span></div>'}
-  el.classList.toggle('sin-doc',!src);
+  el.classList.toggle('sin-doc',!src);el.classList.toggle('con-pz',conPz);el.classList.toggle('panel',!!S.ui.fpanel);
+  if(conPz&&$('#fmini')){const t0=elapsed();$('#fmini').innerHTML='<div class="fm-row" role="toolbar" aria-label="Temporizador y metrónomo">'+
+    (S.timer.run?'<button class="fm-b fm-go" data-act="t-pausa" aria-label="Pausar">'+ic('pause','fill sm')+'</button>':'<button class="fm-b fm-go" data-act="c-play"'+(S.timer.bloque?'':' disabled')+' aria-label="'+(t0>0?'Continuar':'Empezar')+'">'+ic('play','fill sm')+'</button>')+
+    '<span class="mono fm-clock'+(S.timer.run?' run':'')+'" id="fmclock">'+mmss(t0)+'</span>'+
+    '<span class="fm-metro'+(METRO.on?' on':'')+'"><button class="fm-b" data-act="bpm" data-d="-1" aria-label="Bajar el tempo">−</button><span class="mono">♩ '+S.work.bpm+'</span><button class="fm-b" data-act="bpm" data-d="1" aria-label="Subir el tempo">+</button><button class="fm-b fm-son" data-act="sonido" aria-pressed="'+sonidoOn()+'" aria-label="'+(sonidoOn()?'Metrónomo con sonido':'Metrónomo sin sonido')+'">'+ic('bell','sm')+'</button></span>'+
+    '<button class="fm-b" data-act="t-guardar"'+(t0>=5?'':' disabled')+' aria-label="Guardar bloque">'+ic('check','sm')+'</button>'+
+    (ob.enlace?'<a class="fm-link" href="'+esc(ob.enlace)+'" target="_blank" rel="noopener">Ver original en Drive</a>':'')+
+    '<button class="fm-b fm-txt" data-act="focus-panel" aria-expanded="'+!!S.ui.fpanel+'">'+(S.ui.fpanel?'Ocultar panel':'Panel')+'</button><button class="fm-b fm-txt" data-act="focus-salir" aria-label="Salir del modo concentración">'+ic('x','sm')+'</button></div>'}
+  if(dE&&dE.k==='pendiente'&&GKEY()&&!S.drvAuto)S.drvAuto={};
+  if(dE&&dE.k==='pendiente'&&GKEY()&&!S.drvAuto[ob.id]){S.drvAuto[ob.id]=true;setTimeout(()=>drvDescargar(ob.id,{reemplazar:false}),200)}
   const t=elapsed();
   let comps='';
   if(f&&f.desde&&f.hasta){const seg=new Set(f.estado==='seguro'?range(+f.desde,+f.hasta):(f.compSeguros||[]));
@@ -2462,7 +2508,7 @@ function tarjeta(o,i){
   return '<div class="oc" role="button" tabindex="0" data-act="obra" data-id="'+o.id+'">'+
    '<div class="meta">'+(o.repaso?'<span class="chip green">Repaso</span>':'')+(a.total?'<span class="chip mono">'+a.total+' c.</span>':'')+(o.enlace?'<span class="chip brand">'+ic('link','sm')+'Drive</span>':'')+'</div>'+
    '<div><h4>'+esc(o.titulo)+'</h4><p class="by">'+esc(o.compositor||'')+(o.catalogo?' · '+esc(o.catalogo):'')+'</p></div>'+mid+
-   '<div class="pz-card">'+(+o.zonasN?'<span class="pz-cont">'+(+o.zonasN)+(+o.zonasN===1?' pasaje difícil':' pasajes difíciles')+' · '+(+o.zonasRes||0)+(+o.zonasRes===1?' resuelto':' resueltos')+'</span>':'')+
+   '<div class="pz-card">'+(()=>{const e=drvEstado(o);if(!e||e.k==='pendiente')return '';return e.k==='error'?'<button class="pz-drv err" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">Error: ver detalle</button>':'<span class="pz-drv '+e.k+'"'+(e.k==='descargando'?' data-drv-prog="'+o.id+'"':'')+'>'+(e.k==='descargando'?'Descargando…':'Lista para editar')+'</span>'})()+(+o.zonasN?'<span class="pz-cont">'+(+o.zonasN)+(+o.zonasN===1?' pasaje difícil':' pasajes difíciles')+' · '+(+o.zonasRes||0)+(+o.zonasRes===1?' resuelto':' resueltos')+'</span>':'')+
    '<span class="pz-card-b"><button class="btn btn-sm" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">'+ic('note','sm')+' Partitura</button><button class="btn btn-sm" data-act="pz-abrir" data-id="'+o.id+'" data-tab="cuaderno">'+ic('book','sm')+' Cuaderno</button></span></div>'+
    '<div class="foot"><button class="icon-btn" data-act="mover" data-id="'+o.id+'" data-d="-1" aria-label="Mover a la columna anterior"'+(i===0?' disabled':'')+'>'+ic('left','sm')+'</button>'+dots+
    (i<5?'<button class="btn btn-sm" data-act="mover" data-id="'+o.id+'" data-d="1">'+(i===4?'Terminar':'Avanzar')+' '+ic('right','sm')+'</button>':'<span class="chip green">'+ic('check','sm')+'Lista</span>')+'</div></div>';
@@ -3165,8 +3211,14 @@ async function guardarObra(){
   if(o.armonia)for(const k in o.armonia)if(!String(o.armonia[k]).trim())delete o.armonia[k];
   let id=o.id;if(!id){id=uidGen();o.id=id;o.creado=Date.now();o.col=0;o.historial=[{col:0,fecha:today()}]}
   const data=clone(o);delete data.id;
+  const listaO=S.role==='prof'?(S.t.obras||[]):(S.obras||[]);const actual=listaO.find(x=>x.id===id);
+  if(actual)['paginas','drive','zonasN','zonasRes','registro'].forEach(k=>{if(actual[k]!==undefined)data[k]=clone(actual[k])});
+  const fidNuevo=driveId(o.enlace),fidViejo=driveId(actual&&actual.enlace);
   const path=obraBase()+'/'+id;
-  try{await encolar(path,()=>S.db.doc(path).set(data));S.modal=null;renderModal();toast(M.nueva?'Obra agregada a “Sin empezar”':'Obra guardada');if(S.role==='alumno')sincronizar()}
+  try{await encolar(path,()=>S.db.doc(path).set(data));S.modal=null;renderModal();toast(M.nueva?'Obra agregada a “Sin empezar”':'Obra guardada');if(S.role==='alumno')sincronizar();
+    if(fidNuevo&&fidNuevo!==fidViejo){const tiene=(data.paginas||[]).length;
+      if(!tiene)setTimeout(()=>drvDescargar(id,{reemplazar:false}),300);
+      else if(confirm('Cambiaste el enlace de Google Drive de «'+data.titulo+'». ¿Reemplazar su partitura editable por la del enlace nuevo?\n\nLos trazos y zonas de la partitura actual se borrarán, porque podrían no coincidir con la nueva.'))setTimeout(()=>drvDescargar(id,{reemplazar:true}),300)}}
   catch(e){M.err=errMsg(e);renderModal()}
 }
 async function moverObra(id,d){
@@ -3192,7 +3244,7 @@ async function compasSeguro(cc){
 /* ───────── Temporizador ───────── */
 function elapsed(){return S.timer.acc+(S.timer.run?(Date.now()-S.timer.start)/1000:0)}
 function guardarTimer(){ls.set('octavia.timer',S.timer)}
-setInterval(()=>{if(S.timer.run){const el=$('#clock');if(el)el.textContent=mmss(elapsed());const c=$('#cclock');if(c)c.firstChild.textContent=mmss(elapsed())+' ';const fc=$('#fclock');if(fc)fc.textContent=mmss(elapsed());const tc=$('#ctclock');if(tc)tc.textContent=mmss(elapsed())}},500);
+setInterval(()=>{if(S.timer.run){const el=$('#clock');if(el)el.textContent=mmss(elapsed());const c=$('#cclock');if(c)c.firstChild.textContent=mmss(elapsed())+' ';const fc=$('#fclock');if(fc)fc.textContent=mmss(elapsed());const tc=$('#ctclock');if(tc)tc.textContent=mmss(elapsed());const fm=$('#fmclock');if(fm)fm.textContent=mmss(elapsed())}},500);
 async function guardarBloque(){
   const secs=Math.round(elapsed());if(secs<5)return;
   const f=today(),path='alumnos/'+S.uid+'/sesiones/'+f;
@@ -3424,13 +3476,16 @@ const pzIdb=(()=>{let dbp;const abrir=()=>dbp||(dbp=new Promise((res,rej)=>{cons
   return {put:(k,v)=>tx('readwrite',s=>s.put(v,k)),get:k=>tx('readonly',s=>s.get(k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
 const ALM={
   async subir(ruta,blob){
-    if(S.sb){const r=await S.sb.storage.from('partituras').upload(ruta,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(r.error)throw r.error;return 'sb:'+ruta}
+    if(S.sb){const r=await S.sb.storage.from('partituras').upload(ruta,blob,{contentType:'image/jpeg',upsert:true,cacheControl:'31536000'});if(r.error)throw r.error;try{await pzIdb.put('cache:'+ruta,blob)}catch(e){}return 'sb:'+ruta}
     await pzIdb.put(ruta,blob);return 'idb:'+ruta},
   async borrar(u){try{if(String(u).startsWith('sb:')&&S.sb)await S.sb.storage.from('partituras').remove([u.slice(3)]);else if(String(u).startsWith('idb:'))await pzIdb.del(u.slice(4))}catch(e){}},
   async resolver(urls){
     const faltan=[...new Set(urls.filter(u=>u&&!S.pzUrl[u]))];
-    const sb=faltan.filter(u=>u.startsWith('sb:'));
-    for(let i=0;i<sb.length&&S.sb;i+=50){const parte=sb.slice(i,i+50);const r=await S.sb.storage.from('partituras').createSignedUrls(parte.map(u=>u.slice(3)),21600);if(r.error)throw r.error;(r.data||[]).forEach((d,j)=>{if(d&&d.signedUrl)S.pzUrl[parte[j]]=d.signedUrl})}
+    /* Primero la copia guardada en el dispositivo (funciona sin internet) */
+    for(const u of faltan.filter(u=>u.startsWith('sb:'))){try{const b=await pzIdb.get('cache:'+u.slice(3));if(b)S.pzUrl[u]=URL.createObjectURL(b)}catch(e){}}
+    const sb=faltan.filter(u=>u.startsWith('sb:')&&!S.pzUrl[u]);
+    for(let i=0;i<sb.length&&S.sb;i+=50){const parte=sb.slice(i,i+50);const r=await S.sb.storage.from('partituras').createSignedUrls(parte.map(u=>u.slice(3)),21600);if(r.error)throw r.error;(r.data||[]).forEach((d,j)=>{if(d&&d.signedUrl){S.pzUrl[parte[j]]=d.signedUrl;
+      const ruta=parte[j].slice(3);fetch(d.signedUrl).then(x=>x.ok?x.blob():null).then(b=>{if(b)return pzIdb.put('cache:'+ruta,b)}).catch(()=>{})}})}
     for(const u of faltan.filter(u=>u.startsWith('idb:'))){const b=await pzIdb.get(u.slice(4));if(b)S.pzUrl[u]=URL.createObjectURL(b)}
     faltan.filter(u=>/^https:\/\//.test(u)).forEach(u=>{S.pzUrl[u]=u});
   }
@@ -3458,6 +3513,7 @@ const pzBlob=cv=>new Promise((res,rej)=>cv.toBlob(b=>b?res(b):rej(new Error('no 
 
 /* ── Estado de la vista de obra ── */
 const OV=()=>S.ui.ov;
+const PZBOX=()=>(S.ui.ov&&S.ui.ov.embed?$('#fpz'):$('#obrav'))||document.createElement('div');
 function pzObra(){const ov=OV();if(!ov)return null;const L=S.role==='prof'?(S.t.obras||[]):(S.obras||[]);return L.find(o=>o.id===ov.id)||null}
 const pzBase=()=>'alumnos/'+OV().uid;
 const pzRutaObra=()=>pzBase()+'/obras/'+OV().id;
@@ -3474,7 +3530,15 @@ function pzCerrar(){
   const ov=OV();if(!ov)return;
   if(ov._tAnot){clearTimeout(ov._tAnot);pzGuardarAnot(true)}
   if(ov._tCuad){clearTimeout(ov._tCuad);pzGuardarCuad(true)}
-  S.ui.ov=null;const box=$('#obrav');if(box)box.innerHTML='';document.body.style.overflow='';render(true);
+  const box=PZBOX();S.ui.ov=null;if(box)box.innerHTML='';
+  if(!ov.embed){document.body.style.overflow='';render(true)}
+}
+/* Partitura incrustada en Estudio (modo concentración): el MISMO documento de la obra */
+function pzIncrustar(id){
+  const L=S.obras||[];const o=L.find(x=>x.id===id);if(!o||!S.uid)return;
+  S.ui.ov={id,uid:S.uid,embed:true,tab:'partitura',herr:'mover',color:PZ_LAPIZ[0][0],resalt:PZ_RESALT[0][0],zoom:100,err:'',prog:'',
+    paginas:(o.paginas||[]).slice(),anot:null,cuad:null,undo:[],zonaEd:null,pagDel:null,lib:null,cuadEst:''};
+  pzRender();pzCargar();
 }
 async function pzCargar(){
   const ov=OV();const id=ov.id;
@@ -3489,7 +3553,7 @@ async function pzCargar(){
 
 /* ── Render ── */
 function pzRender(){
-  const ov=OV(),box=$('#obrav');if(!box)return;if(!ov){box.innerHTML='';return}
+  const ov=OV(),box=ov&&ov.embed?$('#fpz'):$('#obrav');if(!box)return;if(!ov){box.innerHTML='';return}
   if(ov.soloLib){box.innerHTML=pzDlgLibro();return}
   const o=pzObra();if(!o){pzCerrar();return}
   const sc=box.querySelector('.ov'),top=sc?sc.scrollTop:0,ps=box.querySelector('.pz-scroll'),left=ps?ps.scrollLeft:0;
@@ -3500,14 +3564,14 @@ function pzRender(){
     '<button role="tab" aria-selected="false" data-act="pz-etapas">'+ic('board','sm')+' Etapas</button></div>';
   const err=ov.err?'<div class="ov-err" role="alert"><b>No se pudo completar</b><p>'+esc(ov.err)+'</p><button class="btn btn-sm" data-act="pz-err-x">'+ic('x','sm')+' Cerrar aviso</button></div>':'';
   const cuerpo=ov.tab==='cuaderno'?pzVistaCuaderno():pzVistaPartitura();
-  const cab='<header class="ov-h"><button class="btn btn-sm" data-act="pz-cerrar">'+ic('left','sm')+' Volver</button><div class="ov-t"><b>'+esc(o.titulo)+'</b><small class="muted">'+esc([o.compositor,o.catalogo].filter(Boolean).join(' · '))+'</small></div>'+
+  const cab=ov.embed?'':'<header class="ov-h"><button class="btn btn-sm" data-act="pz-cerrar">'+ic('left','sm')+' Volver</button><div class="ov-t"><b>'+esc(o.titulo)+'</b><small class="muted">'+esc([o.compositor,o.catalogo].filter(Boolean).join(' · '))+'</small></div>'+
     '<span class="chip">'+pzPl(zs.length,'pasaje difícil','pasajes difíciles')+' · '+pzPl(res,'resuelto','resueltos')+'</span></header>'+tabs;
   let raiz=box.querySelector('.ov');
   if(!raiz){box.innerHTML='<div class="ov" role="dialog" aria-modal="true"><div data-r="cab"></div><div data-r="err"></div><div data-r="video"></div><div class="ov-b" data-r="body"></div><div data-r="dlg"></div></div>';raiz=box.querySelector('.ov')}
-  raiz.className='ov'+(ov.tab==='partitura'&&ov.herr!=='mover'?' dibujando':'');raiz.setAttribute('aria-label',o.titulo||'Obra');
+  raiz.className='ov'+(ov.embed?' ov-embed':'')+(ov.tab==='partitura'&&ov.herr!=='mover'?' dibujando':'');raiz.setAttribute('aria-label',o.titulo||'Obra');
   const zona=k=>raiz.querySelector('[data-r="'+k+'"]');
   zona('cab').innerHTML=cab;zona('err').innerHTML=err;zona('body').innerHTML=cuerpo;zona('dlg').innerHTML=pzDlgZona()+pzDlgLibro();
-  const kv=ov.tab==='partitura'?'v:'+(o.youtubeId||'')+':'+(+o.youtubeInicio||0):'';const rv=zona('video');
+  const kv=ov.tab==='partitura'&&!ov.embed?'v:'+(o.youtubeId||'')+':'+(+o.youtubeInicio||0):'';const rv=zona('video');
   if(rv.dataset.k!==kv){rv.dataset.k=kv;rv.innerHTML=kv?pzVideoPanel(o):''}
   const nps=box.querySelector('.pz-scroll');if(nps)nps.scrollLeft=left;
   if(ov.tab==='partitura')requestAnimationFrame(pzAjustarCanvas);
@@ -3526,6 +3590,91 @@ function pzVideoToggle(d){
   const id=d.dataset.yt,t=+d.dataset.t||0;
   r.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?rel=0&playsinline=1&autoplay=1'+(t?'&start='+t:'')+'" title="Video de referencia" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
 }
+function driveId(u){u=String(u||'');const m=u.match(/\/d\/([\w-]{10,})/)||u.match(/[?&]id=([\w-]{10,})/);return m?m[1]:''}
+const GKEY=()=>String(((window.OCTAVIA_GOOGLE||{}).apiKey)||'').trim();
+S.drvEnCurso=S.drvEnCurso||{};
+function drvLista(){return S.role==='prof'?(S.t.obras||[]):(S.obras||[])}
+function drvUid(){return S.role==='prof'?S.tSel:S.uid}
+const DRV_NO_COMPARTIDO="Comparte el archivo en Drive como 'Cualquier persona con el enlace' y vuelve a intentarlo.";
+async function drvErr(r){let j={};try{j=await r.json()}catch(e){}const m=String((j.error||{}).message||'');
+  if(r.status===404)return new Error(DRV_NO_COMPARTIDO);
+  if(r.status===400&&/api key/i.test(m))return new Error('La clave de Google de Octavia no es válida. Revisa config.js.');
+  if(r.status===403&&/(has not been used|is disabled|not enabled)/i.test(m))return new Error('Falta activar «Google Drive API» en Google Cloud para la clave de Octavia.');
+  if(r.status===403&&/refer/i.test(m))return new Error('La clave de Google no permite este sitio: revisa sus restricciones de sitios web.');
+  if(r.status===403&&/(quota|rate|limit)/i.test(m))return new Error('Google limitó las descargas de este archivo por hoy. Intenta más tarde o súbelo a mano.');
+  if(r.status===403||r.status===401)return new Error(DRV_NO_COMPARTIDO);
+  return new Error('Google Drive respondió '+r.status+(m?': '+m:'')+'.')}
+/* Convierte un PDF (Blob) en páginas JPEG de 1600 px y las sube; devuelve [{id,url,ancho,alto}] */
+async function pzPdfAPaginas(blob,rutaDe,prog){
+  const L=await pzPdf();const pdf=await L.getDocument({data:new Uint8Array(await blob.arrayBuffer())}).promise;const out=[];
+  try{const n=pdf.numPages;if(n>PZ_MAXPAG)throw new Error('el PDF tiene '+n+' páginas y el máximo es '+PZ_MAXPAG);
+    for(let i=1;i<=n;i++){if(prog)prog(i,n);
+      const pg=await pdf.getPage(i);const v1=pg.getViewport({scale:1});const vp=pg.getViewport({scale:PZ_ANCHO/v1.width});
+      const cv=document.createElement('canvas');cv.width=PZ_ANCHO;cv.height=Math.round(vp.height);const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
+      await pg.render({canvasContext:cx,viewport:vp,background:'#ffffff',intent:'print'}).promise;const b=await pzBlob(cv);pg.cleanup();
+      const id=uidGen();out.push({id,url:await ALM.subir(rutaDe(id),b),ancho:cv.width,alto:cv.height});cv.width=cv.height=0}}
+  catch(e){for(const pg of out)await ALM.borrar(pg.url);throw e}
+  finally{try{await pdf.destroy()}catch(e){}}
+  return out;
+}
+function drvProgTxt(id,t){S.drvProg=S.drvProg||{};S.drvProg[id]=t;document.querySelectorAll('[data-drv-prog="'+id+'"]').forEach(e=>{e.textContent=t})}
+async function drvDescargar(obraId,opt){
+  opt=opt||{};const o=drvLista().find(x=>x.id===obraId);if(!o)return;const fid=driveId(o.enlace);const uid=drvUid();if(!fid||!uid)return;
+  if(S.drvEnCurso[obraId])return;S.drvEnCurso[obraId]=true;
+  const po='alumnos/'+uid+'/obras/'+obraId;
+  const marcar=async d=>{o.drive=d;try{await encolar(po,()=>S.db.doc(po).update({drive:d}))}catch(x){}};
+  try{
+    await marcar({estado:'descargando',id:fid,msg:'',t:Date.now()});drvProgTxt(obraId,'Descargando…');render(true);if(OV())pzRender();
+    const key=GKEY();if(!key)throw new Error('Octavia todavía no tiene configurada la clave de Google Drive. Mientras tanto, sube el PDF a mano.');
+    const base='https://www.googleapis.com/drive/v3/files/'+encodeURIComponent(fid);let r;
+    try{r=await fetch(base+'?fields=name,mimeType,size&supportsAllDrives=true&key='+encodeURIComponent(key))}catch(e){throw new Error('No hay conexión a internet para descargar desde Drive.')}
+    if(!r.ok)throw await drvErr(r);
+    const meta=await r.json();const tipo=String(meta.mimeType||'');
+    if(!/pdf/i.test(tipo)&&!/^image\//.test(tipo))throw new Error('El archivo de Drive no es un PDF ni una imagen ('+(tipo||'tipo desconocido')+'). Exporta la partitura como PDF.');
+    if(+meta.size>80*1048576)throw new Error('El archivo pesa más de 80 MB. Súbelo a mano o divídelo en partes.');
+    try{r=await fetch(base+'?alt=media&supportsAllDrives=true&key='+encodeURIComponent(key))}catch(e){throw new Error('Se cortó la conexión mientras se descargaba desde Drive.')}
+    if(!r.ok)throw await drvErr(r);
+    const blob=await r.blob();try{await pzIdb.put('pdf:'+uid+':'+obraId,blob)}catch(e){}
+    const rutaDe=pid=>'alumnos/'+uid+'/'+obraId+'/'+pid+'.jpg';let nuevas;
+    if(/pdf/i.test(tipo))nuevas=await pzPdfAPaginas(blob,rutaDe,(i,n)=>drvProgTxt(obraId,'Creando la partitura editable: página '+i+' de '+n+'…'));
+    else{const im=await pzDecodificar(new File([blob],meta.name||'imagen',{type:tipo}));const w0=im.width||im.naturalWidth,h0=im.height||im.naturalHeight;const k=Math.min(1,PZ_ANCHO/w0);
+      const cv=document.createElement('canvas');cv.width=Math.round(w0*k);cv.height=Math.round(h0*k);const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);cx.drawImage(im,0,0,cv.width,cv.height);
+      const id=uidGen();nuevas=[{id,url:await ALM.subir(rutaDe(id),await pzBlob(cv)),ancho:cv.width,alto:cv.height}]}
+    const viejas=(o.paginas||[]).slice();const paginas=opt.reemplazar?nuevas:viejas.concat(nuevas);
+    const d={estado:'lista',id:fid,msg:'',t:Date.now()};
+    await encolar(po,()=>S.db.doc(po).update({paginas,drive:d}));o.paginas=paginas;o.drive=d;
+    if(opt.reemplazar&&viejas.length){
+      const pa='alumnos/'+uid+'/anotaciones/'+obraId;const ids=new Set(viejas.map(x=>x.id));
+      try{const a=await S.db.doc(pa).get();if(a.exists){const da=a.data();await encolar(pa,()=>S.db.doc(pa).set({trazos:(da.trazos||[]).filter(t=>!ids.has(t.p)),zonas:(da.zonas||[]).filter(z=>!ids.has(z.p)),upd:Date.now()}));
+        await encolar(po,()=>S.db.doc(po).update({zonasN:0,zonasRes:0}))}}catch(e){}
+      for(const v of viejas)if(!v.libro)await ALM.borrar(v.url);
+    }
+    try{await ALM.resolver(nuevas.map(x=>x.url))}catch(e){}
+    toast('Partitura lista para editar: '+(o.titulo||'obra'));
+  }catch(e){await marcar({estado:'error',id:fid,msg:pzMotivo(e),t:Date.now()})}
+  finally{delete S.drvEnCurso[obraId];if(S.drvProg)delete S.drvProg[obraId];
+    if(OV()&&OV().id===obraId&&!OV().embed){OV().paginas=(o.paginas||[]).slice();try{await ALM.resolver(OV().paginas.map(x=>x.url))}catch(e){}}
+    render(true);if(OV())pzRender();renderFocus();
+    /* El estado nuevo llega también por la base de datos: refrescar otra vez cuando esté */
+    [700,2000].forEach(ms=>setTimeout(()=>{if(OV()&&!pzGesto)pzRender();renderFocus()},ms))}
+}
+/* Estado de la partitura editable de una obra con enlace de Drive */
+function drvEstado(o){
+  if(!o||!driveId(o.enlace))return null;const d=o.drive||{};
+  if(S.drvEnCurso[o.id])return {k:'descargando',t:(S.drvProg||{})[o.id]||'Descargando…'};
+  if(d.estado==='descargando')return Date.now()-(+d.t||0)>10*60000?{k:'error',t:'La descarga se interrumpió. Vuelve a intentarlo.'}:{k:'descargando',t:'Descargando…'};
+  if((o.paginas||[]).length)return {k:'lista',t:'Lista para editar'};
+  if(d.estado==='error')return {k:'error',t:d.msg||'No se pudo descargar.'};
+  return {k:'pendiente',t:'Sin partitura editable todavía'};
+}
+function drvPanel(o,enEstudio){
+  const e=drvEstado(o);if(!e||e.k==='lista')return '';
+  const subir=enEstudio?'<button class="btn" data-act="drv-manual" data-id="'+o.id+'">'+ic('plus','sm')+' Subir PDF manualmente</button>':'<button class="btn" data-act="pz-pdf">'+ic('plus','sm')+' Subir PDF manualmente</button>';
+  const ver='<a class="btn btn-ghost" href="'+esc(o.enlace)+'" target="_blank" rel="noopener">'+ic('link','sm')+' Ver original en Drive</a>';
+  if(e.k==='descargando')return '<div class="drv-panel"><b>'+ic('clock','sm')+' Creando tu partitura editable desde Drive</b><p class="muted" data-drv-prog="'+o.id+'">'+esc(e.t)+'</p>'+ver+'</div>';
+  if(e.k==='error')return '<div class="drv-panel err" role="alert"><b>No se pudo crear la partitura desde Drive</b><p>'+esc(e.t)+'</p><div class="row-acts"><button class="btn btn-primary" data-act="drv-crear" data-id="'+o.id+'">'+ic('right','sm')+' Volver a intentar</button>'+subir+ver+'</div></div>';
+  return '<div class="drv-panel"><b>Esta obra tiene su partitura en Google Drive</b><p class="muted">Créala aquí como partitura editable para rayarla en el Cuaderno y en Estudio.</p><div class="row-acts"><button class="btn btn-primary" data-act="drv-crear" data-id="'+o.id+'">'+ic('plus','sm')+' Crear partitura editable</button>'+subir+ver+'</div></div>';
+}
 function pzVistaPartitura(){
   const ov=OV();const pags=ov.paginas;
   const subir='<div class="pz-subir"><button class="btn" data-act="pz-pdf">'+ic('plus','sm')+' PDF de mis documentos</button>'+
@@ -3534,7 +3683,8 @@ function pzVistaPartitura(){
     '<input class="pz-oculto" type="file" id="pz-in-pdf" accept="application/pdf,.pdf" tabindex="-1" aria-hidden="true">'+
     '<input class="pz-oculto" type="file" id="pz-in-img" accept="image/*" multiple tabindex="-1" aria-hidden="true"></div>'+
     '<p class="pz-prog" id="pz-prog" role="status" aria-live="polite"'+(ov.prog?'':' hidden')+'>'+esc(ov.prog)+'</p>';
-  if(!pags.length)return subir+'<div class="card"><p class="vacio">Aún no hay partitura en esta obra. Súbela en PDF o en fotos y podrás escribir, resaltar y marcar los pasajes difíciles.</p></div>';
+  const drvP=pzObra()?drvPanel(pzObra(),false):'';
+  if(!pags.length)return drvP+subir+'<div class="card"><p class="vacio">Aún no hay partitura en esta obra. Súbela en PDF o en fotos y podrás escribir, resaltar y marcar los pasajes difíciles.</p></div>';
   if(!ov.anot)return subir+'<div class="card"><p class="vacio">Cargando tus anotaciones…</p></div>';
   const dib=ov.herr==='lapiz'||ov.herr==='resaltador';
   const colores=ov.herr==='lapiz'?PZ_LAPIZ.map(([c,n])=>'<button class="pz-col'+(ov.color===c?' on':'')+'" data-act="pz-color" data-c="'+c+'" style="--c:'+c+'" aria-label="Lápiz '+n+'" aria-pressed="'+(ov.color===c)+'"></button>').join(''):
@@ -3586,10 +3736,10 @@ function pzDlgZona(){
 /* ── Lienzo: tamaño, dibujo y lectura de trazos ── */
 function pzAjustarCanvas(){
   const ov=OV();if(!ov||!ov.anot)return;const dpr=Math.min(window.devicePixelRatio||1,2.5);
-  document.querySelectorAll('#obrav .pz-cv').forEach(cv=>{const r=cv.getBoundingClientRect();if(!r.width)return;
+  PZBOX().querySelectorAll('.pz-cv').forEach(cv=>{const r=cv.getBoundingClientRect();if(!r.width)return;
     const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}pzDibujarPagina(cv.dataset.p)});
 }
-function pzCanvas(pid){return document.querySelector('#obrav .pz-cv[data-p="'+pid+'"]')}
+function pzCanvas(pid){return PZBOX().querySelector('.pz-cv[data-p="'+pid+'"]')}
 function pzTrazar(cx,t,W,H){
   const pts=t.pts||[];if(!pts.length)return;cx.save();cx.globalAlpha=t.t==='resaltador'?0.38:1;cx.strokeStyle=t.c;cx.fillStyle=t.c;cx.lineWidth=Math.max(1,t.w*W);cx.lineCap=t.t==='resaltador'?'butt':'round';cx.lineJoin='round';
   if(pts.length===1){cx.beginPath();cx.arc(pts[0][0]*W,pts[0][1]*H,cx.lineWidth/2,0,Math.PI*2);cx.fill()}
@@ -3615,7 +3765,7 @@ function pzDown(e){
   e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
   const pid=cv.dataset.p,p=pzPunto(e,cv);
   if(ov.herr==='borrador'){pzGesto={tipo:'borrar',pid,cv};pzBorrarEn(pid,p,cv);return}
-  if(ov.herr==='zona'){const capa=document.querySelector('#obrav .pz-zonas[data-p="'+pid+'"]');const d=document.createElement('div');d.className='pz-zona temp';capa.appendChild(d);pzGesto={tipo:'zona',pid,cv,ini:p,fin:p,div:d};return}
+  if(ov.herr==='zona'){const capa=PZBOX().querySelector('.pz-zonas[data-p="'+pid+'"]');const d=document.createElement('div');d.className='pz-zona temp';capa.appendChild(d);pzGesto={tipo:'zona',pid,cv,ini:p,fin:p,div:d};return}
   const res=ov.herr==='resaltador';
   pzGesto={tipo:'trazo',pid,cv,t:{id:uidGen(),p:pid,t:res?'resaltador':'lapiz',c:res?ov.resalt:ov.color,w:res?0.018:0.0028,pts:[[pzR(p[0]),pzR(p[1])]]}};
   pzDibujarPagina(pid,pzGesto.t);
@@ -3639,7 +3789,7 @@ function pzUp(e){
     if(w<0.03||h<0.012){toast('Arrastra un rectángulo más grande sobre el pasaje.');return}
     ov.zonaEd={nueva:true,z:{id:uidGen(),p:g.pid,x:pzR(x),y:pzR(y),w:pzR(w),h:pzR(h),tipo:'lectura',compases:'',escalon:1,nota:'',resuelto:false}};pzRender();const s=$('#pzz-tipo');if(s)s.focus()}
 }
-function pzBarraDeshacer(){const ov=OV();const b=document.querySelector('#obrav [data-act="pz-deshacer"]');if(!b)return;b.disabled=!ov.undo.length;const s=b.querySelector('span');if(s)s.textContent='Deshacer'+(ov.undo.length?' ('+ov.undo.length+')':'')}
+function pzBarraDeshacer(){const ov=OV();const b=PZBOX().querySelector('[data-act="pz-deshacer"]');if(!b)return;b.disabled=!ov.undo.length;const s=b.querySelector('span');if(s)s.textContent='Deshacer'+(ov.undo.length?' ('+ov.undo.length+')':'')}
 function pzUndoPush(op){const ov=OV();ov.undo.push(op);if(ov.undo.length>PZ_DESHACER)ov.undo.shift()}
 function pzDeshacer(){
   const ov=OV();const op=ov.undo.pop();if(!op)return;const A=ov.anot;
@@ -3674,8 +3824,10 @@ async function pzGuardarCuad(){
 function pzProg(t){const ov=OV();if(!ov)return;ov.prog=t;const e=$('#pz-prog');if(e){e.textContent=t;e.hidden=!t}}
 const pzRutaPag=id=>'alumnos/'+OV().uid+'/'+OV().id+'/'+id+'.jpg';
 async function pzAgregarPaginas(nuevas){
-  const ov=OV();ov.paginas=ov.paginas.concat(nuevas);const po=pzRutaObra();
-  await encolar(po,()=>S.db.doc(po).update({paginas:ov.paginas}));
+  const ov=OV();ov.paginas=ov.paginas.concat(nuevas);const po=pzRutaObra();const ob=pzObra();
+  const extra=ob&&ob.drive&&ob.drive.estado!=='lista'?{drive:Object.assign({},ob.drive,{estado:'lista',msg:'',t:Date.now()})}:{};
+  if(ob&&extra.drive)ob.drive=extra.drive;
+  await encolar(po,()=>S.db.doc(po).update(Object.assign({paginas:ov.paginas},extra)));
   try{await ALM.resolver(nuevas.map(p=>p.url))}catch(e){}
 }
 async function pzSubirPdf(file){
@@ -3770,7 +3922,7 @@ async function pzLibSubir(file,titulo){
   const ov=OV();const L=ov.lib;L.err='';const lid=uidGen();const pags=[];let pdf=null;
   try{const lib=await pzPdf();pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;const n=pdf.numPages;
     if(n>300)throw new Error('el libro tiene '+n+' páginas y el máximo es 300');
-    for(let i=1;i<=n;i++){L.prog='Convirtiendo página '+i+' de '+n+'…';const e=document.querySelector('#obrav .pz-lib-dlg .pz-prog');if(e)e.textContent=L.prog;else pzRender();
+    for(let i=1;i<=n;i++){L.prog='Convirtiendo página '+i+' de '+n+'…';const e=PZBOX().querySelector('.pz-lib-dlg .pz-prog');if(e)e.textContent=L.prog;else pzRender();
       const pg=await pdf.getPage(i);const v1=pg.getViewport({scale:1});const vp=pg.getViewport({scale:PZ_ANCHO/v1.width});const cv=document.createElement('canvas');cv.width=PZ_ANCHO;cv.height=Math.round(vp.height);const cx=cv.getContext('2d');cx.fillStyle='#ffffff';cx.fillRect(0,0,cv.width,cv.height);
       await pg.render({canvasContext:cx,viewport:vp,background:'#ffffff',intent:'print'}).promise;const blob=await pzBlob(cv);pg.cleanup();const id=uidGen();pags.push({id,url:await ALM.subir('libros/'+lid+'/'+id+'.jpg',blob),ancho:cv.width,alto:cv.height});cv.width=cv.height=0}
     const p='eventos/libro-'+lid;await encolar(p,()=>S.db.doc(p).set({tipo:'libro',cfg:true,titulo,paginas:pags,obras:[],creado:Date.now()}));
@@ -3821,7 +3973,10 @@ function pzPrevDibujar(){
 /* ── Acciones ── */
 Object.assign(ACT,{
   'pz-abrir':(t,e)=>{e.stopPropagation();pzAbrir(t.dataset.id,t.dataset.tab)},
+  'focus-panel':()=>{S.ui.fpanel=!S.ui.fpanel;renderFocus()},
   'pz-cerrar':()=>pzCerrar(),
+  'drv-crear':t=>{const id=t.dataset.id;const o=drvLista().find(x=>x.id===id);if(!o)return;drvDescargar(id,{reemplazar:false})},
+  'drv-manual':t=>{S.drvManual=t.dataset.id;const i=$('#drv-in-pdf');if(i){i.value='';i.click()}},
   'pz-tab':t=>{const ov=OV();if(ov.tab==='cuaderno'&&ov._tCuad){clearTimeout(ov._tCuad);pzGuardarCuad()}ov.tab=t.dataset.t;pzRender()},
   'pz-etapas':()=>{const id=OV().id;pzCerrar();abrirObra(id)},
   'pz-err-x':()=>{OV().err='';pzRender()},
@@ -3851,12 +4006,12 @@ Object.assign(ACT,{
   'pz-lib-cerrar':()=>{if(OV().soloLib)return pzCerrar();OV().lib=null;pzRender()},
   'pz-lib-fondo':(t,e)=>{if(e.target===t){if(OV().soloLib)return pzCerrar();OV().lib=null;pzRender()}},
   'pz-libros':()=>{S.ui.ov={soloLib:true,lib:null,paginas:[],undo:[]};document.body.style.overflow='hidden';pzLibAbrir()},
-  'pz-lib-pdf':()=>{const f=document.querySelector('#obrav [data-form="pz-lib-nuevo"]');const tt=f&&f.titulo.value.trim();if(!tt){OV().lib.err='Escribe primero el título del libro.';pzRender();const i=$('#pzl-t');if(i)i.focus();return}OV().lib.tit=tt;const i=$('#pz-in-lib');if(i){i.value='';i.click()}},
+  'pz-lib-pdf':()=>{const f=PZBOX().querySelector('[data-form="pz-lib-nuevo"]');const tt=f&&f.titulo.value.trim();if(!tt){OV().lib.err='Escribe primero el título del libro.';pzRender();const i=$('#pzl-t');if(i)i.focus();return}OV().lib.tit=tt;const i=$('#pz-in-lib');if(i){i.value='';i.click()}},
   'pz-lib-usar':t=>pzLibUsar(t.dataset.l,t.dataset.o)
 });
 /* Eventos propios de la vista (lienzo, archivos y cuaderno) */
-(function(){
-  const box=$('#obrav');if(!box)return;
+function pzEnganchar(box){
+  if(!box||box.dataset.pzOk)return;box.dataset.pzOk='1';
   box.addEventListener('pointerdown',pzDown);box.addEventListener('pointermove',pzMove);box.addEventListener('pointerup',pzUp);box.addEventListener('pointercancel',pzUp);
   box.addEventListener('change',e=>{const t=e.target;
     if(t.id==='pz-in-pdf'&&t.files&&t.files[0])pzSubirPdf(t.files[0]);
@@ -3868,14 +4023,28 @@ Object.assign(ACT,{
     if(h)document.execCommand('insertHTML',false,pzLimpiar(h));else if(tx)document.execCommand('insertText',false,tx)});
   box.addEventListener('paste',e=>{if(!e.target.closest||!e.target.closest('#pz-cuad'))return;const h=e.clipboardData&&e.clipboardData.getData('text/html');if(h){e.preventDefault();document.execCommand('insertHTML',false,pzLimpiar(h))}});
   box.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pz-video'))pzVideoToggle(d)},true);
+  box.addEventListener('load',e=>{if(e.target.tagName==='IMG')pzAjustarCanvas()},true);
+}
+(function(){
+  pzEnganchar($('#obrav'));
+  /* Subir el PDF a mano desde Estudio cuando Drive falla: crea la misma partitura de la obra */
+  document.addEventListener('change',async e=>{const t=e.target;if(t.id!=='drv-in-pdf'||!t.files||!t.files[0])return;const id=S.drvManual;const o=(S.obras||[]).find(x=>x.id===id);if(!o)return;
+    const po='alumnos/'+S.uid+'/obras/'+id;S.drvEnCurso[id]=true;drvProgTxt(id,'Creando la partitura editable…');renderFocus();
+    try{const nuevas=await pzPdfAPaginas(t.files[0],pid=>'alumnos/'+S.uid+'/'+id+'/'+pid+'.jpg',(i,n)=>drvProgTxt(id,'Creando la partitura editable: página '+i+' de '+n+'…'));
+      const paginas=(o.paginas||[]).concat(nuevas);const d=Object.assign({},o.drive||{},{estado:'lista',msg:'',t:Date.now()});
+      await encolar(po,()=>S.db.doc(po).update({paginas,drive:d}));o.paginas=paginas;o.drive=d;toast('Partitura lista para editar')}
+    catch(x){const d={estado:'error',id:driveId(o.enlace),msg:'No se pudo usar ese PDF: '+pzMotivo(x),t:Date.now()};o.drive=d;try{await encolar(po,()=>S.db.doc(po).update({drive:d}))}catch(y){}}
+    finally{delete S.drvEnCurso[id];render(true);renderFocus()}});
   document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='pz-est'){const was=!!S.ui.estPart;S.ui.estPart=d.open;if(d.open&&!was)render(true)}},true);
   document.addEventListener('load',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('pzp-img'))pzPrevDibujar()},true);
   let tR;window.addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(()=>{if(OV()&&OV().tab==='partitura')pzAjustarCanvas();pzPrevDibujar()},150)});
-  box.addEventListener('load',e=>{if(e.target.tagName==='IMG')pzAjustarCanvas()},true);
+  /* Guardar al salir o pasar a segundo plano, para no perder el último trazo */
+  const flush=()=>{const ov=OV();if(!ov)return;if(ov._tAnot){clearTimeout(ov._tAnot);ov._tAnot=null;pzGuardarAnot()}if(ov._tCuad){clearTimeout(ov._tCuad);ov._tCuad=null;pzGuardarCuad()}};
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});window.addEventListener('pagehide',flush);
 })();
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;if(t.tagName==='INPUT'&&t.type==='checkbox'){ACT[t.dataset.act]&&ACT[t.dataset.act](t,e);return}const f=ACT[t.dataset.act];if(f){if(t.tagName==='A'&&t.dataset.act!=='ir'){}f(t,e)}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.ov){const ov=S.ui.ov;if(ov.zonaEd)ov.zonaEd=null;else if(ov.lib&&!ov.soloLib)ov.lib=null;else if(ov.pagDel)ov.pagDel=null;else{pzCerrar();return}pzRender();return}if(e.key==='Escape'&&S.ui.bibLista&&S.view==='biblioteca'){S.ui.bibLista=null;render(true);return}if(e.key==='Escape'&&(S.ui.claveReset||S.ui.claveCambiar)){S.ui.claveReset=null;S.ui.claveCambiar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.asegurar){S.ui.asegurar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.nombreEd){S.ui.nombreEd=null;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.borrar){S.ui.borrar=null;render(true);return}if(e.key==='Escape'&&S.ui.focus&&!S.modal){focusCerrar();return}if(e.key==='Escape'&&S.modal){S.modal=null;renderModal()}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('oc')&&e.target===document.activeElement){e.preventDefault();abrirObra(e.target.dataset.id)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.ov&&!(S.ui.ov.embed&&!S.ui.ov.zonaEd&&!S.ui.ov.pagDel)){const ov=S.ui.ov;if(ov.zonaEd)ov.zonaEd=null;else if(ov.lib&&!ov.soloLib)ov.lib=null;else if(ov.pagDel)ov.pagDel=null;else{pzCerrar();return}pzRender();return}if(e.key==='Escape'&&S.ui.bibLista&&S.view==='biblioteca'){S.ui.bibLista=null;render(true);return}if(e.key==='Escape'&&(S.ui.claveReset||S.ui.claveCambiar)){S.ui.claveReset=null;S.ui.claveCambiar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.asegurar){S.ui.asegurar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.nombreEd){S.ui.nombreEd=null;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.borrar){S.ui.borrar=null;render(true);return}if(e.key==='Escape'&&S.ui.focus&&!S.modal){focusCerrar();return}if(e.key==='Escape'&&S.modal){S.modal=null;renderModal()}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('oc')&&e.target===document.activeElement){e.preventDefault();abrirObra(e.target.dataset.id)}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('bib-acc')&&d.dataset.g){(S.ui.bibAb=S.ui.bibAb||{})[d.dataset.g]=d.open}},true);
 document.addEventListener('input',async e=>{
   const t=e.target;
