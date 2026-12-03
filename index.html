@@ -100,7 +100,20 @@ html.nativa input,html.nativa textarea,html.nativa [contenteditable],html.nativa
 .pz-oculto{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;pointer-events:none;left:0;top:0}
 .pz-prog{margin:0;font-weight:600;color:var(--brand)}
 .pz-barra{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px}
-@media (min-width:900px){.pz-barra{position:sticky;top:-12px;z-index:5}}
+.pz-barra{position:sticky;top:-12px;z-index:5}
+@media (max-width:899px){
+  .pz-barra{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding:6px;border-radius:0 0 14px 14px;margin:0 -12px;box-shadow:0 6px 14px rgba(27,31,42,.10)}
+  .pz-barra::-webkit-scrollbar{display:none}
+  .pz-barra .pz-grupo{display:contents}
+  .pz-barra>*,.pz-barra .pz-grupo>*{flex:none}
+  .pz-barra [data-act="pz-deshacer"]{order:1}
+  .pz-barra .pz-col{order:2}
+  .pz-barra [data-act="pz-zoom"],.pz-barra .pz-zoomv{order:3}
+  .pz-barra .pz-ayuda{display:none}
+  .pz-barra .pz-tool{padding:0 10px}
+  .pz-barra .pz-tool span{display:none}
+  .pz-barra .pz-col{width:32px;height:32px;margin:6px 2px}
+}
 .pz-grupo{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
 .pz-tool{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:0 10px;font:600 .85rem/1 var(--f-body);cursor:pointer}
 .pz-tool.on{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -151,7 +164,7 @@ html.nativa input,html.nativa textarea,html.nativa [contenteditable],html.nativa
 .pz-lib-ob input[name=titulo]{flex:3 1 180px}
 .pz-lib-nuevo .f{flex:1 1 220px}
 @media (max-width:899px){.ov-h .chip{display:none}.pz-tool span{font-size:.8rem}}
-@media (max-width:420px){.pz-tool{padding:0 8px}.pz-tool span{display:none}.pz-tool[data-act="pz-deshacer"] span{display:inline}.pz-subir .btn{flex:1 1 100%}}
+@media (max-width:420px){.pz-subir .btn{flex:1 1 100%}}
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ic.fill{fill:currentColor;stroke:none}
 .ic.sm{width:16px;height:16px}
