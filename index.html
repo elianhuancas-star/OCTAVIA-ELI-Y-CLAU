@@ -1553,6 +1553,59 @@ body.consola-oculta main{padding-bottom:96px!important}
   body.consola-oculta main{padding-bottom:150px!important}
   .c-confirm{left:0;right:0}
 }
+/* ═══ Navegación responsive: teléfono y tablet (menos de 1280 px o táctil sin mouse) ═══ */
+.mas[hidden],.cexp{display:none}
+@media (max-width:1279px),(hover:none) and (pointer:coarse){
+  :root{--tab-h:64px}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .appbar{display:flex;position:sticky;top:0;z-index:30;align-items:center;justify-content:flex-start;gap:12px;background:var(--fondo);padding:calc(6px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));min-height:0}
+  .appbar .mark{flex-direction:row;gap:8px}
+  .appbar .mark .sq{width:30px;height:30px;border-radius:9px;font-size:.78rem}
+  .appbar .mark .sq::before{display:none}
+  .appbar .mark small{font:800 14px/1 var(--f-body);color:var(--tinta)}
+  #appbar-r{display:none!important}
+  main{padding-top:6px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:calc(var(--console-h) + var(--tab-h) + 40px + env(safe-area-inset-bottom,0px))!important}
+  body.consola-oculta main{padding-bottom:calc(var(--tab-h) + 96px + env(safe-area-inset-bottom,0px))!important}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;height:calc(var(--tab-h) + env(safe-area-inset-bottom,0px));padding:0 max(4px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left,0px));background:#fff;border-top:1px solid var(--linea);align-items:stretch}
+  .tabbar a,.tabbar .tb-mas{flex:1;min-width:48px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border:0;border-radius:0;background:transparent!important;text-decoration:none;color:var(--suave);font:600 12px/1 var(--f-body);position:relative;cursor:pointer}
+  .tabbar a .ic,.tabbar .tb-mas .ic{width:22px;height:22px}
+  .tabbar .tb-mas .ic{fill:currentColor;stroke:none}
+  .tabbar a[aria-current="page"],.tabbar .tb-mas[aria-current="page"],.tabbar .tb-mas[aria-expanded="true"]{color:var(--acento);font-weight:700}
+  .tabbar .dot-badge{position:absolute;top:6px;right:calc(50% - 24px)}
+  .tabbar .dot-mas{position:absolute;top:10px;right:calc(50% - 16px);width:9px;height:9px;border-radius:50%;background:var(--rojo);box-shadow:0 0 0 2px #fff}
+  .console{left:8px!important;right:8px!important;bottom:calc(var(--tab-h) + 8px + env(safe-area-inset-bottom,0px))!important;border-radius:16px;padding-bottom:10px!important}
+  .ctab{left:auto!important;right:max(12px,env(safe-area-inset-right,0px))!important;transform:none!important;bottom:calc(var(--tab-h) + 12px + env(safe-area-inset-bottom,0px))!important}
+  .toast{bottom:calc(var(--console-h) + var(--tab-h) + 24px + env(safe-area-inset-bottom,0px))}
+  /* Hoja «Más» que sube desde abajo (mismos colores del menú lateral) */
+  .mas{position:fixed;inset:0;z-index:60}
+  .mas-fondo{position:absolute;inset:0;background:rgba(15,21,32,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease}
+  .mas-hoja{width:100%;max-width:560px;max-height:85vh;overflow-y:auto;background:var(--tinta);color:#fff;border-radius:20px 20px 0 0;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;animation:mas-sube .22s cubic-bezier(.2,.8,.2,1)}
+  @keyframes mas-sube{from{transform:translateY(100%)}to{transform:none}}
+  .mas-asa{align-self:center;width:40px;height:4px;border-radius:4px;background:rgba(255,255,255,.3)}
+  .mas-h{display:flex;align-items:center;justify-content:space-between}
+  .mas-h b{font:800 16px/1 var(--f-body)}
+  .mas-x{min-width:48px;min-height:48px;border:0;border-radius:12px;background:rgba(255,255,255,.08);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .mas-links{display:flex;flex-direction:column;gap:4px}
+  .mas-links a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;color:#fff;text-decoration:none;font:600 15px/1 var(--f-body);position:relative}
+  .mas-links a[aria-current="page"]{background:rgba(255,255,255,.1)}
+  .mas-links a .dot-badge{position:static;margin-left:auto}
+  .mas-foot{margin-top:0}
+  .mas-foot button,.mas-foot a{min-height:44px}
+}
+/* Consola compacta en teléfono (vertical u horizontal): play, tiempo y desplegar */
+@media (max-width:760px),(max-height:500px){
+  .cexp{display:inline-grid;place-items:center}
+  .console:not(.exp){display:flex!important;align-items:center;gap:10px;padding:8px 10px!important;min-height:0}
+  .console:not(.exp) .now{flex:none}
+  .console:not(.exp) .now .t,.console:not(.exp) .metro{display:none!important}
+  .console:not(.exp) .right{display:flex;flex:1;align-items:center;justify-content:flex-end;gap:6px}
+  .console:not(.exp) .right>*:not(.clock):not(.cexp):not(.fbtn){display:none!important}
+  .console:not(.exp) .right .clock{margin-right:auto}
+  .console:not(.exp) .clock small{display:none}
+  body:not(.consola-exp){--console-h:64px}
+  body.consola-exp{--console-h:192px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <div class="app">
@@ -1578,6 +1631,7 @@ body.consola-oculta main{padding-bottom:96px!important}
 <div class="console" id="console" hidden></div>
 <div class="concentra" id="focus" role="dialog" aria-modal="true" aria-label="Modo concentración" hidden><div class="focus-doc" id="focus-doc"></div><div class="focus-ctl" id="focus-ctl"></div></div>
 <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
+<div class="mas" id="mas" hidden></div>
 <div id="modal"></div>
 <div id="dlg"></div>
 <div id="obrav"></div>
@@ -1809,11 +1863,24 @@ function renderNav(){
   const item=([id,n,i])=>{const b=(id==='evidencias'&&nuevos)?'<span class="dot-badge">'+nuevos+'</span>':(id==='panel'&&pend)?'<span class="dot-badge">'+pend+'</span>':'';
     return '<a href="#'+id+'"'+(S.view===id?' aria-current="page"':'')+'>'+ic(i)+'<span>'+n+'</span>'+b+'</a>'};
   $('#nav').innerHTML=rutas().map(item).join('');
-  $('#tabbar').innerHTML=rutas().filter(r=>S.role==='prof'||r[0]!=='metodo').map(item).join('');
+  const R=rutas(),prim=R.slice(0,4),resto=R.slice(4);
+  const badgeResto=resto.some(([id])=>id==='evidencias'&&nuevos)||resto.some(([id])=>id==='panel'&&pend);
+  const enResto=resto.some(([id])=>id===S.view);
+  $('#tabbar').innerHTML=prim.map(item).join('')+'<button type="button" class="tb-mas" data-act="mas-abrir" aria-haspopup="dialog" aria-expanded="'+!!S.ui.mas+'"'+(enResto?' aria-current="page"':'')+'><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>Más</span>'+(badgeResto?'<span class="dot-mas" aria-label="Hay pendientes"></span>':'')+'</button>';
   const nombre=S.role==='alumno'&&S.perfil?S.perfil.nombre:'Profesora';
   const modo=S.isOwner?'<div class="mode"><small>Ver como</small><div class="seg" role="group" aria-label="Cambiar vista"><button data-act="modo" data-m="prof" aria-pressed="'+(S.role==='prof')+'">Profesora</button><button data-act="modo" data-m="alumno" aria-pressed="'+(S.role==='alumno')+'">Alumno</button></div>'+(S.role==='alumno'?'<button class="del" data-act="prueba-borrar">'+(S.confirmPrueba?'¿Borrar? Toca otra vez':'Borrar prueba')+'</button>':'')+'</div>':'';
   $('#sidefoot').innerHTML='<button class="fork" data-act="fork" title="Toca un La de 440 Hz para afinar el oído">'+ic('note','sm')+'La 440</button>'+modo+'<div class="me"><span class="av">'+esc((nombre||'?').trim()[0]||'?').toUpperCase()+'</span><b>'+esc(nombre)+'</b>'+(S.role==='alumno'&&S.perfil?'<button class="lapiz claro" data-act="nombre-editar" data-id="'+S.uid+'" aria-label="Editar mi nombre" title="Editar mi nombre">'+ic('pen','sm')+'</button>':'')+'</div>'+(S.sb&&!S.anon?'<button class="del salir" data-act="salir">Cerrar sesión</button>':'')+(S.sb&&S.anon&&S.role==='alumno'?'<button class="del salir asegurar-l" data-act="asegurar-abrir">Agregar correo y contraseña</button>':'')+(S.sb&&!S.anon?'<button class="del salir" data-act="clave-cambiar">Cambiar mi contraseña</button>':'')+(S.sb&&!S.isOwner?'<a class="del salir" href="#profesora">Soy la profesora</a>':'');
+  renderMas(resto,item);
   $('#appbar-r').innerHTML='<button class="forkb" data-act="fork" aria-label="Tocar La 440">'+ic('note','sm')+'</button>'+(S.role==='alumno'?'<a class="forkb" href="#metodo" aria-label="Método">'+ic('book','sm')+'</a>':'')+(S.isOwner?'<button class="modeb" data-act="modo" data-m="'+(S.role==='prof'?'alumno':'prof')+'">'+(S.role==='prof'?'Ver alumno':'Ver profesora')+'</button>':'')+(S.sb&&!S.anon?'<button class="modeb" data-act="salir">Salir</button>':'');
+}
+function renderMas(resto,item){
+  const box=$('#mas');if(!box)return;
+  if(!S.ui.mas){box.hidden=true;box.innerHTML='';return}
+  box.hidden=false;
+  box.innerHTML='<div class="mas-fondo" data-act="mas-fondo"><div class="mas-hoja" role="dialog" aria-modal="true" aria-label="Más opciones"><span class="mas-asa" aria-hidden="true"></span>'+
+    '<div class="mas-h"><b>Más</b><button class="mas-x" data-act="mas-cerrar" aria-label="Cerrar">'+ic('x','sm')+'</button></div>'+
+    (resto.length?'<nav class="mas-links" aria-label="Más secciones">'+resto.map(item).join('')+'</nav>':'')+
+    '<div class="side-foot mas-foot">'+$('#sidefoot').innerHTML+'</div></div></div>';
 }
 function vista(){
   if(S.estado==='login')return vLogin();
@@ -2272,7 +2339,7 @@ function renderConsole(){
   const act=document.activeElement;if(act&&el.contains(act)&&act.tagName==='INPUT'){S.consolaPend=true;syncMetro();renderFocus();return}
   S.consolaPend=false;
   const oculta=!!S.ui.consolaOculta,cp=compasActual(),pat=COMPASES[cp];
-  el.classList.toggle('oculta',oculta);el.setAttribute('aria-hidden',oculta?'true':'false');
+  el.classList.toggle('oculta',oculta);el.classList.toggle('exp',!!S.ui.consolaExp);document.body.classList.toggle('consola-exp',!!S.ui.consolaExp);el.setAttribute('aria-hidden',oculta?'true':'false');
   const confirmar=S.ui.resetAsk?'<div class="c-confirm" role="alertdialog" aria-label="Reiniciar el reloj"><span><b>¿Guardar antes de reiniciar?</b> Tienes '+mmss(t)+' sin guardar.</span><div><button class="c-btn pri" data-act="reset-guardar">Guardar y reiniciar</button><button class="c-btn" data-act="reset-si">Reiniciar sin guardar</button><button class="c-btn ghost" data-act="reset-no">Cancelar</button></div></div>':'';
   el.innerHTML=confirmar+'<div class="now"><button class="play" data-act="'+(S.timer.run?'t-pausa':'c-play')+'" aria-label="'+(S.timer.run?'Pausar':'Empezar')+' el temporizador y el metrónomo">'+ic(S.timer.run?'pause':'play','fill')+'</button><div class="t"><span>Consola de práctica</span><b>'+pieza+'</b><select aria-label="Bloque de la rutina" data-act-change="bloque-sel"'+(S.timer.run?' disabled':'')+'>'+bl.map(b=>'<option value="'+b.id+'"'+(b.id===S.timer.bloque?' selected':'')+'>'+esc(b.n)+'</option>').join('')+'</select></div></div>'+
    '<div class="metro'+(METRO.on?' on':'')+(sonidoOn()?'':' mudo')+'" style="--beat:'+(60/S.work.bpm).toFixed(3)+'s" role="group" aria-label="Metrónomo">'+
@@ -2288,6 +2355,7 @@ function renderConsole(){
     '<button class="save" data-act="t-guardar"'+(t>=5?'':' disabled')+'>Guardar</button>'+
     '<button class="save fbtn" data-act="focus" aria-label="Modo concentración" title="Modo concentración">'+ic('focus','sm')+'</button>'+
     '<a class="ev" href="#evidencias">'+ic('mic','sm')+' Evidencia</a>'+
+    '<button class="save cexp" data-act="consola-exp" aria-expanded="'+!!S.ui.consolaExp+'" aria-label="'+(S.ui.consolaExp?'Compactar la consola':'Desplegar la consola: metrónomo y más controles')+'"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(S.ui.consolaExp?'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7':'M6 15l6-6 6 6')+'"/></svg></button>'+
     '<button class="save hbtn" data-act="consola-ocultar" aria-label="Ocultar la consola" title="Ocultar la consola"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>';
   /* Pestaña redonda para volver a mostrarla (el reloj y el metrónomo siguen corriendo) */
   let tab=$('#ctab');if(!tab){tab=document.createElement('button');tab.id='ctab';tab.className='ctab';tab.dataset.act='consola-mostrar';document.body.appendChild(tab)}
@@ -3972,7 +4040,11 @@ function pzPrevDibujar(){
 }
 /* ── Acciones ── */
 Object.assign(ACT,{
-  'pz-abrir':(t,e)=>{e.stopPropagation();pzAbrir(t.dataset.id,t.dataset.tab)},
+  'mas-abrir':()=>{S.ui.mas=true;renderNav();const b=$('#mas .mas-x');if(b)b.focus()},
+  'mas-cerrar':()=>{S.ui.mas=false;renderNav()},
+  'mas-fondo':(t,e)=>{if(e.target===t){S.ui.mas=false;renderNav()}},
+  'consola-exp':()=>{S.ui.consolaExp=!S.ui.consolaExp;renderConsole()},
+ 'pz-abrir':(t,e)=>{e.stopPropagation();pzAbrir(t.dataset.id,t.dataset.tab)},
   'focus-panel':()=>{S.ui.fpanel=!S.ui.fpanel;renderFocus()},
   'pz-cerrar':()=>pzCerrar(),
   'drv-crear':t=>{const id=t.dataset.id;const o=drvLista().find(x=>x.id===id);if(!o)return;drvDescargar(id,{reemplazar:false})},
@@ -4044,6 +4116,9 @@ function pzEnganchar(box){
 })();
 
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;if(t.tagName==='INPUT'&&t.type==='checkbox'){ACT[t.dataset.act]&&ACT[t.dataset.act](t,e);return}const f=ACT[t.dataset.act];if(f){if(t.tagName==='A'&&t.dataset.act!=='ir'){}f(t,e)}});
+window.addEventListener('hashchange',()=>{if(S.ui.mas){S.ui.mas=false;renderNav()}});
+document.addEventListener('click',e=>{if(S.ui.mas&&e.target.closest&&e.target.closest('#mas a[href], #mas [data-act="modo"], #mas [data-act="fork"]'))setTimeout(()=>{if(S.ui.mas){S.ui.mas=false;renderNav()}},0)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.mas){S.ui.mas=false;renderNav();const b=$('#tabbar .tb-mas');if(b)b.focus();return}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.ov&&!(S.ui.ov.embed&&!S.ui.ov.zonaEd&&!S.ui.ov.pagDel)){const ov=S.ui.ov;if(ov.zonaEd)ov.zonaEd=null;else if(ov.lib&&!ov.soloLib)ov.lib=null;else if(ov.pagDel)ov.pagDel=null;else{pzCerrar();return}pzRender();return}if(e.key==='Escape'&&S.ui.bibLista&&S.view==='biblioteca'){S.ui.bibLista=null;render(true);return}if(e.key==='Escape'&&(S.ui.claveReset||S.ui.claveCambiar)){S.ui.claveReset=null;S.ui.claveCambiar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.asegurar){S.ui.asegurar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.nombreEd){S.ui.nombreEd=null;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.borrar){S.ui.borrar=null;render(true);return}if(e.key==='Escape'&&S.ui.focus&&!S.modal){focusCerrar();return}if(e.key==='Escape'&&S.modal){S.modal=null;renderModal()}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('oc')&&e.target===document.activeElement){e.preventDefault();abrirObra(e.target.dataset.id)}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('bib-acc')&&d.dataset.g){(S.ui.bibAb=S.ui.bibAb||{})[d.dataset.g]=d.open}},true);
 document.addEventListener('input',async e=>{
