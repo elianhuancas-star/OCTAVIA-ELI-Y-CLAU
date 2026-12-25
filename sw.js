@@ -2,7 +2,7 @@
    La página y la configuración se piden primero a la red, así una versión nueva se ve enseguida;
    si no hay señal o tarda más de 3,5 s, se usa la copia guardada. Supabase no pasa por aquí. */
 const CACHE = 'octavia-app-1';
-const BASE = ['./', 'config.js', 'manifest.webmanifest', 'data/fundamentos.json', 'vendor/supabase/supabase.js',
+const BASE = ['./', 'config.js', 'manifest.webmanifest', 'data/fundamentos.json', 'vendor/sbjs/supabase.js',
   'vendor/fonts/fuentes.css', 'vendor/fonts/jakarta-latin.woff2', 'vendor/fonts/jakarta-latin-ext.woff2',
   'vendor/pdfjs/pdf.min.js', 'vendor/pdfjs/pdf.worker.min.js', 'vendor/icono/icono-180.png'];
 self.addEventListener('install', e => e.waitUntil(

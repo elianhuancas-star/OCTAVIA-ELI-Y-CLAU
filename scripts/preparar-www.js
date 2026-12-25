@@ -23,7 +23,7 @@ for (const f of ['pdf.min.js', 'pdf.worker.min.js']) {
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(www, 'vendor', 'pdfjs', f));
 }
 // Librería de Supabase, letra e íconos: también dentro del APK, para que abra sin internet
-for (const d of ['supabase', 'fonts', 'icono']) fs.cpSync(path.join(raiz, 'vendor', d), path.join(www, 'vendor', d), { recursive: true });
+for (const d of ['sbjs', 'fonts', 'icono']) fs.cpSync(path.join(raiz, 'vendor', d), path.join(www, 'vendor', d), { recursive: true });
 fs.copyFileSync(path.join(raiz, 'manifest.webmanifest'), path.join(www, 'manifest.webmanifest'));
 const build = (process.env.OCTAVIA_BUILD || '').trim();
 let html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
