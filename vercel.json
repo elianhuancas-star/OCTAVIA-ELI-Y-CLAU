@@ -9,7 +9,11 @@
       ]
     },
     {
-      "source": "/(index.html|config.js|)",
+      "source": "/(index.html|config.js|sw.js|manifest.webmanifest|)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    },
+    {
+      "source": "/data/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
     },
     {

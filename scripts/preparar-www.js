@@ -13,12 +13,18 @@ for (const f of ['repertorio_piano.json', 'repertorio_lirico.json']) {
   const src = path.join(raiz, 'biblioteca', f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(www, 'biblioteca', f));
 }
+// Fundamentos («¿Por qué lo hacemos así?»): datos editables, también dentro del APK
+fs.mkdirSync(path.join(www, 'data'), { recursive: true });
+if (fs.existsSync(path.join(raiz, 'data', 'fundamentos.json'))) fs.copyFileSync(path.join(raiz, 'data', 'fundamentos.json'), path.join(www, 'data', 'fundamentos.json'));
 // pdf.js (partitura anotable) va dentro del APK, igual que en la web
 fs.mkdirSync(path.join(www, 'vendor', 'pdfjs'), { recursive: true });
 for (const f of ['pdf.min.js', 'pdf.worker.min.js']) {
   const src = path.join(raiz, 'vendor', 'pdfjs', f);
   if (fs.existsSync(src)) fs.copyFileSync(src, path.join(www, 'vendor', 'pdfjs', f));
 }
+// Librería de Supabase, letra e íconos: también dentro del APK, para que abra sin internet
+for (const d of ['supabase', 'fonts', 'icono']) fs.cpSync(path.join(raiz, 'vendor', d), path.join(www, 'vendor', d), { recursive: true });
+fs.copyFileSync(path.join(raiz, 'manifest.webmanifest'), path.join(www, 'manifest.webmanifest'));
 const build = (process.env.OCTAVIA_BUILD || '').trim();
 let html = fs.readFileSync(path.join(raiz, 'index.html'), 'utf8');
 if (build) {

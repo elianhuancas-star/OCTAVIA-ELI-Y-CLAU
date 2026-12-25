@@ -13,6 +13,7 @@ on:
       - 'config.js'
       - 'biblioteca/repertorio_piano.json'
       - 'biblioteca/repertorio_lirico.json'
+      - 'data/**'
       - 'assets/**'
       - 'vendor/**'
       - 'capacitor.config.json'

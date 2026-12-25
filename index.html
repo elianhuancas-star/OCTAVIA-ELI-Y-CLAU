@@ -10,10 +10,10 @@
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<script src="vendor/supabase/supabase.js"></script>
+<link rel="stylesheet" href="vendor/fonts/fuentes.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="vendor/icono/icono-180.png">
 <style>
 /* Octavia v6 — diseño «Coro»: fondo gris claro, tarjetas blancas, un solo acento azul, Plus Jakarta Sans.
    Menú lateral oscuro (computadora) / barra inferior blanca (celular) · consola de práctica fija abajo.
@@ -1621,18 +1621,166 @@ body.consola-oculta main{padding-bottom:96px!important}
   body:not(.consola-exp){--console-h:64px}
   body.consola-exp{--console-h:192px}
 }
+/* ═══ Atril: tarjeta de una fila y resumen de la obra ═══ */
+.oc.oc-1{flex-direction:row;align-items:center;gap:0;padding:0 4px 0 0;cursor:default}
+.oc-t{flex:1;min-width:0;min-height:48px;padding:0 4px 0 14px;border:0;border-radius:14px;background:none;color:inherit;font:700 15px/1.3 var(--f-body);text-align:left;cursor:pointer;display:flex;align-items:center}
+.oc-t span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.oc-p{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:none;color:var(--acento);display:grid;place-items:center;cursor:pointer}.oc-p:hover{background:var(--acento-suave)}
+.oc-t:focus-visible,.oc-p:focus-visible{outline:2px solid var(--acento);outline-offset:-2px}
+.ob-acc,.ob-m{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ob-acc .btn{min-height:44px}
+.ob-s{border:1px solid var(--linea);border-radius:16px;background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ob-s h3{margin:0;font:800 16px/1.25 var(--f-body)}.ob-s h3 small{font:600 12.5px/1 var(--f-body);color:var(--suave)}.ob-s .hint{margin:0}.ob-s .btn-sm{min-height:44px}
+.ob-s .progline{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.ob-d{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.ob-d div{min-width:0}.ob-d dt{font:600 12px/1.3 var(--f-body);color:var(--suave)}.ob-d dd{margin:2px 0 0;font:700 14.5px/1.35 var(--f-body);overflow-wrap:anywhere}
+.ob-l{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13.5px}
+.ob-m{justify-content:space-between}.ob-m .icon-btn{min-width:48px;min-height:48px}.ob-m .btn{min-height:48px}
+#m-title{overflow-wrap:anywhere}.modal-h>.icon-btn{flex:none}
+/* ═══ Estado de envío ═══ */
+.sync{display:flex;align-items:center;gap:8px;margin-left:auto;min-width:0}.sync:empty{display:none}
+.sy{display:inline-flex;align-items:center;gap:4px;font:600 12px/1.25 var(--f-body);color:var(--meta)}.sy.ok{color:var(--suave)}
+.sync .btn{min-height:44px;padding:0 12px;white-space:nowrap;font-size:12.5px}
+.sync.lado{margin:auto 0 0;padding:0 4px 10px;flex-wrap:wrap}.sync.lado:not(:empty)+.side-foot{margin-top:0}.sync.lado .sy{color:#FFE7A0}.sync.lado .sy.ok{color:#A9B2C2}
+.sync.lado .btn{background:rgba(255,255,255,.1);border-color:transparent;color:#fff}
+/* ═══ Niveles ═══ */
+.es-f{display:flex;align-items:center;min-height:44px;font-weight:700;font-size:14px}
+.ci{display:flex;flex-direction:column;gap:10px}.ci-t{font-size:14px}
+.rc>.hint{margin:0}.rc .hint.ok{color:var(--exito-oscuro)}
+.rc-mas{border:1px solid var(--linea);border-radius:14px;padding:0 14px}.rc-mas summary{min-height:44px;display:flex;align-items:center;font:700 14px/1.3 var(--f-body);cursor:pointer}.rc-mas[open]{padding-bottom:14px}
+/* ═══ Progreso: calidad · Evidencias: autoevaluación ═══ */
+.cq h3 .ic{margin-right:8px}.cq-e{display:flex;align-items:center}
+.cq-d{display:flex;flex-direction:column;gap:8px}.cq-d>div{display:grid;grid-template-columns:minmax(0,1fr) auto 52px;align-items:center;gap:10px;font-size:13.5px}.cq-d b{text-align:right;font-size:13px}
+.cq-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.hd-p em{width:14px;text-align:center;font:600 11px/1 var(--f-body);color:var(--suave)}
+.cq .rs-bar small{grid-column:1/-1;font-size:12px;color:var(--suave)}
+.aev-f{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--linea);padding-top:14px}.aev-f>b{font-size:14px}
+.aev-f fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:6px}.aev-f legend{padding:0;margin-bottom:6px;font:600 14px/1.3 var(--f-body)}
+.aev-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px}
+.aev-o label{position:relative;cursor:pointer}.aev-o input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.aev-o span{display:grid;place-items:center;min-height:44px;border:1px solid var(--linea);border-radius:12px;font:600 14px/1 var(--f-body)}
+.aev-o input:checked+span{border-color:var(--acento);background:var(--acento-suave);color:var(--acento);font-weight:700}.aev-o input:focus-visible+span{outline:2px solid var(--acento);outline-offset:2px}
+.aev{display:flex;flex-wrap:wrap;gap:6px}.aev>span{font:500 12.5px/1.2 var(--f-body);padding:6px 9px;border-radius:8px;background:var(--gris-claro)}
+.aev .v-si{background:var(--exito-suave);color:var(--exito-oscuro)}.aev .v-medias{background:var(--meta-suave);color:#4A3600}
+/* ═══ Estudiar: zona actual y señales de interpretación ═══ */
+.za .hint{margin:0}.za-s{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.za-s select{width:100%;min-width:0;text-overflow:ellipsis}
+.za-t{display:flex;flex-direction:column;align-items:flex-end;gap:3px}.za-t b{font-size:20px;line-height:1}.za-t small{font-size:12px;color:var(--suave)}
+.za-foco{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;line-height:1.4;color:var(--suave)}.za-foco>.ic{flex:none}
+.za-c{display:flex;flex-direction:column;gap:12px}
+.osc .f,.osc .hint,.osc .za-t small,.osc .za-foco,.focus-ctl .za-foco{color:#C9D0DC}.osc select{color:var(--tinta);background-color:#fff}
+.osc .zr-n span{border-color:rgba(255,255,255,.35);color:#C9D0DC}.osc .zr-n .ok{background:var(--exito-suave);border-color:var(--exito-suave);color:var(--exito-oscuro)}
+.osc .btn:not(.btn-primary){background:transparent;border-color:rgba(255,255,255,.35);color:#fff}
+.osc .pq,.focus-ctl .pq{border-color:#AEBBFF;color:#AEBBFF}
+.fm-todos .za-c{max-height:52vh;overflow-y:auto;padding:0 8px 4px 0}
+.pz-sen{position:absolute;transform:translate(-7px,-100%);display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;pointer-events:none;font:700 11px/1 var(--f-body)}
+.pz-sen i{flex:none;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--zc);border:2px solid #fff;box-shadow:0 0 0 1px var(--zc)}
+.pz-sen b{background:#fff;color:var(--zc);border:1px solid var(--zc);border-radius:6px;padding:3px 6px;white-space:nowrap;font-weight:700}
+.pz-sen.izq{flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-100%)}
+.pz-sen.ed{pointer-events:auto;cursor:pointer}.pz-sen.ed::after{content:'';position:absolute;inset:-13px -4px}
+.ov .pz-sen{min-height:0}
+.pz-sen-op{display:flex;flex-direction:column;gap:8px}
+.pz-sen-op label{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 12px;border:1px solid var(--linea);border-radius:12px;cursor:pointer}
+.pz-sen-op label:has(input:checked){border-color:var(--acento);background:var(--acento-suave)}
+.pz-sen-op i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--zc)}.pz-sen-op span{display:flex;flex-direction:column;gap:2px}.pz-sen-op b{font-size:14px}.pz-sen-op small{font-size:12.5px;color:var(--suave)}
+/* ═══ Atril: fase y ficha de reconocimiento ═══ */
+.fase-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.fase-l .pq{margin-left:auto}
+.fase{font:700 12px/1.2 var(--f-body);padding:5px 9px;border-radius:8px;background:var(--gris-claro);color:var(--tinta)}
+.fase.f1{background:var(--acento-suave);color:var(--acento)}.fase.f2{background:var(--meta-suave);color:#4A3600}.fase.f3{background:var(--exito-suave);color:var(--exito-oscuro)}
+.fase-l small{display:inline-flex;align-items:center;gap:4px;font:600 12px/1.2 var(--f-body);color:var(--suave)}.fase-l small.ok{color:var(--exito-oscuro)}
+.fase-p{border:1px solid var(--linea);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;background:var(--surface)}
+.fase-p h3{margin:0;font:800 16px/1.2 var(--f-body)}.fase-t{display:flex;align-items:center}
+.fase-s{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fase-s li{font:600 12px/1.25 var(--f-body);color:var(--suave);padding-top:8px;border-top:4px solid var(--linea);overflow-wrap:anywhere}
+@media (max-width:480px){.fase-s{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fase-s .ya{border-color:var(--exito)}.fase-s .on{border-color:var(--acento);color:var(--acento);font-weight:800}
+.fase-c{margin:0;font-size:14px;line-height:1.45}.fase-p .hint{margin:0}.fase-p .hint.ok{color:var(--exito-oscuro)}
+.fase-k{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;font-size:14px}
+.rc-b{display:flex;flex-direction:column;gap:6px;align-items:flex-start}.rc-b>b{font:700 13px/1.3 var(--f-body)}.rc-b .hint{margin:0}.rc-b .chips{display:flex;flex-wrap:wrap;gap:6px}
+.rc-z{list-style:none;margin:0;padding:0;width:100%;display:flex;flex-direction:column;gap:6px}
+.rc-z li{display:flex;align-items:center;gap:8px;border:1px solid var(--linea);border-radius:12px;padding:4px 4px 4px 12px;font-size:13.5px}.rc-z li>i{flex:none;width:10px;height:10px;border-radius:50%}.rc-z li>span{flex:1;min-width:0}
+.rc-z .icon-btn{min-width:44px;min-height:44px}.gi-u,.gi-d{display:grid;transform:rotate(-90deg)}.gi-d{transform:rotate(90deg)}
+.aviso-at{margin-bottom:10px}
+.hz-t{margin:6px 0 0;display:flex;align-items:center}
+.hz,.hd{display:flex;flex-direction:column;gap:10px}.hz>div{display:flex;flex-direction:column;gap:5px}.hz-h{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.hd{gap:6px}.hd>div{display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:10px;font-size:13px}.hd b{font-size:13px}
+.hd-p{display:flex;gap:4px}.hd-p i{width:14px;height:14px;border-radius:4px;background:var(--linea)}.hd-p .on{background:var(--acento)}
+/* ═══ Práctica efectiva en Hoy ═══ */
+.pname .pq{margin-left:0}
+.pd{border:1px solid var(--linea);border-radius:14px;background:var(--surface);overflow:hidden}
+.pd-b{width:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 12px;border:0;background:transparent;color:var(--tinta);font:700 13px/1.2 var(--f-body);text-align:left;cursor:pointer}
+.pd-b small{color:var(--suave);font-weight:600;font-size:12px}
+.pd-ch{margin-left:auto;display:grid;color:var(--suave);transition:transform .15s}.pd-ch.on{transform:rotate(90deg)}
+.pd-c{border-top:1px solid var(--linea);padding:12px;display:flex;flex-direction:column;gap:10px}
+.pd .hint{margin:0}
+.zr-o{display:flex;flex-direction:column;gap:6px}.zr-t{font-size:13px}
+.zr{border:1px solid var(--linea);border-radius:12px;min-width:0}.zr.on{border-color:var(--acento)}
+.zr-h{width:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:6px 10px;border:0;background:transparent;color:var(--tinta);font:500 13px/1.3 var(--f-body);text-align:left;cursor:pointer}
+.zr-h i{flex:none;width:10px;height:10px;border-radius:50%}.zr-h small{margin-left:auto;white-space:nowrap;color:var(--suave)}
+.zr-c{padding:4px 10px 12px;display:flex;flex-direction:column;gap:10px}
+.zr-m{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.zr-n{display:flex;gap:8px}.zr-n span{width:38px;height:38px;border-radius:50%;border:2px solid var(--linea);display:grid;place-items:center;font:700 14px/1 var(--f-body);color:var(--suave)}
+.zr-n .ok{background:var(--exito-suave);border-color:var(--exito);color:var(--exito-oscuro)}
+.zr-bpm{display:flex;align-items:center;gap:6px}.zr-bpm button{width:44px;height:44px;border:1px solid var(--linea);border-radius:12px;background:transparent;color:var(--tinta);font:700 18px/1 var(--f-body);cursor:pointer}.zr-bpm span{min-width:56px;text-align:center;font-weight:700}
+.zr-r{margin:0;font-size:12.5px;line-height:1.45;color:var(--suave)}.zr-r b{color:var(--tinta)}
+.zr-a{display:flex;flex-wrap:wrap;gap:8px}.zr-a .btn{min-height:44px}
+.zr-l{border:0;background:none;padding:12px 0;color:var(--acento);font:700 13px/1 var(--f-body);text-decoration:underline;cursor:pointer}
+.pd .chips{display:flex;flex-wrap:wrap;gap:6px}.pd .chip{min-height:44px;white-space:normal;text-align:left}
+.rt{align-items:flex-start}.rt-n{font-size:18px}.rt-t{font-size:32px;font-weight:800;line-height:1.1}
+.gsp{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:12px;font-size:13px}.gsp p{margin:3px 0 0;color:var(--suave);line-height:1.45}
+.po-g{display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}.po-g small{color:var(--suave);font-weight:600}
+.po{display:flex;flex-direction:column;gap:4px;margin-top:4px}.po-f{display:flex;align-items:center;gap:3px}.po-f b{width:14px}.po-f i{width:13px;height:18px;border-radius:4px;background:var(--gris-claro)}.po-f i.on{background:var(--acento)}
+.ca ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px;line-height:1.4}.ca li span{color:var(--suave)}
+.flota[hidden]{display:none}
+.flota{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:940;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;border-radius:14px;background:var(--surface);color:var(--tinta);border:1px solid var(--linea);box-shadow:0 8px 24px rgba(15,21,32,.18);font:600 13.5px/1.35 var(--f-body)}
+.fl-x{flex:none;width:44px;height:44px;border:0;background:transparent;color:var(--suave);display:grid;place-items:center;cursor:pointer}
+@media (max-width:760px){.prow .pd{margin:0 -50px 0 -36px;position:relative;background:var(--surface)}}
+/* ═══ Fundamentos: ícono ⓘ y hoja «¿Por qué?» ═══ */
+.pq{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;padding:0;margin:0 0 0 6px;border-radius:50%;border:1.5px solid var(--acento);background:transparent;color:var(--acento);font:800 12px/1 var(--f-body);font-style:italic;cursor:pointer;vertical-align:middle;position:relative}
+.pq::after{content:'';position:absolute;inset:-11px}
+.pq:hover{background:var(--acento-suave)}
+.pq:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.pqs[hidden]{display:none}
+.pqs{position:fixed;inset:0;z-index:950}
+body.pq-abierta{overflow:hidden}
+.pq-fondo{position:absolute;inset:0;background:rgba(15,21,32,.45);display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease}
+.pq-hoja{width:100%;max-width:600px;max-height:88vh;overflow-y:auto;background:var(--surface);color:var(--tinta);border-radius:20px 20px 0 0;padding:8px 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;animation:pq-sube .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pq-sube{from{transform:translateY(100%)}to{transform:none}}
+.pq-asa{align-self:center;width:40px;height:4px;border-radius:4px;background:var(--linea)}
+.pq-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pq-x{min-width:44px;min-height:44px;border:0;border-radius:12px;background:var(--fondo);color:var(--tinta);display:grid;place-items:center;cursor:pointer}
+.pq-t{font:800 20px/1.25 var(--f-body);margin:0}
+.pq-exp{margin:0;line-height:1.55}
+.pq-hacer{margin:0;padding:10px 12px;border-radius:12px;background:var(--acento-suave);color:var(--tinta);line-height:1.45}
+.pq-hacer b{color:var(--acento)}
+.pq-meta{display:flex;flex-wrap:wrap;gap:6px}
+.pq-lim{margin:0;font-size:.88rem;color:var(--suave);line-height:1.45}
+.pq-fh{margin:4px 0 0;font:800 12px/1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+.pq-fuentes{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:.88rem;line-height:1.45}
+.pq-fuentes a{color:var(--acento);font-weight:700;word-break:break-word}
+.pq-verif{display:inline-block;font:700 11px/1.2 var(--f-body);padding:2px 7px;border-radius:6px;background:#FFF3C9;color:#7a5600}
+.pq-sep{border:0;border-top:1px solid var(--linea);margin:6px 0}
+.pq-todos{align-self:flex-start;margin-top:6px;min-height:44px}
+@media (min-width:768px){.pq-fondo{align-items:center}.pq-hoja{border-radius:20px;max-height:84vh}}
+.fund-tema{margin:8px 0 0;font:800 15px/1.2 var(--f-body)}
+.fund-tema .muted{font-weight:600}
+.fund-lista{display:flex;flex-direction:column;gap:8px}
+.fund{border:1px solid var(--linea);border-radius:14px;background:var(--surface);scroll-margin-top:84px}
+.fund summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:48px;padding:10px 14px;cursor:pointer}
+.fund summary::-webkit-details-marker{display:none}
+.fund summary b{flex:1 1 180px}
+.fund[open] summary{border-bottom:1px solid var(--linea)}
+.fund-body{display:flex;flex-direction:column;gap:10px;padding:12px 14px 14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <div class="app">
   <aside class="rail" aria-label="Octavia">
     <a class="mark" href="#" aria-label="Octavia, inicio"><span class="sq"><span>O</span></span><small>OCTAVIA</small></a>
     <nav class="side-nav" id="nav" aria-label="Secciones"></nav>
+    <div class="sync lado" data-sync aria-live="polite"></div>
     <div class="side-foot" id="sidefoot"></div>
   </aside>
   <div class="maincol">
     <header class="appbar" id="appbar">
       <a class="mark" href="#" aria-label="Octavia, inicio"><span class="sq"><span>O</span></span><small>OCTAVIA</small></a>
       <span id="appbar-r" style="display:flex;gap:6px"></span>
+      <div class="sync" data-sync aria-live="polite"></div>
     </header>
     <main id="main">
       <div class="page">
@@ -1647,6 +1795,8 @@ body.consola-oculta main{padding-bottom:96px!important}
 <div class="concentra" id="focus" role="dialog" aria-modal="true" aria-label="Modo concentración" hidden><div class="focus-doc" id="focus-doc"></div><div class="focus-ctl" id="focus-ctl"></div></div>
 <nav class="tabbar" id="tabbar" aria-label="Secciones"></nav>
 <div class="mas" id="mas" hidden></div>
+<div class="pqs" id="pqs" hidden></div>
+<div class="flota" id="flota" role="status" aria-live="polite" hidden></div>
 <div id="modal"></div>
 <div id="dlg"></div>
 <div id="obrav"></div>
@@ -1864,7 +2014,7 @@ function render(force){
   const m=$('#main');const y=window.scrollY;
   m.innerHTML=vista();
   if(force!=='keep')window.scrollTo(0,y);
-  despues();renderConsole();renderDlgNombre();
+  despues();renderConsole();renderDlgNombre();if(typeof pintarSync==='function')pintarSync();
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(S.pending&&!bloqueado())render();if(S.consolaPend&&!($('#console')||document.body).contains(document.activeElement))renderConsole()},0));
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.bpm){e.preventDefault();e.target.blur()}});
@@ -2150,9 +2300,9 @@ function planDia(){
   const hr=ses.horaReal?hm(+ses.horaReal).trim():'';const timerMin=Math.floor((ses.seg||0)/60);
   const filas=BL.map(b=>{const ok=hechos.has(b.id);const c=filaContenido(b,ses,f);const ed=(ses.planMin||{})[b.id]!=null;
     const play=b.id==='video'?'<a class="pplay" href="#evidencias" aria-label="Ir a Evidencias">'+ic('play','fill sm')+'</a>':'<button class="pplay" data-act="plan-play" data-b="'+b.id+'"'+(esHoy?'':' disabled')+' aria-label="Estudiar '+b.n+' en la consola">'+ic('play','fill sm')+'</button>';
-    const diario=b.id==='cierre'&&(S.ui.diario||ok)&&esHoy?'<form data-form="nota" class="pdiario"><label class="f" for="d-nota">Cierre: ¿qué salió hoy y qué falta para mañana?<textarea id="d-nota" name="nota" placeholder="Salieron los c. 1–8 manos juntas. Mañana: enlazar con el 9.">'+esc(ses.nota||'')+'</textarea></label><button class="btn btn-sm" type="submit" style="align-self:flex-start">Guardar en el diario</button></form>':'';
+    const diario=b.id==='cierre'&&(S.ui.diario||ok)&&esHoy?cierreForm(ses,'pdiario'):'';
     return '<li class="prow'+(ok?' ok':'')+'"><label class="pcb"><input type="checkbox" data-act="plan-hecho" data-b="'+b.id+'"'+(ok?' checked':'')+' aria-label="'+b.n+' hecho"></label>'+
-     '<div class="pmain"><div class="pname"><span class="psw cat c'+b.k+'"></span><b>'+b.n+'</b>'+(b.s?'<small>'+b.s+'</small>':'')+'</div><div class="pchips">'+c.chips+'</div><div class="pline">'+c.lines+'</div>'+diario+'</div>'+
+     '<div class="pmain"><div class="pname"><span class="psw cat c'+b.k+'"></span><b>'+b.n+'</b>'+(b.s?'<small>'+b.s+'</small>':'')+(PQ_BLOQUE[b.id]?porque(PQ_BLOQUE[b.id],b.n):'')+'</div><div class="pchips">'+c.chips+'</div><div class="pline">'+c.lines+'</div>'+extraBloque(b,ses,f,esHoy)+diario+'</div>'+
      '<label class="pmin'+(ed?' ed':'')+'" title="Sugerido: '+sg[b.id]+' min"><input type="number" min="0" max="300" step="5" data-plan-min="'+b.id+'" value="'+m[b.id]+'" aria-label="Minutos de '+b.n+'"><span>min</span></label>'+play+'</li>'}).join('');
   const titulo=esHoy?'Tiempo de hoy':'Plan del '+fmtDia(f);
   return '<section class="card plan"><div class="plan-h"><div><span class="etq">'+ic('clock','sm')+titulo+'</span><h3>¿Cuánto tiempo tienes'+(esHoy?' hoy':' ese día')+'?</h3></div><div class="chips tsel" role="group" aria-label="Tiempo disponible">'+tsel+'</div></div>'+
@@ -2167,6 +2317,175 @@ function atrilPlegable(){
   const ea=obraEnAtril();const open=!!S.ui.atrilOpen;
   const res=ea?esc(ea.o.titulo)+(ea.f&&ea.f.desde?' · cc. '+ea.f.desde+'–'+ea.f.hasta:'')+(ea.f?' · '+DIF[ea.f.dif||'a'].n+(ea.f.dif==='c'?' · escalón '+((ea.f.escalon||0)+1)+' de 7':''):''):'Tu atril está vacío';
   return '<section class="fold'+(open?' open':'')+'"><button class="fold-h" data-act="atril-fold" aria-expanded="'+open+'"><span class="tile-ic" style="background:var(--acento-suave);color:var(--acento)">'+ic('note')+'</span><span class="fold-t"><b>En tu atril</b><small>'+res+'</small></span><span class="chev">'+ic('right','sm')+'</span></button>'+(open?'<div class="fold-b">'+atrilHero()+'</div>':'')+'</section>';
+}
+/* ═══ Práctica efectiva en Hoy: zonas rojas, rotación, guía sin piano y calentamiento de tus obras ═══ */
+const PQ_BLOQUE={control:'practica-mental',calent:'tecnica-eficiente',lectura:'ficha-de-reconocimiento',objetivo:'diario-y-autorregulacion',lento:'tempo-lento-como-herramienta',pasada:'calidad-sobre-cantidad,corregir-al-error',reto:'intercalar',video:'simular-la-presentacion',cierre:'diario-y-autorregulacion'};
+const ESTRATEGIAS=[['error','Corregir al primer error','Toca y detente justo donde falla. Arregla solo ese lugar y vuelve a tocar la zona.'],['segmentar','Segmentar','Divide la zona en grupos pequeños, asegura cada uno y luego únelos.'],['manos','Manos separadas','Primero cada mano sola y segura; después junta las manos, lento.'],['ritmos','Ritmos alterados','Toca con largo-corto y luego corto-largo; termina con el ritmo escrito.'],['tempo','Variar tempo','Alterna una vez lenta, una a tempo medio y una más cerca del tempo real.']];
+/* Qué se pide en cada nivel (Básico I–III · Intermedio IV–VI · Avanzado VII–X). Los principios son los mismos. */
+const NIVEL_PIDE={
+ basico:{obras:3,estr:['error'],cierre:['mejor','falta'],ficha:['caracter','repite','zonas'],quien:'Llénala con tu profesora.'},
+ intermedio:{obras:4,estr:['error','segmentar','tempo'],cierre:['mejor','falta','estrategia','tempo','manana'],ficha:['caracter','tempo','mapa','tonalidades','material','zonas','meta'],quien:'Llénala tú; tu profesora la revisa.'},
+ avanzado:{obras:0,estr:null,cierre:['mejor','falta','estrategia','tempo','manana','plazo'],ficha:null,quien:'Llénala completa antes de empezar por partes.'}};
+const nivelPide=()=>NIVEL_PIDE[nivelKey(ctxCiclo())]||NIVEL_PIDE.basico;
+const estrNivel=()=>{const l=nivelPide().estr;return l?ESTRATEGIAS.filter(e=>l.includes(e[0])):ESTRATEGIAS};
+const estrDe=k=>{const l=estrNivel();return l.find(e=>e[0]===k)||l[0]};
+/* Con una sola estrategia no hace falta elegir: se muestra como texto */
+function estrCampo(k,id,es){const l=estrNivel();return l.length<2?'<div class="f">Estrategia<span class="es-f">'+es[1]+'</span></div>':'<label class="f">Estrategia<select data-zr-estr="'+k+'" data-o="'+id+'">'+l.map(e=>'<option value="'+e[0]+'"'+(e===es?' selected':'')+'>'+e[1]+'</option>').join('')+'</select></label>'}
+/* Zonas rojas de una obra: las zonas de dificultad de su partitura; si no tiene, sus fragmentos sin asegurar.
+   El avance (0/3, tempo, estrategia) se guarda en la obra: zonasProg = {<zona>:{c,f,t,max,estr,hist:[{f,t}]}} */
+S.zr={};S.zrPend={};
+function zrCargar(o){
+  const base=obraBase().replace(/\/obras$/,'');const v=base+':'+(+o.zonasN||0)+':'+(+o.zonasRes||0);const c=S.zr[o.id];if(c&&c.v===v)return c;
+  if(!+o.zonasN)return S.zr[o.id]={v,zonas:[]};
+  const n=S.zr[o.id]={v,cargando:true,zonas:c?c.zonas:[]};
+  S.db.doc(base+'/anotaciones/'+o.id).get().then(a=>{const d=a.exists?a.data():{};n.zonas=Array.isArray(d.zonas)?d.zonas:[]}).catch(()=>{n.err=true}).then(()=>{n.cargando=false;
+    if(S.modal){const ae=document.activeElement;if(S.modal.d&&S.modal.d.id===o.id&&['recon','historial','resumen'].includes(S.modal.tab)&&!/^(INPUT|TEXTAREA|SELECT)$/.test((ae&&ae.tagName)||''))renderModal()}
+    else if(['inicio','atril','alumnos','estudiar'].includes(S.view))render();else if(S.ui.focus)renderFocus()});
+  return n;
+}
+/* Orden: el que eligió el alumno en la ficha (zonasOrden); las nuevas van al final */
+function zonasRojas(o){
+  const l=zonasBase(o),ord=o.zonasOrden||[];const i=k=>{const x=ord.indexOf(k);return x<0?999:x};
+  return ord.length?l.map((z,n)=>[z,n]).sort((a,b)=>i(a[0].k)-i(b[0].k)||a[1]-b[1]).map(x=>x[0]):l;
+}
+function zonasBase(o){
+  const c=zrCargar(o);
+  if(c.zonas.length)return c.zonas.filter(z=>!z.resuelto).sort((a,b)=>(+a.escalon||1)-(+b.escalon||1)).map(z=>{const t=pzTipo(z.tipo);return {k:'z-'+z.id,nom:z.compases?'c. '+z.compases:'Zona sin compases',tipo:t[1],color:t[2],nota:z.nota||''}});
+  if(+o.zonasN)return [];
+  return (o.fragmentos||[]).filter(f=>f.estado!=='seguro'&&f.desde&&f.hasta).sort((a,b)=>'cea'.indexOf(a.dif||'a')-'cea'.indexOf(b.dif||'a')).map(f=>({k:'f-'+f.desde+'-'+f.hasta,nom:'c. '+f.desde+'–'+f.hasta,tipo:DIF[f.dif||'a'].n,color:'var(--rojo)',nota:''}));
+}
+function zrProg(o,k){const q=((S.zrPend[o.id]||o.zonasProg||{})[k])||{};return {c:q.f===today()?Math.min(3,+q.c||0):0,f:q.f||'',t:clampBpm(q.t||o.tempoActual||S.work.bpm||60),max:+q.max||0,estr:q.estr||'error',hist:q.hist||[]}}
+function zrGuardar(id,k,cambios){
+  const o=S.obras.find(x=>x.id===id);if(!o)return;
+  const todo=Object.assign({},S.zrPend[id]||o.zonasProg||{});todo[k]=Object.assign(zrProg(o,k),{f:today()},cambios);S.zrPend[id]=todo;render(true);
+  const po='alumnos/'+S.uid+'/obras/'+id;
+  encolar(po,()=>S.db.doc(po).update({zonasProg:todo})).then(()=>{if(S.zrPend[id]===todo){const x=S.obras.find(y=>y.id===id);if(x)x.zonasProg=todo;delete S.zrPend[id]}}).catch(e=>toast(errMsg(e),'bad'));
+}
+/* Suma una vez bien; con 3 seguidas guarda el tempo alcanzado en la obra */
+function zrBien(o,k,t){const q=zrProg(o,k),c=Math.min(3,(q.t===t?q.c:0)+1),h={c,t};
+  if(c===3){h.max=Math.max(q.max,t);h.hist=q.hist.filter(x=>x.f!==today()).concat([{f:today(),t:Math.max(t,...q.hist.filter(x=>x.f===today()).map(x=>+x.t||0))}]).slice(-60)}
+  zrGuardar(o.id,k,h)}
+/* «Zona actual» en Estudiar y en modo concentración: el tempo es el del metrónomo.
+   modo: 'card' (Estudiar), 'ctl' (panel de concentración), 'mini' (celular, sobre la partitura) */
+S.ui.za={};
+function zonaSel(o){const l=zonasRojas(o);return {l,z:l.find(x=>x.k===S.ui.za[o.id])||l.find(x=>S.work.frag&&x.k==='f-'+String(S.work.frag).replace('–','-'))||l[0]}}
+const focoLinea=()=>'<p class="za-foco">'+ic('bell','sm')+'<span>Escucha el resultado: la frase y el sonido.</span>'+porque('foco-en-el-sonido','Escuchar el resultado')+'</p>';
+function zaPanel(o,modo){
+  if(!o)return modo==='ctl'?focoLinea():'';
+  const {l,z}=zonaSel(o),c=S.zr[o.id]||{},bpm=clampBpm(S.work.bpm),D=' data-o="'+o.id+'"'+(z?' data-k="'+z.k+'"':'');let cuerpo,res='';
+  if(!z)cuerpo='<p class="hint">'+(c.err?'No se pudieron cargar las zonas. Revisa tu conexión.':c.cargando?'Cargando zonas…':zonasTotal(o)?'Todas las zonas de esta obra están resueltas.':'Marca un pasaje con «Marcar zona» en la partitura y practícalo aquí.')+'</p>';
+  else{
+    const q=zrProg(o,z.k),n=q.t===bpm?q.c:0,listo=n>=3,es=estrDe(q.estr),meta=+o.tempoMeta||0;res=z.nom+' · '+n+'/3';
+    cuerpo='<div class="za-s"><label class="f">Compases<select data-za="'+o.id+'">'+l.map(x=>'<option value="'+x.k+'"'+(x===z?' selected':'')+'>'+esc(x.nom)+' · '+esc(x.tipo)+'</option>').join('')+'</select></label>'+
+      estrCampo(z.k,o.id,es)+'</div>'+
+      '<div class="zr-m"><div class="zr-n" role="img" aria-label="'+n+' de 3 veces seguidas sin error">'+[1,2,3].map(i=>'<span class="'+(n>=i?'ok':'')+'">'+(n>=i?ic('check','sm'):i)+'</span>').join('')+'</div>'+
+      '<div class="za-t"><b class="mono">♩ '+bpm+'</b><small>'+(q.max?'alcanzado '+q.max+(meta?' de '+meta:''):meta?'objetivo '+meta:'metrónomo')+'</small></div></div>'+
+      '<div class="zr-a">'+(listo?[4,8].filter((d,i)=>i===0||clampBpm(bpm+d)>clampBpm(bpm+4)).map((d,i)=>'<button type="button" class="btn btn-sm'+(i?'':' btn-primary')+'" data-act="za-subir" data-d="'+d+'"'+D+'>Subir a ♩ '+clampBpm(bpm+d)+'</button>').join('')+(l.length>1?'<button type="button" class="btn btn-sm" data-act="za-sig"'+D+'>Siguiente zona</button>':''):
+       '<button type="button" class="btn btn-sm btn-primary" data-act="za-ok"'+D+'>'+ic('check','sm')+' Salió bien</button><button type="button" class="btn btn-sm" data-act="za-mal"'+D+'>Hubo un error</button>')+'</div>';
+  }
+  cuerpo+=focoLinea();
+  if(modo==='card')return '<section class="card za" id="zona-act"><div class="sec-h"><h3 class="fase-t">Zona actual '+porque('corregir-al-error','Corregir al error')+'</h3>'+(res?'<span class="chip mono">'+esc(res.split(' · ').pop())+'</span>':'')+'</div>'+cuerpo+'</section>';
+  const ab=modo==='ctl'?S.ui.za_ctl!==false:!!S.ui.za_mini;
+  return '<details class="fc-sec fc-todos za osc'+(modo==='mini'?' fm-todos':'')+'" data-za-d="'+modo+'"'+(ab?' open':'')+'><summary><span class="etq">Zona actual</span><span class="fc-todos-n mono">'+esc(res)+'</span></summary><div class="za-c">'+cuerpo+'</div></details>';
+}
+function zaElegir(id,k){S.ui.za[id]=k;if(k.startsWith('f-')&&S.work.obraId===id){S.work.frag=k.slice(2).replace('-','–');ls.set('octavia.work',S.work)}render(true)}
+function refrescarZa(){const e=$('#zona-act');if(!e||S.view!=='estudiar'||e.contains(document.activeElement)&&document.activeElement.tagName==='SELECT')return;const o=S.obras.find(x=>x.id===S.work.obraId);if(!o)return;const f=document.activeElement,a=e.contains(f)&&f.dataset.act;e.outerHTML=zaPanel(o,'card');if(a){const b=$('#zona-act [data-act="'+a+'"]');if(b)b.focus()}}
+const flecha=on=>'<span class="pd-ch'+(on?' on':'')+'">'+ic('right','sm')+'</span>';
+function pdBoton(k,txt,extra){const on=!!S.ui['pd_'+k];return '<button type="button" class="pd-b" data-act="pd" data-k="'+k+'" aria-expanded="'+on+'"><span>'+txt+'</span>'+(extra?'<small>'+extra+'</small>':'')+flecha(on)+'</button>'}
+function extraBloque(b,ses,f,esHoy){
+  if(!rutinaNueva(f))return '';
+  if(b.id==='calent')return calentObras();
+  if(b.id==='control')return guiaSinPiano(ses,f);
+  if(b.id==='pasada'&&esHoy)return panelZonas(ses,f);
+  if(b.id==='reto'&&esHoy&&nivelPide().estr!==NIVEL_PIDE.basico.estr)return panelRotacion(ses,f);
+  return '';
+}
+function panelZonas(ses,f){
+  const obs=obrasDe('pasada',ses,f);if(!obs.length)return '';
+  const L=obs.map(o=>({o,z:zonasRojas(o),c:S.zr[o.id]}));const n=L.reduce((s,x)=>s+x.z.length,0);
+  let h='<div class="pd">'+pdBoton('zr','Zonas rojas',n?n+(n===1?' zona':' zonas'):'');
+  if(!S.ui.pd_zr)return h+'</div>';
+  let sel=S.ui.zrSel;if(!L.some(x=>x.z.some(z=>x.o.id+'|'+z.k===sel))){const p=L.find(x=>x.z.length);sel=p?p.o.id+'|'+p.z[0].k:''}
+  h+='<div class="pd-c">'+L.map(x=>'<div class="zr-o"><b class="zr-t">'+esc(x.o.titulo)+'</b>'+
+    (x.c.err?'<p class="hint">No se pudieron cargar las zonas. Revisa tu conexión.</p>':!x.z.length?(x.c.cargando?'<p class="hint">Cargando zonas…</p>':'<p class="hint">'+(+x.o.zonasN?'Todas sus zonas están resueltas.':'Sin zonas rojas todavía.')+' <button type="button" class="zr-l" data-act="pz-abrir" data-id="'+x.o.id+'" data-tab="partitura">Marcar en la partitura</button></p>'):
+    x.z.map(z=>{const id=x.o.id+'|'+z.k,on=id===sel,q=zrProg(x.o,z.k),D=' data-o="'+x.o.id+'" data-k="'+z.k+'"';
+      const cab='<button type="button" class="zr-h" data-act="zr-sel" data-id="'+id+'" aria-expanded="'+on+'"><i style="background:'+z.color+'"></i><span><b>'+esc(z.nom)+'</b> · '+esc(z.tipo)+'</span><small class="mono">'+q.c+'/3'+(q.max?' · ♩ '+q.max:'')+'</small></button>';
+      if(!on)return '<div class="zr">'+cab+'</div>';
+      const es=estrDe(q.estr),listo=q.c>=3,meta=+x.o.tempoMeta||0;
+      return '<div class="zr on">'+cab+'<div class="zr-c">'+(z.nota?'<p class="hint">'+esc(z.nota)+'</p>':'')+
+        estrCampo(z.k,x.o.id,es)+'<p class="hint">'+es[2]+'</p>'+
+        '<div class="zr-m"><div class="zr-n" role="img" aria-label="'+q.c+' de 3 veces seguidas sin error">'+[1,2,3].map(i=>'<span class="'+(q.c>=i?'ok':'')+'">'+(q.c>=i?ic('check','sm'):i)+'</span>').join('')+'</div>'+
+        '<div class="zr-bpm"><button type="button" data-act="zr-t" data-d="-2"'+D+' aria-label="Bajar el tempo">−</button><span class="mono">♩ '+q.t+'</span><button type="button" data-act="zr-t" data-d="2"'+D+' aria-label="Subir el tempo">+</button></div></div>'+
+        '<p class="zr-r">3 veces seguidas sin error → sube el tempo o pasa a la siguiente zona.'+(q.max?' <b>Tempo alcanzado: ♩ '+q.max+(meta?' de '+meta:'')+'.</b>':'')+'</p>'+
+        '<div class="zr-a">'+(listo?'<button type="button" class="btn btn-sm btn-primary" data-act="zr-subir"'+D+'>Subir a ♩ '+clampBpm(q.t+4)+'</button><button type="button" class="btn btn-sm" data-act="zr-sig" data-id="'+id+'">Siguiente zona</button>':
+          '<button type="button" class="btn btn-sm btn-primary" data-act="zr-ok"'+D+'>'+ic('check','sm')+' Salió bien</button><button type="button" class="btn btn-sm" data-act="zr-mal"'+D+'>Hubo un error</button>')+'</div></div></div>'}).join(''))+'</div>').join('')+'</div>';
+  return h+'</div>';
+}
+/* Rotación intercalada: cambia de pasaje cada 3–5 min con un aviso suave. Sigue aunque cambies de pantalla. */
+S.rota=ls.get('octavia.rota',null);
+function rotaPasajes(ses,f){const v=new Set(),out=[];obrasDe('pasada',ses,f).concat(obrasDe('reto',ses,f)).forEach(o=>{if(v.has(o.id))return;v.add(o.id);zonasRojas(o).forEach(z=>out.push({id:o.id+'|'+z.k,o:o.titulo,n:z.nom}))});return out}
+const rotaResta=()=>S.rota?Math.max(0,S.rota.min*60-(Date.now()-S.rota.ini)/1000):0;
+function rotaPoner(r){S.rota=r;if(r)ls.set('octavia.rota',r);else ls.del('octavia.rota')}
+function rotaCambiar(){const r=S.rota;if(!r)return;const i=(r.i+1)%r.items.length;rotaPoner(Object.assign({},r,{i,ini:Date.now(),v:r.v+1}))}
+function rotaElegidos(P){const ids=(S.ui.rtSel||P.slice(0,3).map(x=>x.id));return P.filter(x=>ids.includes(x.id))}
+function panelRotacion(ses,f){
+  const r=S.rota;let h='<div class="pd">'+pdBoton('rt','Rotación intercalada',r?'en marcha':'');
+  if(!S.ui.pd_rt)return h+'</div>';
+  if(r){const a=r.items[r.i],b=r.items[(r.i+1)%r.items.length];
+    return h+'<div class="pd-c rt"><span class="etq">Ahora</span><b class="rt-n">'+esc(a.n)+'</b><span class="muted">'+esc(a.o)+'</span><span class="mono rt-t" id="rota-t">'+mmss(rotaResta())+'</span><p class="hint">Sigue: '+esc(b.n)+' · '+esc(b.o)+'</p><div class="zr-a"><button type="button" class="btn btn-sm btn-primary" data-act="rt-cambiar">Cambiar ya</button><button type="button" class="btn btn-sm" data-act="rt-fin">Terminar</button></div></div></div>'}
+  const P=rotaPasajes(ses,f),el=rotaElegidos(P),min=S.ui.rtMin||4;
+  if(P.length<2)return h+'<div class="pd-c"><p class="hint">Necesitas al menos 2 pasajes. Marca zonas en la partitura de tus obras o define fragmentos en el Atril.</p></div></div>';
+  return h+'<div class="pd-c"><p class="hint">Alterna pasajes cada pocos minutos. Un aviso suave te dice cuándo cambiar.</p><span class="etq">Cambiar cada</span><div class="chips">'+[3,4,5].map(m=>'<button type="button" class="chip" data-act="rt-min" data-m="'+m+'" aria-pressed="'+(m===min)+'">'+m+' min</button>').join('')+'</div>'+
+    '<span class="etq">Pasajes</span><div class="chips rt-p">'+P.map(x=>'<button type="button" class="chip" data-act="rt-item" data-id="'+x.id+'" aria-pressed="'+el.includes(x)+'">'+esc(x.n)+' · '+esc(x.o.split(',')[0])+'</button>').join('')+'</div>'+
+    '<div class="zr-a"><button type="button" class="btn btn-sm btn-primary" data-act="rt-ini"'+(el.length<2?' disabled':'')+'>'+ic('play','fill sm')+' Empezar rotación</button></div>'+(el.length<2?'<p class="hint">Elige 2 pasajes o más.</p>':'')+'</div></div>';
+}
+function polirritmo(a,b,n){const fila=k=>'<div class="po-f"><b>'+k+'</b>'+range(0,n-1).map(i=>'<i class="'+(i%(n/k)===0?'on':'')+'"></i>').join('')+'</div>';return '<div class="po" role="img" aria-label="'+a+' contra '+b+': '+n+' partes iguales; coinciden en la primera">'+fila(b)+fila(a)+'</div>'}
+function guiaSinPiano(ses,f){
+  let h='<div class="pd">'+pdBoton('sp','Guía sin piano','4 ejercicios');if(!S.ui.pd_sp)return h+'</div>';
+  const ea=obrasDe('control',ses,f)[0]||(obraEnAtril()||{}).o;const fr=ea&&fragActual(ea);const pas=ea?esc(ea.titulo)+(fr&&fr.desde?', c. '+fr.desde+'–'+fr.hasta:''):'el pasaje que elijas';
+  return h+'<div class="pd-c"><p class="hint">Hoy con: <b>'+pas+'</b></p><ol class="gsp">'+
+    '<li><b>Práctica mental del pasaje</b><p>Cierra los ojos y recórrelo a tempo lento: escucha cada nota por dentro e imagina el movimiento de tus manos. Donde se borre, mira la partitura.</p></li>'+
+    '<li><b>Polirritmos en la mesa</b><p>Una mano por fila. Cuenta las casillas en voz alta y golpea en las llenas.</p><div class="po-g"><div><small>2 contra 3</small>'+polirritmo(2,3,6)+'</div><div><small>3 contra 4</small>'+polirritmo(3,4,12)+'</div></div></li>'+
+    '<li><b>El pasaje sobre la mesa</b><p>Tócalo en la mesa con su digitación real, primero cada mano y luego juntas.</p></li>'+
+    '<li><b>Impulsos de 4 notas</b><p>Agrupa de 4 en 4: un solo impulso del brazo por grupo y suelta antes del siguiente.</p></li></ol></div></div>';
+}
+/* Material técnico de las obras activas, leído de sus fichas */
+function calentObras(){
+  const act=S.obras.filter(o=>o.col>0&&o.col<5||o.repaso);const m=new Map();const pon=(k,o)=>{if(!m.has(k))m.set(k,[]);const t=o.titulo.split(',')[0];if(!m.get(k).includes(t))m.get(k).push(t)};
+  act.forEach(o=>{const t=String(o.tonalidad||'').trim();String((o.ficha||{}).material||'').split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean).slice(0,4).forEach(x=>pon(x[0].toUpperCase()+x.slice(1),o));if(t)pon('Escala y arpegio de '+t,o);desafiosObra(o).forEach(d=>pon(d.n+(d.p?' ('+d.p+')':''),o))});
+  const l=[...m].slice(0,5);if(!l.length)return '';
+  return '<div class="ca"><span class="etq">De tus obras</span><ul>'+l.map(([k,v])=>'<li><b>'+esc(k)+'</b> <span>'+esc(v.join(', '))+'</span></li>').join('')+'</ul></div>';
+}
+/* Avisos discretos: pausa tras 45 min seguidos y cambio de pasaje. No bloquean nada. */
+const PAUSA_MIN=45;let contDesde=0,contUlt=0,contStart=0,flotaT=null;
+function flota(html,seg){const e=$('#flota');if(!e)return;clearTimeout(flotaT);e.innerHTML=html+'<button type="button" class="fl-x" data-act="flota-x" aria-label="Cerrar aviso">'+ic('x','sm')+'</button>';e.hidden=false;if(seg)flotaT=setTimeout(()=>{e.hidden=true;e.innerHTML=''},seg*1000)}
+function vigilar(){
+  if(S.role!=='alumno'||!S.perfil)return;const now=Date.now();
+  if(S.timer.run){
+    if(S.timer.start!==contStart){if(!contDesde||S.timer.start-contUlt>120000)contDesde=S.timer.start;contStart=S.timer.start}
+    contUlt=now;
+    if(now-contDesde>=PAUSA_MIN*60000){contDesde=now;flota('<span>Llevas '+PAUSA_MIN+' min seguidos. Haz una pausa de 2–5 min.</span>'+porque('pausas-y-lesiones','Pausas'),0)}
+  }
+  if(S.rota){
+    if(rotaResta()<=0){rotaCambiar();const a=S.rota.items[S.rota.i];tono(523.25,.5,'sine',.08);const x=audio();if(x)tono(659.25,.7,'sine',.08,x.currentTime+.28);flota('<span>Cambia a <b>'+esc(a.n)+'</b> · '+esc(a.o)+'</span>',12);if(S.view==='inicio')render()}
+    const e=$('#rota-t');if(e)e.textContent=mmss(rotaResta());
+  }
+}
+setInterval(vigilar,500);
+const CIERRE={
+ mejor:['¿Qué me salió mejor?','Mejor','Los c. 1–8 con las dos manos'],
+ falta:['¿Qué me falta?','Falta','Enlazar el c. 8 con el 9'],
+ estrategia:['¿Qué estrategia usé?','Estrategia',''],
+ tempo:['¿A qué tempo llegué?','Tempo','♩ = 72 en los c. 9–12'],
+ manana:['¿Qué hago mañana primero?','Mañana','Empezar por el c. 9, manos separadas'],
+ plazo:['¿Para cuándo lo quiero listo?','Plazo','El viernes, a ♩ = 80']};
+const notaDeCierre=ci=>Object.keys(CIERRE).filter(k=>ci[k]).map(k=>CIERRE[k][1]+': '+ci[k]).join(' · ');
+function cierreForm(ses,cls){
+  const c=ses.cierre||(ses.nota?{mejor:ses.nota}:{}),ks=nivelPide().cierre;
+  return '<form data-form="nota" class="'+cls+'"><b class="ci-t">Cierre de hoy</b>'+ks.map((k,i)=>{const q=CIERRE[k],id=i?'d-'+k:'d-nota',v=esc(c[k]||'');
+    if(k==='estrategia'){const l=estrNivel();return '<label class="f" for="'+id+'">'+q[0]+'<select id="'+id+'" name="c-'+k+'"><option value="">Elige una</option>'+l.concat(c[k]&&!l.some(e=>e[1]===c[k])?[['x',c[k]]]:[]).map(e=>'<option'+(e[1]===c[k]?' selected':'')+'>'+esc(e[1])+'</option>').join('')+'</select></label>'}
+    return '<label class="f" for="'+id+'">'+q[0]+(k==='mejor'||k==='falta'?'<textarea id="'+id+'" name="c-'+k+'" rows="2" placeholder="'+q[2]+'">'+v+'</textarea>':'<input id="'+id+'" name="c-'+k+'" value="'+v+'" placeholder="'+q[2]+'" autocomplete="off">')+'</label>'}).join('')+
+   '<button class="btn btn-sm" type="submit" style="align-self:flex-start">Guardar en el diario</button></form>';
 }
 async function guardarPlan(f,cambios,msg){
   const path='alumnos/'+S.uid+'/sesiones/'+f;const cur=clone(sesionDe(f));Object.assign(cur,cambios);cur.fecha=f;
@@ -2299,17 +2618,42 @@ function cajonObras(){
     '</div><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap"><span class="hint">'+(term?term+(term===1?' obra terminada':' obras terminadas')+' en tu historial.':'')+'</span><span style="display:flex;gap:8px"><button class="btn btn-sm" data-act="nueva-obra">'+ic('plus','sm')+' Agregar obra</button><a class="btn btn-sm btn-primary" href="#atril">Ver tablero completo</a></span></div></div>':'';
   return '<section class="drawer'+(open?' open':'')+'"><button data-act="drawer" aria-expanded="'+!!open+'"><span style="display:flex;align-items:center;gap:12px"><span class="tile-ic" style="background:var(--brand-soft);color:var(--brand-text)">'+ic('board')+'</span><span><h3>Mis obras en el atril</h3><span class="muted" style="font-size:.8rem">'+(()=>{const n=obs.filter(esActiva).length,se=obs.filter(o=>!esActiva(o)).length;return n+(n===1?' activa':' activas')+(se?' · '+se+' sin empezar':'')})()+(term?' · '+term+' terminada'+(term>1?'s':''):'')+'</span></span></span><span style="display:flex;align-items:center;gap:10px">'+(open?'':'<span class="pills">'+pills+'</span>')+'<span class="chev">'+ic('right','sm')+'</span></span></button>'+body+'</section>';
 }
+/* Calidad de la semana: zonas resueltas, tempo, días por obra y cierres.
+   Una zona cuenta como resuelta si se marcó «Resuelto» o si llegó por primera vez al tempo objetivo con 3/3. */
+function calidadSemana(obras,ses,lunes){
+  const L=ymd(lunes),F=ymd(addDays(lunes,6)),en=f=>f>=L&&f<=F;let res=0,tres=0;
+  const lista=(obras||[]).map(o=>{
+    const pr=S.zrPend[o.id]||o.zonasProg||{},meta=+o.tempoMeta||0,ok=new Set();
+    for(const k in pr){const h=(pr[k].hist||[]).slice().sort((a,b)=>a.f<b.f?-1:1);if(h.some(x=>en(x.f)))tres++;if(meta){const p=h.find(x=>+x.t>=meta);if(p&&en(p.f))ok.add(k)}}
+    const rf=o.zonasResF||{};for(const id in rf)if(en(rf[id]))ok.add('z-'+id);
+    res+=ok.size;const d=diasObra(o,ses);const dias=range(0,6).map(i=>d.has(ymd(addDays(lunes,i))));
+    const mx=Object.values(pr).map(q=>+q.max||0).filter(Boolean);
+    return {o,dias,n:dias.filter(Boolean).length,meta,va:+o.tempoActual||0,zona:mx.length?Math.min(...mx):0};
+  }).filter(x=>esActiva(x.o)||x.n);
+  let cierres=0,est=0;for(const f in ses||{})if(en(f)){if(String(ses[f].nota||'').trim())cierres++;if(dayMin(ses[f])>0)est++}
+  return {L,F,res,tres,lista,cierres,est,actual:L===weekKey(new Date())};
+}
+function calidadCard(C,o){
+  o=o||{};const DL=['L','M','X','J','V','S','D'],conMeta=C.lista.filter(x=>x.meta);
+  const seg=o.toggle?'<div class="segmento" role="tablist" aria-label="Semana"><button role="tab" aria-selected="'+(!S.ui.resPrev)+'" data-act="res-sem" data-p="0">Esta semana</button><button role="tab" aria-selected="'+(!!S.ui.resPrev)+'" data-act="res-sem" data-p="1">Semana pasada</button></div>':'';
+  return '<section class="card cq"><div class="sec-h"><h3 class="fase-t">'+ic('star')+(o.titulo||'Calidad de tu práctica')+porque('calidad-sobre-cantidad','Calidad antes que cantidad')+'</h3></div>'+seg+
+   '<span class="antetitulo">Del '+fmtCorto(C.L)+' al '+fmtCorto(C.F)+'</span>'+
+   '<div class="rs-nums"><div><b class="mono">'+C.res+'</b><small>'+(C.res===1?'zona roja resuelta':'zonas rojas resueltas')+'</small></div><div><b class="mono">'+C.tres+'</b><small>'+(C.tres===1?'zona':'zonas')+' con 3 seguidas bien</small></div><div><b class="mono">'+C.cierres+(C.est?'/'+Math.max(C.est,C.cierres):'')+'</b><small>cierres del diario</small></div></div>'+
+   '<div class="rs-sec"><span class="etq cq-e">Días que tocaste cada obra '+porque('repartir-en-dias','Repartir en días')+'</span>'+(C.lista.length?'<div class="cq-d"><div class="cq-dl" aria-hidden="true"><span></span><span class="hd-p">'+DL.map(d=>'<em>'+d+'</em>').join('')+'</span><b></b></div>'+C.lista.map(x=>'<div><span class="cq-n">'+esc(x.o.titulo)+'</span><span class="hd-p" aria-hidden="true">'+x.dias.map(v=>'<i class="'+(v?'on':'')+'"></i>').join('')+'</span><b class="mono">'+x.n+(x.n===1?' día':' días')+'</b></div>').join('')+'</div>':'<p class="vacio">Sin obras activas en tu atril.</p>')+'</div>'+
+   '<div class="rs-sec"><span class="etq">Tempo alcanzado y tempo objetivo · hoy</span>'+(conMeta.length?conMeta.map(x=>{const v=x.va||x.zona,pct=Math.min(100,Math.round(v/x.meta*100));return '<div class="rs-bar"><span>'+esc(x.o.titulo)+'</span><span class="mono">♩ '+(v||'—')+' de '+x.meta+'</span><div class="meter"><i style="width:'+pct+'%;background:'+(pct>=100?'var(--exito)':'var(--acento)')+'"></i></div>'+(x.zona&&x.zona!==v?'<small>Zona roja más lenta: ♩ '+x.zona+'</small>':'')+'</div>'}).join(''):'<p class="vacio">Pon el tempo objetivo en la ficha de cada obra para verlo aquí.</p>')+'</div></section>';
+}
 function vProgreso(){
   const p=S.perfil,st=S.st,c=+p.ciclo,R=ROMAN[c-1];
   const dias=diasDe(S.sesiones),min=st.min,hoy=new Date();const bars=[];let mx=min;
   for(let i=13;i>=0;i--){mx=Math.max(mx,dias[ymd(addDays(hoy,-i))]||0)}
   for(let i=13;i>=0;i--){const f=ymd(addDays(hoy,-i)),v=dias[f]||0;bars.push('<i class="'+(i===0?'today':v>=min?'met':'')+'" style="height:'+Math.max(5,Math.round(v/mx*100))+'%" title="'+fmtCorto(f)+': '+v+' min"></i>')}
-  return '<div class="page"><div class="page-head ph-green"><div class="t"><span class="eyebrow">Ciclo '+R+' · '+nivelDe(c)+'</span><h1>Tu progreso</h1><span class="row-acts"><button class="btn btn-sm btn-ghost mi-nombre" data-act="nombre-editar" data-id="'+S.uid+'">'+ic('pen','sm')+' Editar mi nombre</button>'+(S.sb&&!S.anon?'<button class="btn btn-sm btn-ghost mi-nombre" data-act="clave-cambiar">'+ic('bolt','sm')+' Cambiar mi contraseña</button>':'')+'</span><p class="muted">Racha, minutos, logros y el recorrido de tus obras.</p></div></div>'+
+  return '<div class="page"><div class="page-head ph-green"><div class="t"><span class="eyebrow">Ciclo '+R+' · '+nivelDe(c)+'</span><h1>Tu progreso</h1><span class="row-acts"><button class="btn btn-sm btn-ghost mi-nombre" data-act="nombre-editar" data-id="'+S.uid+'">'+ic('pen','sm')+' Editar mi nombre</button>'+(S.sb&&!S.anon?'<button class="btn btn-sm btn-ghost mi-nombre" data-act="clave-cambiar">'+ic('bolt','sm')+' Cambiar mi contraseña</button>':'')+'</span><p class="muted">La calidad de tu práctica, tu racha, tus logros y el recorrido de tus obras.</p></div></div>'+
    '<div class="prog"><div class="col">'+
-    resumenCard(resumenSemana(S.sesiones,S.obras,p,addDays(monday(hoy),S.ui.resPrev?-7:0),S.evidencias),{toggle:true,copiar:true,titulo:'Tu resumen semanal'})+
-    '<section class="card"><div class="sec-h"><h3>'+ic('bolt')+'Minutos de '+hoy.toLocaleDateString('es-PE',{month:'long'})+'</h3><span class="chip brand">'+st.semanasMes+(st.semanasMes===1?' semana cumplida':' semanas cumplidas')+'</span></div><div class="bignum">'+st.minMes+'<small>min</small></div><div class="spark" aria-label="Minutos de los últimos 14 días">'+bars.join('')+'</div><div class="legend"><span><i style="background:var(--brand)"></i>Mínimo cumplido</span><span><i style="background:var(--tinta)"></i>Hoy</span></div></section>'+
+    calidadCard(calidadSemana(S.obras,S.sesiones,addDays(monday(hoy),S.ui.resPrev?-7:0)),{toggle:true})+
+    resumenCard(resumenSemana(S.sesiones,S.obras,p,addDays(monday(hoy),S.ui.resPrev?-7:0),S.evidencias),{copiar:true,titulo:'Tu resumen semanal'})+
     '<section class="card">'+calendario({dias,min,descanso:+p.descanso,eventos:S.eventos,evid:S.evidencias,sesiones:S.sesiones})+'</section>'+
     '<section class="card"><div class="sec-h"><h3>'+ic('map')+'Recorrido de tus obras</h3><a class="btn btn-ghost btn-sm" href="#atril">Ver atril '+ic('right','sm')+'</a></div><div class="journey">'+COLS.map((cc,i)=>{const n=S.obras.filter(o=>o.col===i);return '<div class="stop c'+i+(n.length?' has':'')+'"><span class="n">'+n.length+'</span><span class="l">'+cc.n+'</span></div>'}).join('')+'</div></section>'+
+    '<section class="card"><div class="sec-h"><h3>'+ic('bolt')+'Minutos de '+hoy.toLocaleDateString('es-PE',{month:'long'})+'</h3><span class="chip brand">'+st.semanasMes+(st.semanasMes===1?' semana cumplida':' semanas cumplidas')+'</span></div><div class="bignum">'+st.minMes+'<small>min</small></div><div class="spark" aria-label="Minutos de los últimos 14 días">'+bars.join('')+'</div><div class="legend"><span><i style="background:var(--brand)"></i>Mínimo cumplido</span><span><i style="background:var(--tinta)"></i>Hoy</span></div></section>'+
    '</div><div class="col">'+
     '<section class="streakbox"><span class="n">'+ic('flame','fill')+st.racha+'</span><span><b>'+(st.racha===1?'día':'días')+' de racha</b><br><span style="font-size:.85rem">Mejor racha: '+st.maxRacha+' · descansas el '+DOW_L[+p.descanso]+'</span></span></section>'+
     logrosCard()+
@@ -2378,7 +2722,7 @@ function renderConsole(){
   tab.innerHTML=(S.timer.run?ic('pause','fill sm'):ic('play','fill sm'))+'<span class="mono" id="ctclock">'+mmss(t)+'</span>'+(METRO.on?'<span class="ctm">♩ '+S.work.bpm+'</span>':'')+'<svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
   document.body.classList.toggle('consola-oculta',oculta);
   syncMetro();
-  renderFocus();
+  renderFocus();refrescarZa();
 }
 function reiniciarReloj(){S.timer={run:false,start:0,acc:0,bloque:S.timer.bloque};S.ui.resetAsk=false;guardarTimer();metroStop();render(true);toast('Reloj en 00:00')}
 
@@ -2430,6 +2774,7 @@ function renderFocus(){
   if(f&&f.desde&&f.hasta){const seg=new Set(f.estado==='seguro'?range(+f.desde,+f.hasta):(f.compSeguros||[]));
     comps='<div class="fc-sec"><span class="etq">Compases · toca para marcar seguro</span><div class="fc-comps">'+range(+f.desde,Math.min(+f.hasta,+f.desde+23)).map(cc=>'<button class="'+(seg.has(cc)?'ok':'')+'" data-act="compas-seguro" data-c="'+cc+'" aria-pressed="'+seg.has(cc)+'" aria-label="Compás '+cc+(seg.has(cc)?', seguro':'')+'">'+cc+'</button>').join('')+'</div>'+
      (f.dif==='c'?'<p class="fc-esc">Escalón '+((f.escalon||0)+1)+' de 7: '+esc(ESCALERA[f.escalon||0])+'</p>':'')+'</div>'}
+  if(conPz&&$('#fmini'))$('#fmini').insertAdjacentHTML('beforeend',zaPanel(ob,'mini'));
   /* Desplegable con todos los compases de la obra (p. ej. en Lectura a primera vista, sin fragmento elegido) */
   if(!comps&&ob&&+ob.compases>0){const tot=Math.min(+ob.compases,400),seg=new Set(),rp=analisisObra(ob).rep;
     (ob.fragmentos||[]).forEach(x=>{const a=+x.desde,b=+x.hasta;if(!a||!b)return;if(x.estado==='seguro')range(a,b).forEach(c=>seg.add(c));else(x.compSeguros||[]).forEach(c=>seg.add(+c))});
@@ -2446,7 +2791,7 @@ function renderFocus(){
    '<div class="fc-acts">'+(S.timer.run?'<button class="btn fc-go" data-act="t-pausa">'+ic('pause','fill sm')+' Pausar</button>':'<button class="btn fc-go" data-act="c-play"'+(S.timer.bloque?'':' disabled')+'>'+ic('play','fill sm')+(t>0?' Continuar':' Empezar')+'</button>')+
     '<button class="btn fc-sec-btn" data-act="t-guardar"'+(t>=5?'':' disabled')+'>'+ic('check','sm')+' Guardar bloque</button></div>'+
    '<div class="fc-metro'+(METRO.on?' on':'')+'"><button data-act="bpm" data-d="-4" aria-label="Bajar 4">−4</button><button data-act="bpm" data-d="-1" aria-label="Bajar 1">−</button><span class="mono">♩ = '+S.work.bpm+'</span><button data-act="bpm" data-d="1" aria-label="Subir 1">+</button><button data-act="bpm" data-d="4" aria-label="Subir 4">+4</button><button class="tog" data-act="sonido" aria-pressed="'+sonidoOn()+'">'+(sonidoOn()?'Con sonido':'Sin sonido')+'</button></div>'+
-   comps+
+   zaPanel(ob,'ctl')+comps+
    '<div class="fc-foot"><span class="mono">Hoy '+S.st.hoyMin+' de '+S.st.min+' min</span><span style="display:flex;gap:8px">'+(ob&&ob.enlace?'<a class="btn btn-sm fc-sec-btn" href="'+esc(ob.enlace)+'" target="_blank" rel="noopener">'+ic('link','sm')+' Abrir en Drive</a>':'')+'<button class="btn btn-sm fc-sec-btn" data-act="fork">'+ic('note','sm')+' La 440</button></span></div>';
 }
 function celebrar(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const box=document.createElement('div');box.className='celebrate';const cols=['#2F49C9','#F2C94C','#0F766E','#E4E8FF'];for(let i=0;i<60;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.background=cols[i%4];s.style.animationDelay=(Math.random()*.4)+'s';box.appendChild(s)}document.body.appendChild(box);setTimeout(()=>box.remove(),2300);[523.25,659.25,783.99].forEach((f,i)=>{const a=audio();if(a)tono(f,.35,'triangle',.12,a.currentTime+i*.12)})}
@@ -2583,27 +2928,113 @@ function guiaMetodo(){
   return '<section class="guia open" id="guia">'+head+'<div class="guia-b">'+pasos+det+'</div></section>';
 }
 function vAtril(){
-  return '<div class="wrap page"><div class="page-head ph-brand"><div class="t"><span class="eyebrow">Repertorio personal · Ciclo '+ROMAN[S.perfil.ciclo-1]+'</span><h1>Mi atril</h1><p class="muted" style="max-width:60ch">Cada obra avanza por seis columnas. Toca una obra para trabajarla; usa las flechas para moverla cuando cumplas el paso.</p></div><button class="btn btn-primary" data-act="nueva-obra">'+ic('plus','sm')+' Agregar obra</button></div>'+
-   tablero(S.obras,+S.perfil.ciclo)+'</div>';
+  return '<div class="wrap page"><div class="page-head ph-brand"><div class="t"><span class="eyebrow">Repertorio personal · Ciclo '+ROMAN[S.perfil.ciclo-1]+'</span><h1>Mi atril</h1><p class="muted" style="max-width:60ch">Toca una obra para ver sus datos, tu avance y tu etapa.</p></div><button class="btn btn-primary" data-act="nueva-obra">'+ic('plus','sm')+' Agregar obra</button></div>'+
+   avisosAtril(S.obras)+tablero(S.obras,+S.perfil.ciclo)+'</div>';
+}
+/* ═══ Ficha de reconocimiento y fase de la obra ═══
+   La fase sale de la columna del Atril: no es un segundo tablero. Datos nuevos en la obra:
+   ficha {caracter,tempo,tonalidades,cambios,material,digitacion,fecha}, zonasOrden [k], pasadaOk. */
+const FASES=[
+ {n:'Nueva',c:'Conoce la obra completa y llena su ficha.'},
+ {n:'En construcción',c:'Resuelve las zonas rojas, de la más difícil a la más fácil.'},
+ {n:'En pulido',c:'Une todo al tempo objetivo y graba pasadas completas.'},
+ {n:'Mantenimiento',c:'Tócala de vez en cuando para que no se pierda.'}];
+const faseDe=o=>o.col<3?0:o.col-2;
+function zonasTotal(o){return +o.zonasN||(o.fragmentos||[]).filter(f=>f.desde&&f.hasta).length}
+function fichaItems(o){const f=o.ficha||{},t=x=>!!String(x||'').trim(),pide=nivelPide().ficha;
+  const T=[['caracter','Carácter',t(f.caracter)],['tempo','Tempo aproximado',t(f.tempo)],['repite','Dónde se repite',t(f.repite)||(o.mapa||[]).some(s=>s.tipo&&s.tipo!=='nueva')],['mapa','Mapa de la forma',(o.mapa||[]).length>0],['tonalidades','Tonalidades',t(o.tonalidad)||t(f.tonalidades)],['cambios','Dónde cambia lo repetido',t(f.cambios)],['material','Material técnico',t(f.material)],['zonas','Zonas rojas',zonasTotal(o)>0],['digitacion','Digitación decidida',t(f.digitacion)],['meta','Tempo objetivo',+o.tempoMeta>0],['fecha','Fecha',t(f.fecha)]];
+  return T.filter(x=>pide?pide.includes(x[0]):x[0]!=='repite').map(x=>[x[1],x[2]])}
+/* Criterio para pasar a la fase siguiente: {txt, corto, ok, falta[]} */
+function criterioFase(o){
+  const f=faseDe(o);
+  if(f===0){const it=fichaItems(o),h=it.filter(x=>x[1]).length;return {txt:'Para pasar a «En construcción»: ficha completa.',corto:'Ficha '+h+'/'+it.length,ok:h===it.length,falta:it.filter(x=>!x[1]).map(x=>x[0])}}
+  if(f===1){const meta=+o.tempoMeta||0,tot=zonasTotal(o),z=zonasRojas(o),c=S.zr[o.id]||{};const libre=!meta&&nivelKey(ctxCiclo())==='basico';const pend=z.filter(x=>libre?!zrProg(o,x.k).max:!meta||zrProg(o,x.k).max<meta);const h=Math.max(0,tot-pend.length);
+    const falta=[];if(!tot)falta.push('Marcar tus zonas rojas');if(!meta&&!libre)falta.push('Definir el tempo objetivo');if(meta||libre)pend.forEach(x=>falta.push(x.nom+(zrProg(o,x.k).max?' (va en ♩ '+zrProg(o,x.k).max+')':'')));
+    return {txt:'Para pasar a «En pulido»: todas las zonas rojas salen 3 veces seguidas bien'+(libre?'':' al tempo objetivo'+(meta?' (♩ '+meta+')':''))+'.',corto:c.cargando?'Zonas…':!tot?'Sin zonas rojas':!meta&&!libre?'Falta tempo objetivo':'Zonas '+h+'/'+tot,ok:!c.cargando&&!c.err&&!falta.length,falta,carga:!!(c.cargando||c.err)}}
+  if(f===2)return {txt:'Para pasar a «Mantenimiento»: la pasada grabada sale sin paradas.',corto:o.pasadaOk?'Pasada lista':'Falta la pasada',ok:!!o.pasadaOk,falta:o.pasadaOk?[]:['Grabar una pasada completa sin paradas']};
+  return {txt:FASES[3].c,corto:'',ok:true,falta:[]};
+}
+function faseLinea(o){const f=faseDe(o),k=criterioFase(o);return '<div class="fase-l"><span class="fase f'+f+'">'+FASES[f].n+'</span>'+(k.corto?'<small class="'+(k.ok?'ok':'')+'">'+(k.ok?ic('check','sm'):'')+k.corto+'</small>':'')+porque('fases-de-la-obra','Fases de la obra')+'</div>'}
+function fasePanel(o){const f=faseDe(o),k=criterioFase(o);
+  return '<section class="fase-p"><div class="fase-t"><h3>Fase de la obra</h3>'+porque('fases-de-la-obra','Fases de la obra')+'</div><ol class="fase-s">'+FASES.map((x,i)=>'<li class="'+(i===f?'on':i<f?'ya':'')+'"'+(i===f?' aria-current="step"':'')+'>'+x.n+'</li>').join('')+'</ol>'+
+   '<p class="fase-c">'+k.txt+'</p>'+(k.falta.length?'<p class="hint">Falta: '+k.falta.slice(0,6).map(esc).join(' · ')+(k.falta.length>6?' y '+(k.falta.length-6)+' más':'')+'.</p>':(f<3&&k.ok?'<p class="hint ok">'+ic('check','sm')+' Criterio cumplido: ya puedes avanzarla en el Atril.</p>':''))+
+   (f===2?'<label class="fase-k"><input type="checkbox" data-bind="pasadaOk" data-rerender="1"'+(o.pasadaOk?' checked':'')+'> La pasada grabada salió sin paradas</label>':'')+'</section>'}
+function fichaRecon(o){
+  const f=o.ficha||{},it=fichaItems(o),h=it.filter(x=>x[1]).length,z=zonasRojas(o),c=S.zr[o.id]||{};
+  const area=(k,t,ph,r)=>'<label class="f s6" for="rc-'+k+'">'+t+'<textarea id="rc-'+k+'" data-bind="ficha.'+k+'" rows="'+(r||2)+'" placeholder="'+ph+'">'+esc(f[k]||'')+'</textarea></label>';
+  const mapa=(o.mapa||[]).map(s=>'<span class="chip">'+esc(s.letra||'?')+(s.desde?' · c. '+esc(s.desde)+(s.hasta?'–'+esc(s.hasta):''):'')+'</span>').join('');
+  const nv=nivelPide(),K={
+    caracter:'<label class="f s4" for="rc-car">Carácter (1 frase)<input id="rc-car" data-bind="ficha.caracter" value="'+esc(f.caracter)+'" placeholder="Ligero y conversado, como un juego"></label>',
+    tempo:'<label class="f s2" for="rc-tem">Tempo aproximado<input id="rc-tem" data-bind="ficha.tempo" value="'+esc(f.tempo)+'" placeholder="Allegro, ♩ = 120"></label>',
+    repite:area('repite','¿Dónde se repite?','Los c. 1–4 vuelven en los c. 9–12'),
+    mapa:'<div class="rc-b s6"><b>Mapa de la forma</b>'+(mapa?'<div class="chips">'+mapa+'</div>':'<p class="hint">Aún no marcas secciones.</p>')+'<button type="button" class="zr-l" data-act="m-tab" data-t="analisis">'+(mapa?'Editar':'Armar')+' el mapa en Análisis</button></div>',
+    tonalidades:'<label class="f s3" for="rc-to1">Tonalidad principal<input id="rc-to1" data-bind="tonalidad" value="'+esc(o.tonalidad)+'" placeholder="Do mayor"></label><label class="f s3" for="rc-to2">Por dónde pasa<input id="rc-to2" data-bind="ficha.tonalidades" value="'+esc(f.tonalidades)+'" placeholder="Sol mayor, La menor"></label>',
+    cambios:area('cambios','Lugares donde lo repetido cambia','c. 45: la misma idea, pero ahora se queda en Do. Si nada cambia, escribe «nada».'),
+    material:area('material','Material técnico','Escala de Do mayor, arpegios, saltos de mano izquierda'),
+    zonas:'<div class="rc-b s6"><b>Zonas rojas, de la más difícil a la más fácil</b>'+(nv===NIVEL_PIDE.basico?'<p class="hint">Con 1 o 2 basta.</p>':'')+(c.err?'<p class="hint">No se pudieron cargar las zonas. Revisa tu conexión.</p>':c.cargando&&!z.length?'<p class="hint">Cargando zonas…</p>':z.length?'<ol class="rc-z">'+z.map((x,i)=>'<li><i style="background:'+x.color+'"></i><span><b>'+esc(x.nom)+'</b> · '+esc(x.tipo)+'</span><button type="button" class="icon-btn" data-act="m-zona" data-i="'+i+'" data-d="-1" aria-label="Subir '+esc(x.nom)+'"'+(i?'':' disabled')+'><span class="gi-u">'+ic('right','sm')+'</span></button><button type="button" class="icon-btn" data-act="m-zona" data-i="'+i+'" data-d="1" aria-label="Bajar '+esc(x.nom)+'"'+(i<z.length-1?'':' disabled')+'><span class="gi-d">'+ic('right','sm')+'</span></button></li>').join('')+'</ol>':'<p class="hint">'+(zonasTotal(o)?'Todas están resueltas.':'Márcalas en la partitura con «Marcar zona», o define tus fragmentos.')+'</p>')+'<button type="button" class="zr-l" data-act="m-tab" data-t="fragmentos">Ver fragmentos</button></div>',
+    digitacion:area('digitacion','Digitación decidida','c. 9: 1-3-2-4 en la derecha'),
+    meta:'<label class="f s3" for="rc-tm">Tempo objetivo (♩ =)<input id="rc-tm" type="number" min="20" max="300" data-bind="tempoMeta" value="'+esc(o.tempoMeta)+'" placeholder="120"></label>',
+    fecha:'<label class="f s3" for="rc-fe">Fecha para llegar<input id="rc-fe" type="date" data-bind="ficha.fecha" value="'+esc(f.fecha)+'"></label>'};
+  const orden=['caracter','tempo','repite','mapa','tonalidades','cambios','material','zonas','digitacion','meta','fecha'];
+  const si=orden.filter(k=>nv.ficha?nv.ficha.includes(k):k!=='repite'),mas=orden.filter(k=>!si.includes(k)&&(k!=='repite'||String(f.repite||'').trim()));
+  const rev=nv!==NIVEL_PIDE.intermedio?'':S.role==='prof'?'<label class="fase-k"><input type="checkbox" data-bind="ficha.revisada" data-rerender="1"'+(f.revisada?' checked':'')+'> Revisé esta ficha</label>':'<p class="hint'+(f.revisada?' ok':'')+'">'+(f.revisada?ic('check','sm')+' Tu profesora ya revisó tu ficha.':'Tu profesora todavía no la revisa.')+'</p>';
+  return fasePanel(o)+
+   '<section class="plain rc"><div class="sec-h"><h3 class="fase-t">Ficha de reconocimiento '+porque('ficha-de-reconocimiento','Ficha de reconocimiento')+'</h3><span class="chip mono'+(h===it.length?' green':'')+'">'+h+' de '+it.length+'</span></div>'+
+   '<p class="hint">'+(S.role==='prof'?'Nivel '+nivelDe(ctxCiclo()).toLowerCase()+': '+({basico:'la llenan juntos.',intermedio:'la llena el alumno y tú la revisas.',avanzado:'el alumno la llena completa.'})[nivelKey(ctxCiclo())]:nv.quien)+'</p>'+
+   '<div class="fgrid">'+si.map(k=>K[k]).join('')+'</div>'+rev+
+   (mas.length?'<details class="rc-mas"'+(S.ui.rcMas?' open':'')+'><summary>Más datos (opcional)</summary><div class="fgrid">'+mas.map(k=>K[k]).join('')+'</div></details>':'')+'</section>';
+}
+/* Avisos suaves del Atril: orientan, no bloquean */
+function avisosAtril(obras){
+  const a=[],con=obras.filter(o=>faseDe(o)===1).length,L=weekKey(new Date()),nue=obras.filter(o=>o.creado&&ymd(new Date(o.creado))>=L).length;
+  if(con>2)a.push('Tienes '+con+' obras «En construcción». Con 2 a la vez avanzas mejor en cada una.');
+  const mx=nivelPide().obras,act=obras.filter(o=>o.col>0&&o.col<5).length;if(mx&&act>mx)a.push('Tienes '+act+' obras activas. En tu nivel lo recomendado es '+(mx===3?'de 1 a 3':'3 o 4')+' a la vez.');
+  if(nue>1)a.push('Agregaste '+nue+' obras esta semana. Lo recomendado es 1 obra nueva por semana.');
+  return a.map(t=>'<div class="status-banner wait aviso-at">'+ic('bell','sm')+'<span>'+t+'</span></div>').join('');
+}
+/* Historial: tempo por zona roja y días practicados por semana */
+function historialZonas(o){
+  const pr=S.zrPend[o.id]||o.zonasProg||{},c=zrCargar(o);const nom=k=>{if(k.startsWith('f-'))return 'c. '+k.slice(2).replace('-','–');const z=c.zonas.find(x=>'z-'+x.id===k);return z?(z.compases?'c. '+z.compases:'Zona sin compases')+' · '+pzTipo(z.tipo)[1]:c.cargando?'…':'Zona borrada'};
+  const L=Object.keys(pr).filter(k=>(pr[k].hist||[]).length);const meta=+o.tempoMeta||0;
+  return '<h4 class="hz-t">Tempo por zona roja</h4>'+(L.length?'<div class="hz">'+L.map(k=>{const q=pr[k],pct=meta?Math.min(100,Math.round((+q.max||0)/meta*100)):0;return '<div><div class="hz-h"><b>'+esc(nom(k))+'</b><span class="mono">♩ '+(+q.max||0)+(meta?' de '+meta:'')+'</span></div>'+(meta?'<div class="meter"><i style="width:'+pct+'%"></i></div>':'')+'<small class="muted">'+q.hist.slice(-5).map(x=>fmtCorto(x.f)+': ♩ '+(+x.t||0)).join(' → ')+'</small></div>'}).join('')+'</div>':'<p class="hint">Aparece cuando completas 3/3 en una zona roja, en Hoy → Repertorio.</p>');
+}
+function diasObra(o,ses){const d=new Set();for(const f in ses||{})if((ses[f].entradas||[]).some(e=>e.obraId===o.id&&e.seg>0))d.add(f);const pr=o.zonasProg||{};for(const k in pr)(pr[k].hist||[]).forEach(h=>d.add(h.f));return d}
+function historialDias(o,ses){
+  const d=diasObra(o,ses),L=monday(new Date());const sem=range(0,5).map(i=>{const l=addDays(L,-7*(5-i));return {l,dias:range(0,6).map(j=>d.has(ymd(addDays(l,j))))}});
+  return '<h4 class="hz-t">Días practicados por semana '+porque('repartir-en-dias','Repartir en días')+'</h4><div class="hd">'+sem.map((x,i)=>{const n=x.dias.filter(Boolean).length;return '<div><span>'+(i===5?'Esta semana':'Del '+fmtCorto(ymd(x.l)))+'</span><span class="hd-p" aria-hidden="true">'+x.dias.map(v=>'<i class="'+(v?'on':'')+'"></i>').join('')+'</span><b class="mono">'+n+(n===1?' día':' días')+'</b></div>'}).join('')+'</div>';
 }
 function tablero(obras,ciclo){
   return '<div class="board-wrap"><div class="board">'+COLS.map((c,i)=>{
    const list=obras.filter(o=>o.col===i);const lim=i===3&&limPB(ciclo)<99?' · máx. '+limPB(ciclo):'';
    return '<section class="bcol col-'+i+'" aria-label="'+c.n+'"><div class="bcol-h"><div class="row"><h4>'+c.n+'</h4><span class="bcol-r"><span class="num">'+list.length+lim+'</span><button class="bq'+(S.ui.colExpl===i?' on':'')+'" data-act="col-expl" data-e="'+i+'" aria-expanded="'+(S.ui.colExpl===i)+'" aria-controls="ckeys-'+i+'" aria-label="Explicación de '+c.n+'" title="Explicación">E</button></span></div><small>'+c.d+'</small>'+(S.ui.colExpl===i?clavesCol(i):'')+'</div>'+
-    (list.length?list.map(o=>tarjeta(o,i)).join(''):'<div class="empty-col">'+(i===0?'Las obras nuevas llegan aquí.':'Sin obras en esta columna.')+'</div>')+'</section>'}).join('')+'</div></div>';
+    (list.length?list.map(o=>tarjeta(o)).join(''):'<div class="empty-col">'+(i===0?'Las obras nuevas llegan aquí.':'Sin obras en esta columna.')+'</div>')+'</section>'}).join('')+'</div></div>';
 }
-function tarjeta(o,i){
-  const a=analisisObra(o);let mid='';
-  if(i>=3&&a.porAprender)mid='<div class="progline"><span class="mono">'+a.seguros+' de '+a.porAprender+' compases seguros</span><div class="meter"><i style="width:'+a.pct+'%"></i></div></div>';
-  if(i===4&&o.tempoMeta){const pt=Math.min(100,Math.round((+o.tempoActual||0)/(+o.tempoMeta)*100));mid+='<div class="progline"><span class="mono">♩ = '+(o.tempoActual||'—')+' de '+o.tempoMeta+'</span><div class="meter sun"><i style="width:'+pt+'%"></i></div></div>'}
-  const fr=o.fragmentos||[];const dots=fr.length?'<span class="difdots" aria-label="Dificultad de fragmentos">'+fr.slice(0,10).map(f=>'<i class="'+(f.dif||'a')+'"></i>').join('')+'</span>':'';
-  return '<div class="oc" role="button" tabindex="0" data-act="obra" data-id="'+o.id+'">'+
-   '<div class="meta">'+(o.repaso?'<span class="chip green">Repaso</span>':'')+(a.total?'<span class="chip mono">'+a.total+' c.</span>':'')+(o.enlace?'<span class="chip brand">'+ic('link','sm')+'Drive</span>':'')+'</div>'+
-   '<div><h4>'+esc(o.titulo)+'</h4><p class="by">'+esc(o.compositor||'')+(o.catalogo?' · '+esc(o.catalogo):'')+'</p></div>'+mid+
-   '<div class="pz-card">'+(()=>{const e=drvEstado(o);if(!e||e.k==='pendiente')return '';return e.k==='error'?'<button class="pz-drv err" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">Error: ver detalle</button>':'<span class="pz-drv '+e.k+'"'+(e.k==='descargando'?' data-drv-prog="'+o.id+'"':'')+'>'+(e.k==='descargando'?'Descargando…':'Lista para editar')+'</span>'})()+(+o.zonasN?'<span class="pz-cont">'+(+o.zonasN)+(+o.zonasN===1?' pasaje difícil':' pasajes difíciles')+' · '+(+o.zonasRes||0)+(+o.zonasRes===1?' resuelto':' resueltos')+'</span>':'')+
-   '<span class="pz-card-b"><button class="btn btn-sm" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">'+ic('note','sm')+' Partitura</button><button class="btn btn-sm" data-act="pz-abrir" data-id="'+o.id+'" data-tab="cuaderno">'+ic('book','sm')+' Cuaderno</button></span></div>'+
-   '<div class="foot"><button class="icon-btn" data-act="mover" data-id="'+o.id+'" data-d="-1" aria-label="Mover a la columna anterior"'+(i===0?' disabled':'')+'>'+ic('left','sm')+'</button>'+dots+
-   (i<5?'<button class="btn btn-sm" data-act="mover" data-id="'+o.id+'" data-d="1">'+(i===4?'Terminar':'Avanzar')+' '+ic('right','sm')+'</button>':'<span class="chip green">'+ic('check','sm')+'Lista</span>')+'</div></div>';
+/* Tarjeta de una fila: el título abre la obra; las dos corcheas abren la partitura */
+function tarjeta(o){
+  const t=esc(o.titulo||'Obra sin título');
+  return '<div class="oc oc-1"><button type="button" class="oc-t" data-act="obra" data-id="'+o.id+'" data-tab="resumen" title="'+t+'"><span>'+t+'</span></button>'+
+   '<button type="button" class="oc-p" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura" aria-label="Abrir partitura" title="Abrir partitura">'+ic('note')+'</button></div>';
+}
+/* 3) Lo que antes estaba en la tarjeta, ahora dentro de la obra: datos, avance y etapa */
+function obraResumen(o){
+  const a=analisisObra(o),i=o.col,k=criterioFase(o),it=fichaItems(o),h=it.filter(x=>x[1]).length,fr=o.fragmentos||[],mins=minutosObra(o.id,S.role==='prof'?S.t.sesiones:S.sesiones),e=drvEstado(o);
+  const dato=(n,v)=>'<div><dt>'+n+'</dt><dd>'+(v||'<span class="muted">Sin anotar</span>')+'</dd></div>';
+  const pt=o.tempoMeta?Math.min(100,Math.round((+o.tempoActual||0)/(+o.tempoMeta)*100)):0;
+  const drv=!e||e.k==='pendiente'?'':e.k==='error'?'<button class="pz-drv err" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">Error en la partitura: ver detalle</button>':'<span class="pz-drv '+e.k+'"'+(e.k==='descargando'?' data-drv-prog="'+o.id+'"':'')+'>'+(e.k==='descargando'?'Descargando…':'Partitura lista para editar')+'</span>';
+  return '<div class="ob-acc"><button class="btn" data-act="pz-abrir" data-id="'+o.id+'" data-tab="partitura">'+ic('note','sm')+' Partitura</button><button class="btn" data-act="pz-abrir" data-id="'+o.id+'" data-tab="cuaderno">'+ic('book','sm')+' Cuaderno</button>'+(o.enlace?'<a class="btn" href="'+esc(o.enlace)+'" target="_blank" rel="noopener">'+ic('link','sm')+' Drive</a>':'')+drv+'</div>'+
+   '<section class="ob-s"><h3>Datos generales</h3><dl class="ob-d">'+dato('Compositor',esc(o.compositor))+dato('Catálogo',esc(o.catalogo))+dato('Compases',o.compases?esc(o.compases):'')+dato('Estado',COLS[i].n+(o.repaso?' · en repaso':''))+dato('Ficha',h+' de '+it.length+' datos')+'</dl>'+
+    '<div class="row-acts"><button type="button" class="btn btn-sm" data-act="m-tab" data-t="ficha">'+ic('pen','sm')+' Editar datos</button><button type="button" class="btn btn-sm" data-act="m-tab" data-t="recon">Abrir ficha</button></div></section>'+
+   '<section class="ob-s"><h3>Cuánto llevo</h3>'+faseLinea(o)+
+    '<div class="progline"><span class="mono">'+(a.porAprender?a.seguros+' de '+a.porAprender+' compases seguros · '+a.pct+' %':'Anota los compases para medir tu avance')+'</span><div class="meter"><i style="width:'+a.pct+'%"></i></div></div>'+
+    (o.tempoMeta?'<div class="progline"><span class="mono">♩ = '+(o.tempoActual||'—')+' de '+o.tempoMeta+'</span><div class="meter sun"><i style="width:'+pt+'%"></i></div></div>':'')+
+    (fr.length?'<div class="ob-l"><span>Dificultad de los fragmentos</span><span class="difdots" role="img" aria-label="'+a.cuenta.a+' accesibles, '+a.cuenta.e+' exigentes, '+a.cuenta.c+' críticos">'+fr.slice(0,16).map(f=>'<i class="'+(f.dif||'a')+'"></i>').join('')+'</span></div>':'')+
+    (+o.zonasN?'<div class="ob-l"><span>Pasajes difíciles</span><b>'+(+o.zonasN)+' · '+(+o.zonasRes||0)+(+o.zonasRes===1?' resuelto':' resueltos')+'</b></div>':'')+
+    '<div class="ob-l"><span>Tiempo dedicado</span><b>'+hm(mins)+'</b></div>'+
+    (k.falta.length?'<p class="hint">Falta: '+k.falta.slice(0,4).map(esc).join(' · ')+(k.falta.length>4?' y '+(k.falta.length-4)+' más':'')+'.</p>':'')+
+    '<button type="button" class="zr-l" data-act="m-tab" data-t="historial">Ver historial</button></section>'+
+   '<section class="ob-s ob-e"><h3>Etapa actual: '+COLS[i].n+' <small>'+(i+1)+' de 6</small></h3><p class="hint">'+COLS[i].d+'</p>'+clavesCol(i).replace(' id="ckeys-'+i+'"','')+
+    '<div class="ob-m"><button type="button" class="icon-btn" data-act="mover" data-id="'+o.id+'" data-d="-1" aria-label="Volver a la etapa anterior"'+(i===0?' disabled':'')+'>'+ic('left','sm')+'</button>'+
+    (i<5?'<button type="button" class="btn btn-primary" data-act="mover" data-id="'+o.id+'" data-d="1">'+(i===4?'Terminar':'Avanzar')+' '+ic('right','sm')+'</button>':'<span class="chip green">'+ic('check','sm')+'Lista</span>')+'</div></section>';
 }
 
 /* ───────── Estudiar ───────── */
@@ -2631,9 +3062,9 @@ function vEstudiar(){
   const entradas=(hoyS.entradas||[]).slice().reverse();
   const log='<section class="card"><div class="sec-h"><h3>'+ic('pen')+'Diario de hoy</h3><span class="chip mono">'+Math.floor((hoyS.seg||0)/60)+' / '+S.st.min+' min</span></div>'+
    (entradas.length?'<div class="log">'+entradas.map(e=>'<div><span class="mono">'+Math.round((e.seg||0)/60)+' min</span><span><b>'+esc(e.obraTitulo||'')+'</b>'+(e.frag?' · c. '+esc(e.frag):'')+(e.meta?'<br><span class="muted">'+esc(e.meta)+'</span>':'')+'</span></div>').join('')+'</div>':'<p class="hint">Lo que guardes con el temporizador aparece aquí.</p>')+
-   '<form data-form="nota" style="display:flex;flex-direction:column;gap:10px"><label class="f" for="d-nota">Cierre: ¿qué salió hoy y qué falta para mañana?<textarea id="d-nota" name="nota" placeholder="Salieron los c. 1–8 manos juntas. Mañana: enlazar con el 9.">'+esc(hoyS.nota||'')+'</textarea></label><button class="btn btn-sm" type="submit" style="align-self:flex-start">Guardar en el diario</button></form></section>';
+   cierreForm(hoyS,'ci')+'</section>';
   return '<div class="wrap page"><div class="page-head ph-coral"><div class="t"><span class="eyebrow">Ciclo '+ROMAN[c-1]+' · mínimo '+S.st.min+' min al día</span><h1>Estudiar</h1></div></div>'+
-   '<div class="study"><div class="col">'+timer+pzEstudiarCard(ob)+log+'</div><div class="col">'+tecnicaCard()+rutinaCard(r,c)+'</div></div></div>';
+   '<div class="study"><div class="col">'+timer+zaPanel(ob,'card')+pzEstudiarCard(ob)+log+'</div><div class="col">'+tecnicaCard()+rutinaCard(r,c)+'</div></div></div>';
 }
 function rutinaCard(r,c){
   const edit=S.rutEdit;
@@ -2662,16 +3093,20 @@ function rutinaCard(r,c){
 }
 
 /* ───────── Evidencias ───────── */
+const AUTOEV=[['sinParar','¿Toqué sin parar?','Sin parar'],['tempo','¿Al tempo objetivo?','Al tempo objetivo'],['senales','¿Se oyen mis señales expresivas?','Señales expresivas']];
+const AUTOR={si:'Sí',medias:'A medias',no:'No'};
+function autoevChips(e){const a=e.auto;if(!a)return '';const l=AUTOEV.filter(q=>AUTOR[a[q[0]]]);return l.length?'<span class="etq">Autoevaluación</span><span class="aev">'+l.map(q=>'<span class="v-'+a[q[0]]+'">'+q[2]+': <b>'+AUTOR[a[q[0]]]+'</b></span>').join('')+'</span>':''}
 function vEvidencias(){
   const wk=weekKey(new Date());const esta=S.evidencias.find(e=>e.semana===wk);
   const activas=S.obras.filter(o=>o.col<5||o.repaso);
-  return '<div class="wrap page"><div class="page-head ph-green"><div class="t"><span class="eyebrow">Una grabación por semana</span><h1>Evidencias</h1><p class="muted" style="max-width:60ch">Grábate tocando un fragmento de tu meta semanal. Tu profesora lo escucha y te deja un comentario concreto.</p></div></div>'+
+  return '<div class="wrap page"><div class="page-head ph-green"><div class="t"><span class="eyebrow">Una grabación por semana</span><h1>Evidencias'+porque('simular-la-presentacion','Ensayar como si fuera el concierto')+'</h1><p class="muted" style="max-width:60ch">Grábate tocando un fragmento de tu meta semanal. Tu profesora lo escucha y te deja un comentario concreto.</p></div></div>'+
    '<div class="steps3"><div class="step3"><span class="k">1</span><b>Abre picd.in</b><p class="hint">No pide cuenta. En el celular graba con la cámara.</p><a class="btn btn-sm" href="https://picd.in/record" target="_blank" rel="noopener" style="align-self:flex-start">'+ic('mic','sm')+' Ir a grabar</a></div><div class="step3"><span class="k">2</span><b>Graba un fragmento</b><p class="hint">Máximo 5 minutos. Una obra larga va por partes.</p></div><div class="step3"><span class="k">3</span><b>Pega el enlace aquí</b><p class="hint">Di qué compases tocaste y en qué quieres ayuda.</p></div></div>'+
    '<section class="card"><div class="sec-h"><h3>'+ic('mic')+'Grabación de esta semana</h3>'+(esta?'<span class="chip green">'+ic('check','sm')+'Enviada</span>':'<span class="chip coral">Pendiente</span>')+'</div>'+
    '<form data-form="evid" class="fgrid" novalidate><label class="f s6" for="e-url">Enlace de picd.in<input id="e-url" name="url" type="url" placeholder="https://picd.in/…" required></label>'+
    '<label class="f s3" for="e-obra">Obra<select id="e-obra" name="obraId"><option value="">Técnica u otro</option>'+activas.map(o=>'<option value="'+o.id+'">'+esc(o.titulo)+'</option>').join('')+'</select></label>'+
    '<label class="f s3" for="e-det">Qué tocaste<input id="e-det" name="detalle" placeholder="c. 17–32 a ♩ = 80"></label>'+
    '<label class="f s6" for="e-pre">Pregunta para tu profesora (opcional)<input id="e-pre" name="pregunta" placeholder="¿El pedal del c. 24 está muy sucio?"></label>'+
+   '<div class="s6 aev-f"><b>Antes de enviar, escúchate</b>'+AUTOEV.map(q=>'<fieldset><legend>'+q[1]+'</legend><div class="aev-o">'+Object.entries(AUTOR).map(([k,n])=>'<label><input type="radio" name="au-'+q[0]+'" value="'+k+'"><span>'+n+'</span></label>').join('')+'</div></fieldset>').join('')+'</div>'+
    '<div class="s6" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn btn-coral" type="submit">'+ic('check','sm')+' Enviar grabación</button><span class="err" id="e-err" role="alert"></span></div></form></section>'+
    '<section class="plain"><div class="sec-h"><h3>Historial</h3><span class="chip">'+S.evidencias.length+'</span></div>'+
    (S.evidencias.length?'<div class="evlist">'+S.evidencias.map(e=>evItem(e,false)).join('')+'</div>':'<div class="card" style="align-items:flex-start"><p class="muted">Tus grabaciones y los comentarios de tu profesora quedarán aquí, semana a semana.</p></div>')+'</section></div>';
@@ -2679,12 +3114,64 @@ function vEvidencias(){
 function evItem(e,prof){
   const fb=e.comentario?'<div class="fb"><span class="eyebrow">Comentario · '+(e.comentadoEn?fmtCorto(ymd(new Date(e.comentadoEn))):'')+'</span><p>'+esc(e.comentario)+'</p></div>':'<div class="fb none">'+(prof?'':'Tu profesora aún no comenta esta grabación.')+'</div>';
   const form=prof?'<form data-form="comentar" data-id="'+e.id+'" style="display:flex;flex-direction:column;gap:8px"><label class="f" for="c-'+e.id+'">'+(e.comentario?'Editar comentario':'Tu comentario')+'<textarea id="c-'+e.id+'" name="comentario" placeholder="En el min 0:45 el pedal se ensucia: cambia en el tiempo 2.">'+esc(e.comentario||'')+'</textarea></label><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">Enviar comentario</button></form>':'';
-  return '<article class="ev"><div class="who"><span class="eyebrow">Semana del '+fmtCorto(e.semana)+'</span><b>'+esc(e.obraTitulo||'Técnica u otro')+'</b>'+(e.detalle?'<span class="muted">'+esc(e.detalle)+'</span>':'')+(e.pregunta?'<span><b>Pregunta:</b> '+esc(e.pregunta)+'</span>':'')+'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+ic('play','fill sm')+' Ver grabación</a></div><div style="display:flex;flex-direction:column;gap:12px;min-width:0">'+(prof&&!e.comentario?'':fb)+form+'</div></article>';
+  return '<article class="ev"><div class="who"><span class="eyebrow">Semana del '+fmtCorto(e.semana)+'</span><b>'+esc(e.obraTitulo||'Técnica u otro')+'</b>'+(e.detalle?'<span class="muted">'+esc(e.detalle)+'</span>':'')+(e.pregunta?'<span><b>Pregunta:</b> '+esc(e.pregunta)+'</span>':'')+autoevChips(e)+'<a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+ic('play','fill sm')+' Ver grabación</a></div><div style="display:flex;flex-direction:column;gap:12px;min-width:0">'+(prof&&!e.comentario?'':fb)+form+'</div></article>';
 }
 
 /* ───────── Método ───────── */
+/* ═══ Fundamentos: «¿Por qué lo hacemos así?» ═══ */
+const FUND={lista:[],temas:[],estado:'cargando'};
+function fundCargar(){
+  fetch('data/fundamentos.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+    FUND.lista=Array.isArray(j.fundamentos)?j.fundamentos.filter(f=>f&&f.id&&f.titulo):[];
+    FUND.temas=Array.isArray(j.temas)&&j.temas.length?j.temas:[...new Set(FUND.lista.map(f=>f.tema||'Otros'))];
+    FUND.estado='ok';
+  }).catch(()=>{FUND.estado='error'}).then(()=>{if(S.view==='metodo'&&typeof render==='function')render(true);if(S.ui.pq)pqRender()});
+}
+fundCargar();
+const fundDe=id=>FUND.lista.find(f=>f.id===id);
+const urlOk=u=>/^https?:\/\//i.test(String(u||''));
+function fundTexto(f){const basico=S.role==='alumno'&&S.perfil&&nivelKey(+S.perfil.ciclo)==='basico';return basico&&f.explicacion_simple?f.explicacion_simple:f.explicacion}
+function fundFuentes(f){
+  const fu=(f.fuentes||[]).filter(x=>x&&(x.titulo||x.autor));if(!fu.length)return '';
+  return '<ul class="pq-fuentes">'+fu.map(x=>'<li><span>'+esc(x.autor||'')+(x['año']?' ('+esc(x['año'])+')':'')+'. </span>'+
+    (urlOk(x.enlace)?'<a href="'+esc(x.enlace)+'" target="_blank" rel="noopener">'+esc(x.titulo||'Ver fuente')+'</a>':'<i>'+esc(x.titulo||'')+'</i>')+
+    (x.revista?'<span class="muted"> · '+esc(x.revista)+'</span>':'')+(x.por_verificar?' <span class="pq-verif">por verificar</span>':'')+'</li>').join('')+'</ul>';
+}
+function fundCuerpo(f,sinTipo){
+  return '<p class="pq-exp">'+esc(fundTexto(f)||'')+'</p>'+
+    (f.que_hacer?'<p class="pq-hacer"><b>Qué hacer:</b> '+esc(f.que_hacer)+'</p>':'')+
+    (sinTipo?'':'<div class="pq-meta">'+(f.tipo_de_evidencia?'<span class="pill">'+esc(f.tipo_de_evidencia)+'</span>':'')+'</div>')+
+    (f.limite?'<p class="pq-lim"><b>Límite:</b> '+esc(f.limite)+'</p>':'')+
+    ((f.fuentes||[]).length?'<p class="pq-fh">Fuentes</p>'+fundFuentes(f):'');
+}
+/* Ícono ⓘ: porque('id') o porque('id1,id2'). Va junto al título de un bloque o paso. */
+function porque(ids,nombre){
+  const l=String(ids).split(',').map(x=>x.trim()).filter(Boolean);
+  const tit=l.map(id=>{const f=fundDe(id);return f?f.titulo:''}).filter(Boolean).join(' y ');
+  return '<button type="button" class="pq" data-act="porque" data-id="'+esc(l.join(','))+'" aria-label="¿Por qué? '+esc(tit||nombre||'Ver el fundamento')+'" title="¿Por qué lo hacemos así?">i</button>';
+}
+function pqRender(){
+  const box=$('#pqs');if(!box)return;
+  if(!S.ui.pq){box.hidden=true;box.innerHTML='';document.body.classList.remove('pq-abierta');return}
+  const ids=String(S.ui.pq).split(','),fs=ids.map(fundDe).filter(Boolean);
+  const cuerpo=fs.length?fs.map((f,i)=>(fs.length>1?'<h2 class="pq-t"'+(i===0?' id="pq-t"':'')+'>'+esc(f.titulo)+'</h2>':'')+fundCuerpo(f)).join('<hr class="pq-sep">'):
+    '<p class="pq-exp">'+(FUND.estado==='cargando'?'Cargando los fundamentos…':'No se pudieron cargar los fundamentos. Revisa tu conexión e inténtalo de nuevo.')+'</p>';
+  box.hidden=false;document.body.classList.add('pq-abierta');
+  box.innerHTML='<div class="pq-fondo" data-act="pq-fondo"><div class="pq-hoja" role="dialog" aria-modal="true" aria-labelledby="pq-t"><span class="pq-asa" aria-hidden="true"></span>'+
+    '<div class="pq-head"><span class="eyebrow">¿Por qué lo hacemos así?</span><button type="button" class="pq-x" data-act="pq-cerrar" aria-label="Cerrar">'+ic('x','sm')+'</button></div>'+
+    (fs.length===1?'<h2 class="pq-t" id="pq-t">'+esc(fs[0].titulo)+'</h2>':(fs.length?'':'<h2 class="pq-t" id="pq-t">Fundamentos</h2>'))+cuerpo+
+    '<button type="button" class="btn btn-ghost pq-todos" data-act="pq-todos">'+ic('book','sm')+' Ver todos los fundamentos</button></div></div>';
+}
+function vFundamentos(){
+  if(FUND.estado==='cargando')return '<p class="muted">Cargando los fundamentos…</p>';
+  if(!FUND.lista.length)return '<p class="muted">No se pudieron cargar los fundamentos. Revisa tu conexión e inténtalo de nuevo.</p>';
+  const temas=FUND.temas.concat([...new Set(FUND.lista.map(f=>f.tema||'Otros'))].filter(t=>!FUND.temas.includes(t)));
+  return temas.map(t=>{const l=FUND.lista.filter(f=>(f.tema||'Otros')===t);if(!l.length)return '';
+    return '<h3 class="fund-tema">'+esc(t)+' <span class="muted">· '+l.length+'</span></h3><div class="fund-lista">'+l.map(f=>
+      '<details class="fund" id="f-'+esc(f.id)+'"><summary><b>'+esc(f.titulo)+'</b>'+(f.tipo_de_evidencia?'<span class="pill">'+esc(f.tipo_de_evidencia)+'</span>':'')+'</summary><div class="fund-body">'+fundCuerpo(f,true)+'</div></details>').join('')+'</div>'}).join('');
+}
 function vMetodo(){
-  const secs=[['tablero','El tablero de una obra'],['escalera','Pasajes críticos'],['analisis','Cómo analizar'],['tecnica','Desafíos técnicos'],['rutina','La rutina por bloques'],['racha','Racha y descanso'],['niveles','Básico e intermedio'],['grabar','Cómo grabar tu evidencia']];
+  const secs=[['tablero','El tablero de una obra'],['escalera','Pasajes críticos'],['analisis','Cómo analizar'],['tecnica','Desafíos técnicos'],['rutina','La rutina por bloques'],['racha','Racha y descanso'],['niveles','Básico e intermedio'],['fundamentos','Fundamentos'],['grabar','Cómo grabar tu evidencia']];
   return '<div class="wrap page"><div class="page-head ph-sun"><div class="t"><span class="eyebrow">Guías cortas</span><h1>Método Octavia</h1><p class="muted" style="max-width:62ch">Cómo se trabaja una obra desde cero hasta terminarla, y cómo convertir el estudio diario en disciplina.</p></div></div>'+
   '<div class="metodo-grid"><nav class="toc" aria-label="Contenido">'+secs.map(s=>'<a href="#metodo" data-act="ir" data-to="m-'+s[0]+'">'+s[1]+'</a>').join('')+'</nav><div class="msecs">'+
   '<section class="msec" id="m-tablero"><h2>El tablero de una obra</h2><p>Cada obra pasa por seis columnas. No se salta ninguna: cada una prepara la siguiente.</p><div class="tablewrap"><table><thead><tr><th>Columna</th><th>Qué haces</th><th>Pasa a la siguiente cuando…</th></tr></thead><tbody>'+COLS.map(c=>'<tr><td><b>'+c.n+'</b></td><td>'+c.d+'</td><td>'+(c.sal||'—')+'</td></tr>').join('')+'</tbody></table></div><ul><li><b>Primero leer, después analizar.</b> El contacto libre con la obra va antes que la comprensión.</li><li><b>Los fragmentos respetan las frases.</b> Así la obra no se aprende “cortada”.</li><li><b>La técnica sale de la obra.</b> En Construcción, la obra dice qué hay que desarrollar.</li></ul></section>'+
@@ -2693,7 +3180,9 @@ function vMetodo(){
   '<section class="msec" id="m-tecnica"><h2>Desafíos técnicos</h2><p>En Primer bloque, marca el desafío de cada fragmento difícil. En Construcción elige 1 o 2 y trabájalos con el mismo pasaje de la obra:</p><ul>'+EJ_COMUNES.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="tablewrap"><table><thead><tr><th>Desafío</th><th>Ejercicio con el pasaje</th><th>Material de apoyo</th></tr></thead><tbody>'+TEC.map(t=>'<tr><td><b>'+t.n+'</b></td><td>'+t.ej[0]+'</td><td>'+t.mat+'</td></tr>').join('')+'</tbody></table></div></section>'+
   '<section class="msec" id="m-rutina"><h2>La rutina por bloques</h2><p>Tú propones tu rutina cada semana y tu profesora la aprueba. El temporizador cuenta cada bloque.</p><div class="tablewrap"><table><thead><tr><th>Bloque</th><th>% del tiempo</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Calentamiento y técnica</td><td class="mono">15–20 %</td><td>Preparar las manos y construir mecanismo</td></tr><tr><td>Estudio</td><td class="mono">15–20 %</td><td>Resolver un problema técnico concreto</td></tr><tr><td>Repertorio: trabajo lento</td><td class="mono">35–40 %</td><td>Aquí se aprende de verdad</td></tr><tr><td>Repertorio: pasada completa</td><td class="mono">10–15 %</td><td>Continuidad y memoria</td></tr><tr><td>Lectura a primera vista</td><td class="mono">5–10 %</td><td>Lo más descuidado y lo más útil</td></tr><tr><td>Cierre en el diario</td><td class="mono">2–3 min</td><td>Saber por dónde empezar mañana</td></tr></tbody></table></div></section>'+
   '<section class="msec" id="m-racha"><h2>Racha y descanso</h2><p>Un día cuenta para tu racha cuando cumples el mínimo de tu ciclo: <b>30 min</b> en básico, <b>60 min</b> en intermedio y <b>90 min</b> en avanzado. Tu día de descanso es fijo y no rompe la racha. <b>6 de 7 días = semana cumplida.</b></p><p class="muted">Estudiar 6 días 40 minutos vale más que un día de 5 horas.</p></section>'+
-  '<section class="msec" id="m-niveles"><h2>Básico e intermedio</h2><div class="tablewrap"><table><thead><tr><th></th><th>Básico (I–III)</th><th>Intermedio (IV–VI)</th></tr></thead><tbody><tr><td>Obras a la vez</td><td>2–3</td><td>3–4</td></tr><tr><td>Fragmentos</td><td class="mono">4–8 compases</td><td class="mono">8–16 compases</td></tr><tr><td>Análisis</td><td>Preguntas simples</td><td>Formal y armónico</td></tr><tr><td>Primer bloque</td><td>Manos separadas obligatorio</td><td>Manos juntas antes, si la lectura lo permite</td></tr><tr><td>Construcción</td><td>Objetivo sugerido por la profesora</td><td>El alumno propone su objetivo</td></tr><tr><td>Obras en Primer bloque</td><td>1 a la vez</td><td>2 a la vez</td></tr></tbody></table></div></section>'+
+  '<section class="msec" id="m-niveles"><h2>Básico e intermedio</h2><div class="tablewrap"><table><thead><tr><th></th><th>Básico (I–III)</th><th>Intermedio (IV–VI)</th></tr></thead><tbody><tr><td>Obras a la vez</td><td>1–3</td><td>3–4</td></tr><tr><td>Fragmentos</td><td class="mono">4–8 compases</td><td class="mono">8–16 compases</td></tr><tr><td>Análisis</td><td>Preguntas simples</td><td>Formal y armónico</td></tr><tr><td>Primer bloque</td><td>Manos separadas obligatorio</td><td>Manos juntas antes, si la lectura lo permite</td></tr><tr><td>Construcción</td><td>Objetivo sugerido por la profesora</td><td>El alumno propone su objetivo</td></tr><tr><td>Obras en Primer bloque</td><td>1 a la vez</td><td>2 a la vez</td></tr></tbody></table></div>'+
+   '<h3 class="fund-tema">Qué se pide en cada nivel</h3><p>Los principios son los mismos para todos. Cambia cuánto se pide y quién decide.</p><div class="tablewrap"><table><thead><tr><th></th><th>Básico (I–III)</th><th>Intermedio (IV–VI)</th><th>Avanzado (VII–X)</th></tr></thead><tbody><tr><td>Ficha de la obra</td><td>Corta, con la profesora</td><td>Media, la revisa la profesora</td><td>Completa</td></tr><tr><td>Zonas rojas</td><td>1 o 2</td><td>Las que necesites</td><td>Las que necesites</td></tr><tr><td>Estrategias</td><td>Corregir al primer error</td><td>Corregir, segmentar, variar tempo e intercalar</td><td>Todas</td></tr><tr><td>Cierre en el diario</td><td>2 preguntas</td><td>5 preguntas</td><td>6 preguntas, con estrategia y plazo</td></tr></tbody></table></div></section>'+
+  '<section class="msec" id="m-fundamentos"><h2>Fundamentos: ¿por qué lo hacemos así?</h2><p>Lo que dice la investigación sobre la práctica musical: <b>la calidad del estudio pesa más que la cantidad de horas.</b> Toca cada tema para ver la explicación, qué hacer, el tipo de evidencia, sus límites y las fuentes.</p>'+vFundamentos()+'</section>'+
   '<section class="msec" id="m-grabar" style="border-bottom:0"><h2>Cómo grabar tu evidencia</h2><ol><li>Abre <a href="https://picd.in/record" target="_blank" rel="noopener">picd.in/record</a>. No necesitas cuenta.</li><li>Graba el fragmento de tu meta semanal. Máximo 5 minutos por grabación.</li><li>Copia el enlace y pégalo en Evidencias, con los compases que tocaste.</li><li>Las grabaciones se borran tras un año sin abrirse: guarda en Drive las de tus recitales.</li></ol></section>'+
   '</div></div></div>';
 }
@@ -3017,7 +3506,7 @@ function vAlumnoDetalle(){
   else if(t==='rutina')body=rutinaProf(a)+tecnicaProf(a);
   else if(t==='evidencias')body=S.t.evidencias.length?'<div class="evlist">'+S.t.evidencias.map(e=>evItem(e,true)).join('')+'</div>':'<div class="card"><p class="muted">Aún no envía grabaciones.</p></div>';
   else{const dias=diasDe(S.t.sesiones);const list=Object.keys(S.t.sesiones).sort().reverse().slice(0,10);const lun=monday(new Date());
-    body='<div class="grid2">'+resumenCard(resumenSemana(S.t.sesiones,S.t.obras,a,lun,S.t.evidencias),{titulo:'Esta semana'})+resumenCard(resumenSemana(S.t.sesiones,S.t.obras,a,addDays(lun,-7),S.t.evidencias),{titulo:'Semana pasada'})+'</div><div class="grid2"><section class="card">'+calendario({dias,min:minDia(+a.ciclo),descanso:+a.descanso,eventos:S.eventos,evid:S.t.evidencias,sesiones:S.t.sesiones})+'</section><section class="plain"><h3>Sesiones recientes</h3>'+(list.length?'<div class="log">'+list.map(f=>{const s=S.t.sesiones[f];return '<div><span class="mono">'+dayMin(s)+' min</span><span><b>'+fmtDia(f)+'</b>'+planProf(s)+((s.entradas||[]).length?'<br><span class="muted">'+(s.entradas||[]).slice(-3).map(e=>esc(e.obraTitulo||'')+(e.frag?' c. '+esc(e.frag):'')+(e.meta?' — '+esc(e.meta):'')).join('<br>')+'</span>':'')+(s.nota?'<br>Diario: '+esc(s.nota):'')+'</span></div>'}).join('')+'</div>':'<p class="muted">Sin sesiones registradas.</p>')+'</section></div>'}
+    body='<div class="grid2">'+calidadCard(calidadSemana(S.t.obras,S.t.sesiones,lun),{titulo:'Calidad · esta semana'})+calidadCard(calidadSemana(S.t.obras,S.t.sesiones,addDays(lun,-7)),{titulo:'Calidad · semana pasada'})+'</div><div class="grid2">'+resumenCard(resumenSemana(S.t.sesiones,S.t.obras,a,lun,S.t.evidencias),{titulo:'Esta semana'})+resumenCard(resumenSemana(S.t.sesiones,S.t.obras,a,addDays(lun,-7),S.t.evidencias),{titulo:'Semana pasada'})+'</div><div class="grid2"><section class="card">'+calendario({dias,min:minDia(+a.ciclo),descanso:+a.descanso,eventos:S.eventos,evid:S.t.evidencias,sesiones:S.t.sesiones})+'</section><section class="plain"><h3>Sesiones recientes</h3>'+(list.length?'<div class="log">'+list.map(f=>{const s=S.t.sesiones[f];return '<div><span class="mono">'+dayMin(s)+' min</span><span><b>'+fmtDia(f)+'</b>'+planProf(s)+((s.entradas||[]).length?'<br><span class="muted">'+(s.entradas||[]).slice(-3).map(e=>esc(e.obraTitulo||'')+(e.frag?' c. '+esc(e.frag):'')+(e.meta?' — '+esc(e.meta):'')).join('<br>')+'</span>':'')+(s.nota?'<br>Diario: '+esc(s.nota):'')+'</span></div>'}).join('')+'</div>':'<p class="muted">Sin sesiones registradas.</p>')+'</section></div>'}
   return '<div class="wrap page"><div class="page-head ph-green"><div class="t"><button class="btn btn-ghost btn-sm" data-act="volver-al" style="align-self:flex-start">'+ic('left','sm')+' Alumnos</button><span class="eyebrow">Ciclo '+ROMAN[(+a.ciclo||1)-1]+' · '+nivelDe(+a.ciclo)+' · descansa el '+DOW_L[+a.descanso]+(S.sb?' · '+(a.email?esc(a.email):'sin correo (acceso libre)'):'')+'</span><h1 class="nombre-ed">'+esc(a.nombre)+'<button class="lapiz" data-act="nombre-editar" data-id="'+a.id+'" aria-label="Editar el nombre de '+esc(a.nombre)+'" title="Editar nombre">'+ic('pen','sm')+'</button></h1></div>'+
    '<div class="person" style="cursor:default;flex-direction:row;gap:22px;padding:14px 18px"><div class="nums"><div><b class="mono">'+r.racha+'</b><small>racha</small></div><div><b class="mono">'+r.minMes+'</b><small>min del mes</small></div><div><b class="mono">'+r.semanas+'</b><small>sem. cumplidas</small></div><div><b class="mono">'+r.puntaje+'</b><small>puntaje</small></div></div></div></div>'+
    '<div class="al-acts">'+(S.sb&&a.email?'<button class="btn btn-sm btn-ghost" data-act="clave-reset" data-id="'+a.id+'">'+ic('bolt','sm')+' Restablecer contraseña</button>':'')+'<button class="btn btn-sm btn-ghost peligro-t" data-act="al-papelera" data-id="'+a.id+'">'+ic('trash','sm')+' Mover a la papelera</button></div>'+dlgClave()+'<div class="subnav" role="tablist">'+tabs.map(x=>'<button class="chip" role="tab" aria-pressed="'+(t===x[0])+'" data-act="t-tab" data-t="'+x[0]+'">'+x[1]+'</button>').join('')+'</div>'+body+'</div>';
@@ -3112,10 +3601,12 @@ function renderModal(){
   const box=$('#modal');if(!S.modal){box.innerHTML='';document.body.style.overflow='';return}
   document.body.style.overflow='hidden';
   const M=S.modal,o=M.d,c=ctxCiclo(),a=analisisObra(o);
-  const tabs=[['ficha','Ficha'],['lectura','Lectura'],['analisis','Análisis'],['fragmentos','Fragmentos'],['construccion','Construcción'],['historial','Historial']];
+  const tabs=[['resumen','Obra'],['ficha','Ficha'],['recon','Reconocimiento'],['lectura','Lectura'],['analisis','Análisis'],['fragmentos','Fragmentos'],['construccion','Construcción'],['historial','Historial']];
   const tabCol={ficha:0,lectura:1,analisis:2,fragmentos:3,construccion:4,historial:5};
   let b='';
-  if(M.tab==='ficha'){
+  if(M.tab==='resumen'){
+    b=obraResumen(o);
+  }else if(M.tab==='ficha'){
     b='<div class="fgrid"><label class="f s4" for="m-tit">Título<input id="m-tit" data-bind="titulo" value="'+esc(o.titulo)+'" placeholder="Invención n.º 1 en Do mayor"></label><label class="f s2" for="m-comp">Compases (total)<input id="m-comp" type="number" min="1" max="2000" data-bind="compases" value="'+esc(o.compases)+'" placeholder="22"></label>'+
     '<label class="f s3" for="m-aut">Compositor<input id="m-aut" data-bind="compositor" value="'+esc(o.compositor)+'" placeholder="J. S. Bach"></label><label class="f s3" for="m-cat">Catálogo u opus<input id="m-cat" data-bind="catalogo" value="'+esc(o.catalogo)+'" placeholder="BWV 772"></label>'+
     '<label class="f s3" for="m-ton">Tonalidad<input id="m-ton" data-bind="tonalidad" value="'+esc(o.tonalidad)+'" placeholder="Do mayor"></label><label class="f s3" for="m-cps">Compás<input id="m-cps" data-bind="compas" value="'+esc(o.compas)+'" placeholder="4/4"></label>'+
@@ -3124,6 +3615,8 @@ function renderModal(){
     (o.youtubeId?'<p class="hint">'+ic('play','sm')+' Video guardado. Ábrelo en la obra con «Partitura» → «Video de referencia». Para quitarlo, borra el enlace y guarda.</p>':'')+
     '<label class="f s6" for="m-mot">¿Por qué esta obra o quién la asignó?<input id="m-mot" data-bind="motivo" value="'+esc(o.motivo)+'" placeholder="Asignada para la audición de diciembre"></label></div>'+
     (o.enlace?'<a class="btn" href="'+esc(o.enlace)+'" target="_blank" rel="noopener" style="align-self:flex-start">'+ic('link','sm')+' Abrir partitura en Drive</a>':'<p class="hint">En Drive, comparte el PDF como “Cualquier persona con el enlace · Lector” para que tu profesora pueda abrirlo.</p>');
+  }else if(M.tab==='recon'){
+    b=fichaRecon(o);
   }else if(M.tab==='lectura'){
     b='<div class="guide"><b>Lectura a primera vista</b><span>Lee la obra completa sin análisis previo.'+(c<=3?' En básico puedes leer manos separadas.':'')+' No buscas que salga bien: buscas conocerla.</span></div>'+
     '<div class="fgrid"><label class="f s6" for="m-i1">Lo que me pareció difícil<input id="m-i1" data-bind="imp.dificil" value="'+esc((o.imp||{}).dificil)+'"></label><label class="f s6" for="m-i2">Lo que me gustó<input id="m-i2" data-bind="imp.gusto" value="'+esc((o.imp||{}).gusto)+'"></label><label class="f s6" for="m-i3">Lo que no entendí<input id="m-i3" data-bind="imp.duda" value="'+esc((o.imp||{}).duda)+'"></label>'+
@@ -3169,6 +3662,7 @@ function renderModal(){
     const h=o.historial||[];const mins=minutosObra(o.id,S.role==='prof'?S.t.sesiones:S.sesiones);
     b='<div class="summary"><div class="k"><b class="mono">'+(o.creado?fmtCorto(ymd(new Date(o.creado))):'—')+'</b><small>inicio</small></div><div class="k"><b class="mono">'+(o.terminadaEn?fmtCorto(o.terminadaEn):'—')+'</b><small>terminada</small></div><div class="k"><b class="mono" style="color:var(--brand)">'+hm(mins)+'</b><small>dedicados con el temporizador</small></div></div>'+
      (h.length?'<div class="log">'+h.map((x,i)=>{const fin=h[i+1]?parseD(h[i+1].fecha):new Date();const dd=Math.max(0,Math.round((fin-parseD(x.fecha))/864e5));return '<div><span class="mono">'+fmtCorto(x.fecha)+'</span><span>'+COLS[x.col].n+' <span class="muted">· '+(h[i+1]?dd+(dd===1?' día':' días'):'actual')+'</span></span></div>'}).join('')+'</div>':'<p class="hint">El recorrido de la obra por las columnas aparecerá aquí.</p>')+
+     historialDias(o,S.role==='prof'?S.t.sesiones:S.sesiones)+historialZonas(o)+
      ((o.registro||[]).length?'<h4 style="margin:6px 0 0">Registro de Repertorio</h4><div class="log">'+(o.registro||[]).slice(-20).reverse().map(x=>'<div><span class="mono">'+fmtCorto(x.fecha)+'</span><span>'+Math.max(1,Math.round((x.seg||0)/60))+' min'+(x.frag?' · c. '+esc(x.frag):'')+(x.meta?'<br><span class="muted">'+esc(x.meta)+'</span>':'')+'</span></div>').join('')+'</div>':'')+
      (o.col===5?'<label style="display:flex;gap:10px;align-items:center;font-weight:600"><input type="checkbox" data-bind="repaso"'+(o.repaso?' checked':'')+'> Reactivar como repaso (por ejemplo, antes de un recital)</label>'+cierreObra(o):'');
   }
@@ -3214,7 +3708,7 @@ function copiaObra(o,D){
   const c={titulo:o.titulo||'',compositor:o.compositor||'',catalogo:o.catalogo||'',compases:o.compases||'',tonalidad:o.tonalidad||'',compas:o.compas||'',enlace:o.enlace||'',motivo:o.motivo||'',
     ...(o.youtubeId?{youtube:o.youtube||'',youtubeId:o.youtubeId,youtubeInicio:+o.youtubeInicio||0}:{}),
     col:0,creado:Date.now(),historial:[{col:0,fecha:hoy}],fragmentos:[],mapa:[],armonia:{},desafios:[],focos:[],copiaDe:o.id||null};
-  if(D.analisis){c.mapa=clone(o.mapa||[]);c.armonia=clone(o.armonia||{})}
+  if(D.analisis){c.mapa=clone(o.mapa||[]);c.armonia=clone(o.armonia||{});if(o.ficha){c.ficha=clone(o.ficha);delete c.ficha.fecha;delete c.ficha.revisada}}
   if(D.frag)c.fragmentos=(o.fragmentos||[]).map(f=>({desde:f.desde,hasta:f.hasta,dif:f.dif||'a',estado:'sin',desafio:f.desafio||'',escalon:0}));
   return c;
 }
@@ -3304,7 +3798,7 @@ async function guardarObra(){
   let id=o.id;if(!id){id=uidGen();o.id=id;o.creado=Date.now();o.col=0;o.historial=[{col:0,fecha:today()}]}
   const data=clone(o);delete data.id;
   const listaO=S.role==='prof'?(S.t.obras||[]):(S.obras||[]);const actual=listaO.find(x=>x.id===id);
-  if(actual)['paginas','drive','zonasN','zonasRes','registro'].forEach(k=>{if(actual[k]!==undefined)data[k]=clone(actual[k])});
+  if(actual)['paginas','drive','zonasN','zonasRes','registro','zonasProg','zonasResF'].forEach(k=>{if(actual[k]!==undefined)data[k]=clone(actual[k])});
   const fidNuevo=driveId(o.enlace),fidViejo=driveId(actual&&actual.enlace);
   const path=obraBase()+'/'+id;
   try{await encolar(path,()=>S.db.doc(path).set(data));S.modal=null;renderModal();toast(M.nueva?'Obra agregada a “Sin empezar”':'Obra guardada');if(S.role==='alumno')sincronizar();
@@ -3313,14 +3807,15 @@ async function guardarObra(){
       else if(confirm('Cambiaste el enlace de Google Drive de «'+data.titulo+'». ¿Reemplazar su partitura editable por la del enlace nuevo?\n\nLos trazos y zonas de la partitura actual se borrarán, porque podrían no coincidir con la nueva.'))setTimeout(()=>drvDescargar(id,{reemplazar:true}),300)}}
   catch(e){M.err=errMsg(e);renderModal()}
 }
-async function moverObra(id,d){
+async function moverObra(id,d,ed){
   const lista=S.role==='prof'?S.t.obras:S.obras;const o=lista.find(x=>x.id===id);if(!o)return;
   const to=o.col+d;if(to<0||to>5)return;const c=ctxCiclo();
   if(to===3&&d>0&&lista.filter(x=>x.col===3).length>=limPB(c)){toast('En tu ciclo trabajas '+limPB(c)+(limPB(c)===1?' obra':' obras')+' a la vez en Primer bloque. Termina una antes.','bad');return}
+  if(d>0&&to>=3){const k=criterioFase(ed||o);if(!k.ok&&!k.carga&&!confirm('«'+o.titulo+'» · '+k.txt+'\n\nFalta: '+k.falta.slice(0,6).join(', ')+(k.falta.length>6?' y '+(k.falta.length-6)+' más':'')+'.\n\n¿Avanzarla de todas formas?'))return}
   const n=clone(o);delete n.id;n.col=to;n.historial=(n.historial||[]).concat([{col:to,fecha:today()}]);
   if(to===5)n.terminadaEn=today();else if(o.col===5){n.terminadaEn=null;n.repaso=false}
   const path=obraBase()+'/'+id;
-  try{await encolar(path,()=>S.db.doc(path).set(n));toast(to===5?'Obra terminada. Queda registrada con todo su historial.':'Movida a '+COLS[to].n);if(S.role==='alumno')sincronizar()}
+  try{await encolar(path,()=>S.db.doc(path).set(n));toast(to===5?'Obra terminada. Queda registrada con todo su historial.':'Movida a '+COLS[to].n);if(S.role==='alumno')sincronizar();return n}
   catch(e){toast(errMsg(e),'bad')}
 }
 
@@ -3344,13 +3839,13 @@ async function guardarBloque(){
   const b=S.timer.bloque||'libre';
   cur.fecha=f;cur.seg=(cur.seg||0)+secs;cur.bloques=cur.bloques||{};cur.bloques[b]=(cur.bloques[b]||0)+secs;
   const ob=S.obras.find(o=>o.id===S.work.obraId);
-  cur.entradas=(cur.entradas||[]).concat([{bloque:b,seg:secs,obraId:ob?ob.id:'',obraTitulo:ob?ob.titulo:(rutinaSemana(S.rutinas,+S.perfil.ciclo).r.bloques.find(x=>x.id===b)||{}).n||'',frag:S.work.frag||'',meta:S.work.meta||'',t:Date.now()}]).slice(-80);
+  cur.entradas=(cur.entradas||[]).concat([{id:uidGen(),bloque:b,seg:secs,obraId:ob?ob.id:'',obraTitulo:ob?ob.titulo:(rutinaSemana(S.rutinas,+S.perfil.ciclo).r.bloques.find(x=>x.id===b)||{}).n||'',frag:S.work.frag||'',meta:S.work.meta||'',t:Date.now()}]).slice(-80);
   try{await encolar(path,()=>S.db.doc(path).set(cur));S.sesiones[f]=cur;
     if(ob&&b==='pasada'&&rutinaNueva(f)){const po='alumnos/'+S.uid+'/obras/'+ob.id;const reg=(ob.registro||[]).concat([{fecha:f,bloque:'Repertorio',seg:secs,frag:S.work.frag||'',meta:S.work.meta||'',t:Date.now()}]).slice(-120);ob.registro=reg;
       try{await encolar(po,()=>S.db.doc(po).update({registro:reg}))}catch(x){}}
     S.timer={run:false,start:0,acc:0,bloque:S.timer.bloque};guardarTimer();
     const antes=S.st.hoyMin;recalcular();
-    if(antes<S.st.min&&S.st.hoyMin>=S.st.min){celebrar();toast('Día cumplido. Tu racha suma: '+S.st.racha)}else toast((secs<60?secs+' s':Math.round(secs/60)+' min')+' guardados en '+(ob?ob.titulo:'tu rutina'));
+    if(antes<S.st.min&&S.st.hoyMin>=S.st.min){celebrar();toast('Día cumplido. Tu racha suma: '+S.st.racha)}else toast(conEstado((secs<60?secs+' s':Math.round(secs/60)+' min')+' guardados en '+(ob?ob.titulo:'tu rutina')));
     sincronizar();render(true)}
   catch(e){toast(errMsg(e),'bad')}
 }
@@ -3360,7 +3855,7 @@ function recalcular(){if(!S.perfil)return;S.st=estadisticas(diasDe(S.sesiones),+
 let syncT=null,syncX={};
 function sincronizar(extra){Object.assign(syncX,extra||{});clearTimeout(syncT);syncT=setTimeout(()=>{const x=syncX;syncX={};doSync(x)},600)}
 async function doSync(extra){
-  if(!S.perfil)return;recalcular();const st=S.st,mk=today().slice(0,7);
+  if(!S.perfil||!S.sesListo&&!(extra&&Object.keys(extra).length))return;recalcular();if(!S.sesListo){const p0='alumnos/'+S.uid;try{await encolar(p0,()=>S.db.doc(p0).update(extra))}catch(e){}return}const st=S.st,mk=today().slice(0,7);
   const dias={},cut=ymd(addDays(new Date(),-40)),d=diasDe(S.sesiones);for(const f in d)if(f>=cut)dias[f]=d[f];
   const term=S.obras.filter(o=>o.col===5&&(o.terminadaEn||'').startsWith(mk)).length;
   const fechas=Object.keys(S.sesiones).filter(f=>dayMin(S.sesiones[f])>0).sort();
@@ -3380,7 +3875,7 @@ function despues(){
 const ACT={
  'obra':t=>abrirObra(t.dataset.id,t.dataset.tab),
  'nueva-obra':()=>nuevaObra(),
- 'mover':(t,e)=>{e.stopPropagation();moverObra(t.dataset.id,+t.dataset.d)},
+ 'mover':(t,e)=>{e.stopPropagation();const M=S.modal&&S.modal.d&&S.modal.d.id===t.dataset.id?S.modal:null;t.disabled=true;moverObra(t.dataset.id,+t.dataset.d,M&&M.d).then(n=>{if(!M||S.modal!==M){t.disabled=false;return}if(n)['col','historial','terminadaEn','repaso'].forEach(k=>{if(n[k]===undefined)delete M.d[k];else M.d[k]=clone(n[k])});renderModal();const b=$('#modal .ob-m [data-d="'+(+t.dataset.d>0?1:-1)+'"]');if(b&&!b.disabled)b.focus()})},
  'cal-dia':t=>{S.calSel=S.calSel===t.dataset.f?null:t.dataset.f;render(true)},
  'cal-mes':t=>{const d=+t.dataset.d;const b=S.cal||new Date();S.cal=d===0?null:new Date(b.getFullYear(),b.getMonth()+d,1);render(true)},
  'm-cerrar':()=>{S.modal=null;renderModal()},
@@ -3388,6 +3883,7 @@ const ACT={
  'm-tab':t=>{S.modal.tab=t.dataset.t;S.modal.err='';renderModal();const mb=$('.modal-b');if(mb)mb.scrollTop=0},
  'm-guardar':()=>guardarObra(),
  'm-agregar':t=>{const k=t.dataset.k,o=S.modal.d;o[k]=o[k]||[];if(k==='mantener'){o.mantener.push({desde:'',hasta:'',que:'',min:2})}else if(k==='mapa'){const last=o.mapa[o.mapa.length-1];const d=last&&last.hasta?(+last.hasta+1):1;o.mapa.push({letra:String.fromCharCode(65+o.mapa.length%26),desde:d,hasta:'',tipo:'nueva',nota:''})}else{const last=o.fragmentos[o.fragmentos.length-1];const d=last&&last.hasta?(+last.hasta+1):1;o.fragmentos.push({desde:d,hasta:'',dif:'a',estado:'sin',desafio:'',escalon:0})}renderModal()},
+ 'm-zona':t=>{const o=S.modal.d,l=zonasRojas(o).map(z=>z.k),i=+t.dataset.i,j=i+ +t.dataset.d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];o.zonasOrden=l;renderModal();const b=document.querySelectorAll('.rc-z li')[j];const x=b&&[...b.querySelectorAll('button')].find(y=>!y.disabled&&y.dataset.d===t.dataset.d)||(b&&b.querySelector('button:not([disabled])'));if(x)x.focus()},
  'm-quitar':t=>{S.modal.d[t.dataset.k].splice(+t.dataset.i,1);renderModal()},
  'm-proponer':()=>{const o=S.modal.d,a=analisisObra(o),tam=fragTam(ctxCiclo())[1];const fr=[];let ini=null;
    for(let cc=1;cc<=a.total+1;cc++){const ok=cc<=a.total&&!a.rep.has(cc);if(ok&&ini===null)ini=cc;if((!ok||cc-ini+1>tam)&&ini!==null){const fin=ok?cc-1:cc-1;fr.push({desde:ini,hasta:fin,dif:'a',estado:'sin',desafio:'',escalon:0});ini=ok?cc:null}}
@@ -3462,6 +3958,23 @@ const ACT={
    guardarPlan(f,{hechos:DIA.map(x=>x.id).filter(id=>set.has(id))}).then(()=>{if(b==='cierre'&&t.checked){const ta=$('#d-nota');if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}}})},
  'plan-quitar':t=>{const f=diaSel(),ses=sesionDe(f),b=t.dataset.b;const ids=obrasDe(b,ses).map(o=>o.id).filter(id=>id!==t.dataset.id);guardarPlan(f,{planObras:{...(ses.planObras||{}),[b]:ids}})},
  'plan-anadir':t=>{S.ui.addRow=t.dataset.b;render(true);const s=document.querySelector('[data-plan-add]');if(s)s.focus()},
+ 'pd':t=>{const k='pd_'+t.dataset.k;S.ui[k]=!S.ui[k];render(true)},
+ 'za-ok':t=>{const o=S.obras.find(x=>x.id===t.dataset.o);if(o){S.ui.za[o.id]=t.dataset.k;zrBien(o,t.dataset.k,clampBpm(S.work.bpm))}},
+ 'za-mal':t=>{S.ui.za[t.dataset.o]=t.dataset.k;zrGuardar(t.dataset.o,t.dataset.k,{c:0,t:clampBpm(S.work.bpm)})},
+ 'za-subir':t=>{const v=clampBpm(clampBpm(S.work.bpm)+ +t.dataset.d);S.work.bpm=v;ls.set('octavia.work',S.work);S.ui.za[t.dataset.o]=t.dataset.k;zrGuardar(t.dataset.o,t.dataset.k,{c:0,t:v})},
+ 'za-sig':t=>{const o=S.obras.find(x=>x.id===t.dataset.o);if(!o)return;const l=zonasRojas(o);zaElegir(o.id,l[(l.findIndex(z=>z.k===t.dataset.k)+1)%l.length].k)},
+ 'zr-sel':t=>{S.ui.zrSel=t.dataset.id;render(true)},
+ 'zr-ok':t=>{const o=S.obras.find(x=>x.id===t.dataset.o);if(!o)return;const q=zrProg(o,t.dataset.k),c=Math.min(3,q.c+1);const h={c};if(c===3){h.max=Math.max(q.max,q.t);h.hist=q.hist.filter(x=>x.f!==today()).concat([{f:today(),t:Math.max(q.t,...q.hist.filter(x=>x.f===today()).map(x=>+x.t||0))}]).slice(-60)}S.ui.zrSel=o.id+'|'+t.dataset.k;zrGuardar(o.id,t.dataset.k,h)},
+ 'zr-mal':t=>{S.ui.zrSel=t.dataset.o+'|'+t.dataset.k;zrGuardar(t.dataset.o,t.dataset.k,{c:0})},
+ 'zr-t':t=>{const o=S.obras.find(x=>x.id===t.dataset.o);if(!o)return;const v=clampBpm(zrProg(o,t.dataset.k).t+ +t.dataset.d);S.work.bpm=v;ls.set('octavia.work',S.work);S.ui.zrSel=o.id+'|'+t.dataset.k;zrGuardar(o.id,t.dataset.k,{t:v,c:0})},
+ 'zr-subir':t=>{const o=S.obras.find(x=>x.id===t.dataset.o);if(!o)return;const v=clampBpm(zrProg(o,t.dataset.k).t+4);S.work.bpm=v;ls.set('octavia.work',S.work);zrGuardar(o.id,t.dataset.k,{t:v,c:0})},
+ 'zr-sig':t=>{const l=[];obrasDe('pasada',sesionDe(today()),today()).forEach(o=>zonasRojas(o).forEach(z=>l.push(o.id+'|'+z.k)));S.ui.zrSel=l[(l.indexOf(t.dataset.id)+1)%l.length];render(true)},
+ 'rt-min':t=>{S.ui.rtMin=+t.dataset.m;render(true)},
+ 'rt-item':t=>{const P=rotaPasajes(sesionDe(today()),today());const l=rotaElegidos(P).map(x=>x.id);S.ui.rtSel=l.includes(t.dataset.id)?l.filter(x=>x!==t.dataset.id):l.concat(t.dataset.id);render(true)},
+ 'rt-ini':()=>{const it=rotaElegidos(rotaPasajes(sesionDe(today()),today()));if(it.length<2)return;audio();rotaPoner({items:it,i:0,v:0,min:S.ui.rtMin||4,ini:Date.now()});render(true)},
+ 'rt-cambiar':()=>{rotaCambiar();render(true)},
+ 'rt-fin':()=>{rotaPoner(null);render(true);toast('Rotación terminada')},
+ 'flota-x':()=>{const e=$('#flota');e.hidden=true;e.innerHTML=''},
  'atril-fold':()=>{S.ui.atrilOpen=!S.ui.atrilOpen;render(true)},
  'plan-play':t=>{const b=bloquesDe(today()).find(x=>x.id===t.dataset.b)||DIA.find(x=>x.id===t.dataset.b);if(!b)return;const f=today(),ses=sesionDe(f);
    if(b.id==='cierre'){S.ui.diario=true;render(true);const ta=$('#d-nota');if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'})}return}
@@ -3545,8 +4058,21 @@ const ACT={
  'login-reenviar':async()=>{if(!S.ui.loginEmail||S.ui.reenvioHasta>Date.now())return;S.ui.reenvioHasta=Date.now()+60000;render(true);setTimeout(()=>render(true),60500);
    const {error}=await S.sb.auth.signInWithOtp({email:S.ui.loginEmail,options:{emailRedirectTo:location.origin+location.pathname,shouldCreateUser:true}});
    if(error)toast(/rate|second|too many/i.test(error.message)?'Se enviaron demasiados correos. Espera unos minutos.':'No se pudo reenviar: '+error.message,'bad');else toast('Te enviamos un código nuevo')},
- 'salir':async()=>{try{await S.sb.auth.signOut()}catch(e){}ls.del('octavia.modo');location.hash='';location.reload()},
- 'ir':(t,e)=>{e.preventDefault();const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+ 'sync-ahora':async()=>{if(!SYNC.ahora)return;const ok=await SYNC.ahora();toast(ok?'Todo enviado y guardado':SYNC.err?'No se pudo enviar: '+SYNC.err:'Sigue sin señal. Tus datos están guardados aquí y se enviarán solos.',ok?'good':'bad')},
+ 'salir':async()=>{
+   if(S.db&&S.db.pendientes&&S.db.pendientes()){try{await conTope(SYNC.ahora(),8000)}catch(e){}const n=S.db.pendientes();
+     if(n&&!confirm('Tienes '+n+(n===1?' cambio':' cambios')+' sin enviar. Quedan guardados en este dispositivo y se enviarán cuando vuelvas a entrar con esta misma cuenta.\n\n¿Salir de todas formas?'))return}
+   try{await conTope(S.sb.auth.signOut(),6000)}catch(e){}
+   /* Sin señal, Supabase no cierra la sesión: se quita del dispositivo */
+   try{localStorage.removeItem('sb-'+new URL(window.OCTAVIA_SUPABASE.url).hostname.split('.')[0]+'-auth-token')}catch(e){}
+   if(S.db&&S.db.olvidar)await S.db.olvidar();ls.del('octavia.modo');location.hash='';location.reload()},
+ 'porque':(t)=>{S.ui.pqDe=t;S.ui.pq=t.dataset.id;pqRender();const b=$('#pqs .pq-x');if(b)b.focus()},
+  'pq-cerrar':()=>pqCerrar(),
+  'pq-fondo':(t,e)=>{if(e.target===t)pqCerrar()},
+  'pq-todos':()=>{const id=String(S.ui.pq||'').split(',')[0];S.ui.pq=null;S.ui.pqDe=null;pqRender();if(S.ui.focus&&typeof ACT['focus-salir']==='function')ACT['focus-salir']();
+    const ir=()=>{const el=document.getElementById('f-'+id)||document.getElementById('m-fundamentos');if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView({block:'start'})}};
+    if(location.hash!=='#metodo'){location.hash='#metodo';setTimeout(ir,350)}else ir()},
+  'ir':(t,e)=>{e.preventDefault();const el=document.getElementById(t.dataset.to);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 };
 /* ═════════ Partitura anotable, zonas de dificultad y cuaderno (por obra) ═════════
    Datos: páginas en la obra (campo «paginas»: {id,url,ancho,alto[,libro]}), imágenes en el almacenamiento
@@ -3555,7 +4081,25 @@ const PZ_LAPIZ=[['#e5484d','Rojo'],['#2f6fdf','Azul'],['#2f9d5a','Verde'],['#1b1
 const PZ_RESALT=[['#ffe14d','Amarillo'],['#7ee0a0','Verde'],['#8cc8ff','Celeste'],['#ff9db0','Rosa']];
 const PZ_TIPOS=[['lectura','Lectura de notas','#e5484d'],['digitacion','Digitación','#2f6fdf'],['ritmo','Ritmo','#c98a00'],['coordinacion','Coordinación de manos','#2f9d5a'],['pedal','Pedal y sonido','#8e4ec6'],['otro','Otro','#8a8f98']];
 const PZ_ESC=['Identificar las notas por separado (solfeo sin ritmo)','Marcar el ritmo de cada mano por separado','Solfeo hablado: decir las notas marcando el ritmo','Marcar el ritmo de ambas manos y decir las notas de una','Con piano: una mano marcando el ritmo','Una mano tocando y leyendo las notas de la otra','Ambas manos, lento, con metrónomo','Subir el tempo de 4 en 4'];
-const PZ_HERR=[['mover','Mover','right'],['lapiz','Lápiz','pen'],['resaltador','Resaltador','bolt'],['borrador','Borrador','x'],['zona','Marcar zona','layers']];
+const PZ_SENAL=[['estructural','Estructural','Dónde empieza una sección o una frase.','#2F49C9'],['basica','Básica','Digitación o movimiento que no puede fallar.','#0F766E'],['interpretativa','Interpretativa','Matiz, tempo, pedal o fraseo.','#9A5B00'],['expresiva','Expresiva','Lo que quieres que se sienta.','#A8326E']];
+const pzSen=k=>PZ_SENAL.find(t=>t[0]===k)||PZ_SENAL[0];
+const pzSenales=tr=>(tr||[]).filter(t=>t.t==='senal'&&(t.pts||[]).length);
+function pzSenalesHTML(tr,pid,edit){return pzSenales(tr).filter(t=>t.p===pid).map(t=>{const k=pzSen(t.tipo),x=t.pts[0][0],tag=edit?'button type="button" data-act="pz-sen-ed" data-s="'+t.id+'"':'span',nota=t.nota||k[1];return '<'+tag+' class="pz-sen'+(x>.7?' izq':'')+(edit?' ed':'')+'" style="left:'+x*100+'%;top:'+t.pts[0][1]*100+'%;--zc:'+k[3]+'" aria-label="Señal '+esc(k[1].toLowerCase()+(t.nota?': '+t.nota:''))+'"><i aria-hidden="true"></i><b>'+esc(nota.length>22?nota.slice(0,21)+'…':nota)+'</b></'+(edit?'button':'span')+'>'}).join('')}
+function pzCapa(pid){const c=PZBOX().querySelector('.pz-zonas[data-p="'+pid+'"]');if(c)c.innerHTML=pzZonasHTML(pid)}
+function pzListaSenales(){
+  const ov=OV(),l=pzSenales(ov.anot&&ov.anot.trazos),pag=id=>ov.paginas.findIndex(p=>p.id===id)+1;l.sort((a,b)=>pag(a.p)-pag(b.p)||a.pts[0][1]-b.pts[0][1]);
+  return '<section class="card pz-lista"><h3 class="fase-t">Señales de interpretación: '+l.length+porque('senales-de-interpretacion','Señales de interpretación')+'</h3>'+
+   (l.length?'<ul>'+l.map(t=>{const k=pzSen(t.tipo);return '<li><span class="pz-dot" style="background:'+k[3]+'"></span><div class="pz-li-t"><b>'+k[1]+(t.nota?' · '+esc(t.nota):'')+'</b><small class="muted">Página '+pag(t.p)+'</small></div><button class="btn btn-sm" data-act="pz-sen-ed" data-s="'+t.id+'">'+ic('pen','sm')+' Editar</button></li>'}).join('')+'</ul>':'<p class="vacio">Elige «Señal» y toca el lugar de la partitura que te sirve de referencia. Con 3 a 5 basta.</p>')+'</section>';
+}
+function pzDlgSenal(){
+  const ov=OV(),ed=ov&&ov.senEd;if(!ed)return '';const z=ed.z;
+  return '<div class="modal-bg" data-act="pz-sen-fondo"><form class="modal dlg" data-form="pz-senal" role="dialog" aria-modal="true" aria-labelledby="pzs-t" novalidate><div class="dlg-b">'+
+   '<h2 id="pzs-t">'+(ed.nueva?'Nueva señal':'Editar señal')+'</h2><div class="pz-sen-op" role="radiogroup" aria-label="Tipo de señal">'+PZ_SENAL.map(k=>'<label style="--zc:'+k[3]+'"><input type="radio" name="tipo" value="'+k[0]+'"'+(z.tipo===k[0]?' checked':'')+'><i></i><span><b>'+k[1]+'</b><small>'+k[2]+'</small></span></label>').join('')+'</div>'+
+   '<label class="f" for="pzs-nota">Nota corta (opcional)<input id="pzs-nota" name="nota" maxlength="60" value="'+esc(z.nota||'')+'" placeholder="Aquí vuelve el tema, más íntimo" autocomplete="off"></label></div>'+
+   '<div class="modal-f">'+(ed.nueva?'<span></span>':'<button type="button" class="btn btn-ghost peligro-t" data-act="pz-sen-borrar">'+ic('trash','sm')+' Eliminar</button>')+
+   '<div class="row-acts"><button type="button" class="btn" data-act="pz-sen-cerrar">Cancelar</button><button type="submit" class="btn btn-primary">'+ic('check','sm')+' Guardar</button></div></div></form></div>';
+}
+const PZ_HERR=[['mover','Mover','right'],['lapiz','Lápiz','pen'],['resaltador','Resaltador','bolt'],['borrador','Borrador','x'],['zona','Marcar zona','layers'],['senal','Señal','star']];
 const PZ_LETRA=[['#e5484d','Rojo'],['#2f6fdf','Azul'],['#2f9d5a','Verde'],['#c98a00','Dorado'],['#8e4ec6','Morado']];
 const PZ_MAXPAG=60,PZ_ANCHO=1600,PZ_CALIDAD=0.85,PZ_DESHACER=40;
 const pzPl=(n,a,b)=>n+' '+(n===1?a:b);
@@ -3623,7 +4167,7 @@ function pzCerrar(){
   if(ov._tAnot){clearTimeout(ov._tAnot);pzGuardarAnot(true)}
   if(ov._tCuad){clearTimeout(ov._tCuad);pzGuardarCuad(true)}
   const box=PZBOX();S.ui.ov=null;if(box)box.innerHTML='';
-  if(!ov.embed){document.body.style.overflow='';render(true)}
+  if(!ov.embed){document.body.style.overflow=S.modal?'hidden':'';render(true);if(S.modal&&S.modal.tab==='resumen')setTimeout(()=>{if(S.modal)renderModal()},250)}
 }
 /* Partitura incrustada en Estudio (modo concentración): el MISMO documento de la obra */
 function pzIncrustar(id){
@@ -3662,7 +4206,7 @@ function pzRender(){
   if(!raiz){box.innerHTML='<div class="ov" role="dialog" aria-modal="true"><div data-r="cab"></div><div data-r="err"></div><div data-r="video"></div><div class="ov-b" data-r="body"></div><div data-r="dlg"></div></div>';raiz=box.querySelector('.ov')}
   raiz.className='ov'+(ov.embed?' ov-embed':'')+(ov.tab==='partitura'&&ov.herr!=='mover'?' dibujando':'');raiz.setAttribute('aria-label',o.titulo||'Obra');
   const zona=k=>raiz.querySelector('[data-r="'+k+'"]');
-  zona('cab').innerHTML=cab;zona('err').innerHTML=err;zona('body').innerHTML=cuerpo;zona('dlg').innerHTML=pzDlgZona()+pzDlgLibro();
+  zona('cab').innerHTML=cab;zona('err').innerHTML=err;zona('body').innerHTML=cuerpo;zona('dlg').innerHTML=pzDlgZona()+pzDlgSenal()+pzDlgLibro();
   const kv=ov.tab==='partitura'&&(!ov.embed||o.youtubeId)?'v:'+(o.youtubeId||'')+':'+(+o.youtubeInicio||0):'';const rv=zona('video');
   if(rv.dataset.k!==kv){rv.dataset.k=kv;rv.innerHTML=kv?pzVideoPanel(o):''}
   const nps=box.querySelector('.pz-scroll');if(nps)nps.scrollLeft=left;
@@ -3786,7 +4330,7 @@ function pzVistaPartitura(){
     (dib?'<div class="pz-grupo pz-colores">'+colores+'</div>':'')+
     '<div class="pz-grupo"><button class="pz-tool" data-act="pz-deshacer"'+(ov.undo.length?'':' disabled')+' aria-label="Deshacer">'+ic('left','sm')+'<span>Deshacer'+(ov.undo.length?' ('+ov.undo.length+')':'')+'</span></button>'+
     '<button class="pz-tool sq" data-act="pz-zoom" data-d="-25"'+(ov.zoom<=100?' disabled':'')+' aria-label="Alejar">−</button><span class="pz-zoomv" aria-live="polite">'+ov.zoom+' %</span><button class="pz-tool sq" data-act="pz-zoom" data-d="25"'+(ov.zoom>=300?' disabled':'')+' aria-label="Acercar">+</button></div>'+
-    '<p class="pz-ayuda muted">'+({mover:'Desliza para recorrer la partitura. Toca una zona para editarla.',lapiz:'Escribe sobre la partitura con el dedo, el lápiz o el mouse.',resaltador:'Pinta encima de las notas para resaltarlas.',borrador:'Toca un trazo para borrarlo completo.',zona:'Arrastra un rectángulo sobre el pasaje difícil.'})[ov.herr]+'</p></div>';
+    '<p class="pz-ayuda muted">'+({mover:'Desliza para recorrer la partitura. Toca una zona para editarla.',lapiz:'Escribe sobre la partitura con el dedo, el lápiz o el mouse.',resaltador:'Pinta encima de las notas para resaltarlas.',borrador:'Toca un trazo para borrarlo completo.',zona:'Arrastra un rectángulo sobre el pasaje difícil.',senal:'Toca el lugar donde quieres poner una señal de interpretación.'})[ov.herr]+'</p></div>';
   const paginas='<div class="pz-scroll"><div class="pz-pags" style="width:'+ov.zoom+'%">'+pags.map((p,i)=>{
     const u=S.pzUrl[p.url];
     return '<figure class="pz-pag" data-p="'+p.id+'"><div class="pz-hoja" style="aspect-ratio:'+(p.ancho||1600)+'/'+(p.alto||2263)+'">'+
@@ -3795,11 +4339,11 @@ function pzVistaPartitura(){
       '<figcaption><span>Página '+(i+1)+' de '+pags.length+(p.libro?' · de la biblioteca':'')+'</span>'+
       (ov.pagDel===p.id?'<span class="inline-confirm">¿Quitar esta página y sus anotaciones? <button class="btn btn-sm btn-coral" data-act="pz-pag-si" data-p="'+p.id+'">Sí, quitar</button><button class="btn btn-sm btn-ghost" data-act="pz-pag-no">No</button></span>':
        '<button class="icon-btn pz-x" data-act="pz-pag-del" data-p="'+p.id+'" aria-label="Quitar la página '+(i+1)+'">'+ic('x','sm')+'</button>')+'</figcaption></figure>'}).join('')+'</div></div>';
-  return subir+barra+paginas+pzListaZonas();
+  return subir+barra+paginas+pzListaZonas()+pzListaSenales();
 }
 function pzZonasHTML(pid){
   const ov=OV();const zs=((ov.anot&&ov.anot.zonas)||[]).filter(z=>z.p===pid);
-  return zs.map(z=>{const t=pzTipo(z.tipo);return '<button class="pz-zona'+(z.resuelto?' res':'')+'" data-act="pz-zona-ed" data-z="'+z.id+'" style="left:'+(z.x*100)+'%;top:'+(z.y*100)+'%;width:'+(z.w*100)+'%;height:'+(z.h*100)+'%;--zc:'+t[2]+'" aria-label="'+esc(t[1]+(z.compases?', compases '+z.compases:'')+', escalón '+z.escalon)+'"><span>'+esc(t[1])+' · E'+(z.escalon||1)+'</span></button>'}).join('');
+  return zs.map(z=>{const t=pzTipo(z.tipo);return '<button class="pz-zona'+(z.resuelto?' res':'')+'" data-act="pz-zona-ed" data-z="'+z.id+'" style="left:'+(z.x*100)+'%;top:'+(z.y*100)+'%;width:'+(z.w*100)+'%;height:'+(z.h*100)+'%;--zc:'+t[2]+'" aria-label="'+esc(t[1]+(z.compases?', compases '+z.compases:'')+', escalón '+z.escalon)+'"><span>'+esc(t[1])+' · E'+(z.escalon||1)+'</span></button>'}).join('')+pzSenalesHTML(ov.anot&&ov.anot.trazos,pid,ov.herr==='mover');
 }
 function pzListaZonas(){
   const ov=OV();const zs=((ov.anot&&ov.anot.zonas)||[]).slice();const res=zs.filter(z=>z.resuelto).length;
@@ -3833,7 +4377,7 @@ function pzAjustarCanvas(){
 }
 function pzCanvas(pid){return PZBOX().querySelector('.pz-cv[data-p="'+pid+'"]')}
 function pzTrazar(cx,t,W,H){
-  const pts=t.pts||[];if(!pts.length)return;cx.save();cx.globalAlpha=t.t==='resaltador'?0.38:1;cx.strokeStyle=t.c;cx.fillStyle=t.c;cx.lineWidth=Math.max(1,t.w*W);cx.lineCap=t.t==='resaltador'?'butt':'round';cx.lineJoin='round';
+  const pts=t.pts||[];if(!pts.length||t.t==='senal')return;cx.save();cx.globalAlpha=t.t==='resaltador'?0.38:1;cx.strokeStyle=t.c;cx.fillStyle=t.c;cx.lineWidth=Math.max(1,t.w*W);cx.lineCap=t.t==='resaltador'?'butt':'round';cx.lineJoin='round';
   if(pts.length===1){cx.beginPath();cx.arc(pts[0][0]*W,pts[0][1]*H,cx.lineWidth/2,0,Math.PI*2);cx.fill()}
   else{cx.beginPath();cx.moveTo(pts[0][0]*W,pts[0][1]*H);for(let i=1;i<pts.length;i++)cx.lineTo(pts[i][0]*W,pts[i][1]*H);cx.stroke()}cx.restore();
 }
@@ -3849,13 +4393,14 @@ function pzBorrarEn(pid,p,cv){
   const ov=OV();const asp=cv.height/cv.width;const rad=0.012;const fuera=[];
   ov.anot.trazos=ov.anot.trazos.filter((t,idx)=>{if(t.p!==pid)return true;const pts=t.pts||[];const tol=rad+(t.w||0)/2;
     const toca=pts.length===1?pzDistSeg(p,pts[0],pts[0],asp)<tol:pts.some((q,i)=>i>0&&pzDistSeg(p,pts[i-1],q,asp)<tol);if(toca){fuera.push({t,idx});return false}return true});
-  if(fuera.length){pzUndoPush({op:'del-trazos',items:fuera});pzDibujarPagina(pid);pzProgramarAnot()}
+  if(fuera.length){pzUndoPush({op:'del-trazos',items:fuera});pzDibujarPagina(pid);if(fuera.some(x=>x.t.t==='senal')){pzCapa(pid);if(pzGesto)pzGesto.sen=true}pzProgramarAnot()}
 }
 let pzGesto=null;
 function pzDown(e){
   const ov=OV();const cv=e.target.closest('.pz-cv');if(!ov||!cv||ov.herr==='mover'||!ov.anot)return;
   e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(x){}
   const pid=cv.dataset.p,p=pzPunto(e,cv);
+  if(ov.herr==='senal'){pzGesto={tipo:'senal',pid,cv,p};return}
   if(ov.herr==='borrador'){pzGesto={tipo:'borrar',pid,cv};pzBorrarEn(pid,p,cv);return}
   if(ov.herr==='zona'){const capa=PZBOX().querySelector('.pz-zonas[data-p="'+pid+'"]');const d=document.createElement('div');d.className='pz-zona temp';capa.appendChild(d);pzGesto={tipo:'zona',pid,cv,ini:p,fin:p,div:d};return}
   const res=ov.herr==='resaltador';
@@ -3865,6 +4410,7 @@ function pzDown(e){
 function pzMove(e){
   const g=pzGesto;if(!g)return;e.preventDefault();
   let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs||!evs.length)evs=[e];
+  if(g.tipo==='senal'){g.p=pzPunto(e,g.cv);return}
   if(g.tipo==='borrar'){evs.forEach(ev=>pzBorrarEn(g.pid,pzPunto(ev,g.cv),g.cv));return}
   if(g.tipo==='zona'){g.fin=pzPunto(e,g.cv);const x=Math.min(g.ini[0],g.fin[0]),y=Math.min(g.ini[1],g.fin[1]);Object.assign(g.div.style,{left:x*100+'%',top:y*100+'%',width:Math.abs(g.fin[0]-g.ini[0])*100+'%',height:Math.abs(g.fin[1]-g.ini[1])*100+'%'});return}
   const pts=g.t.pts;let añadido=false;
@@ -3876,7 +4422,8 @@ function pzMove(e){
 function pzUp(e){
   const g=pzGesto;if(!g)return;pzGesto=null;const ov=OV();if(!ov)return;
   if(g.tipo==='trazo'){ov.anot.trazos.push(g.t);pzUndoPush({op:'add-trazo',item:g.t});pzDibujarPagina(g.pid);pzProgramarAnot();pzBarraDeshacer();return}
-  if(g.tipo==='borrar'){pzBarraDeshacer();return}
+  if(g.tipo==='borrar'){if(g.sen)pzRender();else pzBarraDeshacer();return}
+  if(g.tipo==='senal'){ov.senEd={nueva:true,z:{id:uidGen(),p:g.pid,t:'senal',c:pzSen(S.ui.senTipo)[3],w:.02,tipo:pzSen(S.ui.senTipo)[0],nota:'',pts:[[pzR(g.p[0]),pzR(g.p[1])]]}};pzRender();const r=PZBOX().querySelector('.pz-sen-op input:checked');if(r)r.focus();return}
   if(g.tipo==='zona'){g.div.remove();const x=Math.min(g.ini[0],g.fin[0]),y=Math.min(g.ini[1],g.fin[1]),w=Math.abs(g.fin[0]-g.ini[0]),h=Math.abs(g.fin[1]-g.ini[1]);
     if(w<0.03||h<0.012){toast('Arrastra un rectángulo más grande sobre el pasaje.');return}
     ov.zonaEd={nueva:true,z:{id:uidGen(),p:g.pid,x:pzR(x),y:pzR(y),w:pzR(w),h:pzR(h),tipo:'lectura',compases:'',escalon:1,nota:'',resuelto:false}};pzRender();const s=$('#pzz-tipo');if(s)s.focus()}
@@ -3887,6 +4434,7 @@ function pzDeshacer(){
   const ov=OV();const op=ov.undo.pop();if(!op)return;const A=ov.anot;
   if(op.op==='add-trazo')A.trazos=A.trazos.filter(t=>t.id!==op.item.id);
   else if(op.op==='del-trazos')op.items.slice().sort((a,b)=>a.idx-b.idx).forEach(({t,idx})=>A.trazos.splice(Math.min(idx,A.trazos.length),0,t));
+  else if(op.op==='edit-senal'){const i=A.trazos.findIndex(t=>t.id===op.antes.id);if(i>=0)A.trazos[i]=op.antes}
   else if(op.op==='add-zona')A.zonas=A.zonas.filter(z=>z.id!==op.item.id);
   else if(op.op==='del-zona')A.zonas.splice(Math.min(op.idx,A.zonas.length),0,op.item);
   else if(op.op==='edit-zona'){const i=A.zonas.findIndex(z=>z.id===op.antes.id);if(i>=0)A.zonas[i]=op.antes}
@@ -3900,8 +4448,10 @@ async function pzGuardarAnot(){
   const data={trazos:ov.anot.trazos,zonas:ov.anot.zonas,upd:Date.now()};
   const n=ov.anot.zonas.length,r=ov.anot.zonas.filter(z=>z.resuelto).length;
   try{await encolar(p,()=>S.db.doc(p).set(data));
+    delete S.zr[ov.id];
     if(S.pzPrev)S.pzPrev[ov.id]={anot:{trazos:data.trazos.slice(),zonas:data.zonas.slice()}};
-    const o=pzObra();if(o&&(o.zonasN!==n||o.zonasRes!==r)){o.zonasN=n;o.zonasRes=r;await encolar(po,()=>S.db.doc(po).update({zonasN:n,zonasRes:r}))}
+    const o=pzObra(),rf={};data.zonas.forEach(z=>{if(z.resuelto&&z.resF)rf[z.id]=z.resF});for(const k in (o&&o.zonasResF)||{})if(!(k in rf))rf[k]='';
+    if(o&&(o.zonasN!==n||o.zonasRes!==r||JSON.stringify(o.zonasResF||{})!==JSON.stringify(rf))){o.zonasN=n;o.zonasRes=r;o.zonasResF=rf;await encolar(po,()=>S.db.doc(po).update({zonasN:n,zonasRes:r,zonasResF:rf}))}
   }catch(e){if(OV()){OV().err='No se guardaron tus anotaciones: '+pzMotivo(e);pzRender()}}
 }
 function pzProgramarCuad(){const ov=OV();ov.cuadEst='Guardando…';pzEstado();clearTimeout(ov._tCuad);ov._tCuad=setTimeout(()=>{ov._tCuad=null;pzGuardarCuad()},600)}
@@ -4042,7 +4592,7 @@ function pzEstudiarCard(o){
     else if(c.err)cont='<p class="vacio">No se pudo cargar: '+esc(c.err)+'</p>';
     else{cont='<div class="pz-prev">'+pags.map((p,i)=>{const u=S.pzUrl[p.url];
       return '<figure class="pz-pag"><div class="pz-hoja" style="aspect-ratio:'+(p.ancho||1600)+'/'+(p.alto||2263)+'">'+(u?'<img class="pzp-img" src="'+esc(u)+'" alt="Página '+(i+1)+'" draggable="false">':'')+
-        '<canvas class="pz-cv pzp-cv" data-o="'+o.id+'" data-p="'+p.id+'"></canvas><div class="pz-zonas">'+(c.anot.zonas||[]).filter(z=>z.p===p.id).map(z=>{const t=pzTipo(z.tipo);return '<span class="pz-zona'+(z.resuelto?' res':'')+'" style="left:'+(z.x*100)+'%;top:'+(z.y*100)+'%;width:'+(z.w*100)+'%;height:'+(z.h*100)+'%;--zc:'+t[2]+'"><span>'+esc(t[1])+' · E'+(z.escalon||1)+'</span></span>'}).join('')+'</div></div>'+
+        '<canvas class="pz-cv pzp-cv" data-o="'+o.id+'" data-p="'+p.id+'"></canvas><div class="pz-zonas">'+pzSenalesHTML(c.anot.trazos,p.id,false)+(c.anot.zonas||[]).filter(z=>z.p===p.id).map(z=>{const t=pzTipo(z.tipo);return '<span class="pz-zona'+(z.resuelto?' res':'')+'" style="left:'+(z.x*100)+'%;top:'+(z.y*100)+'%;width:'+(z.w*100)+'%;height:'+(z.h*100)+'%;--zc:'+t[2]+'"><span>'+esc(t[1])+' · E'+(z.escalon||1)+'</span></span>'}).join('')+'</div></div>'+
         '<figcaption><span>Página '+(i+1)+' de '+pags.length+'</span></figcaption></figure>'}).join('')+'</div>';
       setTimeout(pzPrevDibujar,0)}
   }
@@ -4087,12 +4637,16 @@ Object.assign(ACT,{
   'pz-pag-no':()=>{OV().pagDel=null;pzRender()},
   'pz-pag-si':t=>pzQuitarPagina(t.dataset.p),
   'pz-zona-ed':t=>{const ov=OV();if(t.classList.contains('pz-zona')&&ov.herr!=='mover')return;const z=ov.anot.zonas.find(x=>x.id===t.dataset.z);if(!z)return;ov.zonaEd={nueva:false,z:clone(z)};pzRender();const s=$('#pzz-tipo');if(s)s.focus()},
+  'pz-sen-ed':t=>{const ov=OV(),z=ov.anot.trazos.find(x=>x.id===t.dataset.s);if(!z)return;ov.senEd={nueva:false,z:clone(z)};pzRender();const r=PZBOX().querySelector('.pz-sen-op input:checked');if(r)r.focus()},
+  'pz-sen-cerrar':()=>{OV().senEd=null;pzRender()},
+  'pz-sen-fondo':(t,e)=>{if(e.target===t){OV().senEd=null;pzRender()}},
+  'pz-sen-borrar':()=>{const ov=OV(),i=ov.anot.trazos.findIndex(x=>x.id===ov.senEd.z.id);if(i>=0)pzUndoPush({op:'del-trazos',items:[{t:ov.anot.trazos.splice(i,1)[0],idx:i}]});ov.senEd=null;pzProgramarAnot();pzRender();toast('Señal eliminada. Puedes recuperarla con Deshacer')},
   'pz-zona-cerrar':()=>{OV().zonaEd=null;pzRender()},
   'pz-zona-fondo':(t,e)=>{if(e.target===t){OV().zonaEd=null;pzRender()}},
   'pz-zona-borrar':()=>{OV().zonaEd.borrar=true;pzRender()},
   'pz-zona-borrar-no':()=>{OV().zonaEd.borrar=false;pzRender()},
   'pz-zona-borrar-si':()=>{const ov=OV();const id=ov.zonaEd.z.id;const idx=ov.anot.zonas.findIndex(z=>z.id===id);if(idx>=0){pzUndoPush({op:'del-zona',item:ov.anot.zonas[idx],idx});ov.anot.zonas.splice(idx,1)}ov.zonaEd=null;pzProgramarAnot();pzRender();toast('Pasaje eliminado')},
-  'pz-zona-res':t=>{const ov=OV();const z=ov.anot.zonas.find(x=>x.id===t.dataset.z);if(!z)return;pzUndoPush({op:'edit-zona',antes:clone(z)});z.resuelto=t.checked;pzProgramarAnot();pzRender()},
+  'pz-zona-res':t=>{const ov=OV();const z=ov.anot.zonas.find(x=>x.id===t.dataset.z);if(!z)return;pzUndoPush({op:'edit-zona',antes:clone(z)});z.resuelto=t.checked;if(z.resuelto)z.resF=today();else delete z.resF;pzProgramarAnot();pzRender()},
   'pz-cmd':t=>{const ed=$('#pz-cuad');if(!ed)return;if(document.activeElement!==ed&&!ed.contains(document.activeElement))ed.focus();
     const c=t.dataset.cmd,v=t.dataset.v||null;try{document.execCommand('styleWithCSS',false,c==='foreColor'||c==='hiliteColor')}catch(x){}
     if(c==='formatBlock')document.execCommand('formatBlock',false,'<'+v+'>');
@@ -4131,7 +4685,7 @@ function pzEnganchar(box){
       await encolar(po,()=>S.db.doc(po).update({paginas,drive:d}));o.paginas=paginas;o.drive=d;toast('Partitura lista para editar')}
     catch(x){const d={estado:'error',id:driveId(o.enlace),msg:'No se pudo usar ese PDF: '+pzMotivo(x),t:Date.now()};o.drive=d;try{await encolar(po,()=>S.db.doc(po).update({drive:d}))}catch(y){}}
     finally{delete S.drvEnCurso[id];render(true);renderFocus()}});
-  document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('fc-todos'))S.ui.fcomps=d.open},true);
+  document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('fc-todos')){if(d.dataset.zaD)S.ui['za_'+d.dataset.zaD]=d.open;else S.ui.fcomps=d.open}},true);
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('pz-video')&&!d.closest('#obrav,#fpz'))pzVideoToggle(d)},true);
   document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='pz-est'){const was=!!S.ui.estPart;S.ui.estPart=d.open;if(d.open&&!was)render(true)}},true);
   document.addEventListener('load',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('pzp-img'))pzPrevDibujar()},true);
@@ -4144,6 +4698,10 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.cla
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;if(t.tagName==='INPUT'&&t.type==='checkbox'){ACT[t.dataset.act]&&ACT[t.dataset.act](t,e);return}const f=ACT[t.dataset.act];if(f){if(t.tagName==='A'&&t.dataset.act!=='ir'){}f(t,e)}});
 window.addEventListener('hashchange',()=>{if(S.ui.mas){S.ui.mas=false;renderNav()}});
 document.addEventListener('click',e=>{if(S.ui.mas&&e.target.closest&&e.target.closest('#mas a[href], #mas [data-act="modo"], #mas [data-act="fork"]'))setTimeout(()=>{if(S.ui.mas){S.ui.mas=false;renderNav()}},0)},true);
+function pqCerrar(){const de=S.ui.pqDe;S.ui.pq=null;S.ui.pqDe=null;pqRender();if(de&&de.isConnected)de.focus()}
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('rc-mas'))S.ui.rcMas=e.target.open},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!S.ui.pq&&S.ui.ov&&S.ui.ov.senEd){e.stopPropagation();S.ui.ov.senEd=null;pzRender()}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.pq){e.stopPropagation();pqCerrar()}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.mas){S.ui.mas=false;renderNav();const b=$('#tabbar .tb-mas');if(b)b.focus();return}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.ui.ov&&!(S.ui.ov.embed&&!S.ui.ov.zonaEd&&!S.ui.ov.pagDel)){const ov=S.ui.ov;if(ov.zonaEd)ov.zonaEd=null;else if(ov.lib&&!ov.soloLib)ov.lib=null;else if(ov.pagDel)ov.pagDel=null;else{pzCerrar();return}pzRender();return}if(e.key==='Escape'&&S.ui.bibLista&&S.view==='biblioteca'){S.ui.bibLista=null;render(true);return}if(e.key==='Escape'&&(S.ui.claveReset||S.ui.claveCambiar)){S.ui.claveReset=null;S.ui.claveCambiar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.asegurar){S.ui.asegurar=false;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.nombreEd){S.ui.nombreEd=null;renderDlgNombre();return}if(e.key==='Escape'&&S.ui.borrar){S.ui.borrar=null;render(true);return}if(e.key==='Escape'&&S.ui.focus&&!S.modal){focusCerrar();return}if(e.key==='Escape'&&S.modal){S.modal=null;renderModal()}if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('oc')&&e.target===document.activeElement){e.preventDefault();abrirObra(e.target.dataset.id)}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('bib-acc')&&d.dataset.g){(S.ui.bibAb=S.ui.bibAb||{})[d.dataset.g]=d.open}},true);
@@ -4163,6 +4721,9 @@ document.addEventListener('input',async e=>{
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.bpm){S.work.bpm=clampBpm(t.value);ls.set('octavia.work',S.work);t.blur();renderConsole();return}
   if(t.dataset.compas){S.work.compas=COMPASES[t.value]?t.value:'4/4';ls.set('octavia.work',S.work);if(METRO.on){metroStop();syncMetro()}renderConsole();return}
+  if(/^au-/.test(t.name||'')){const e=$('#e-err');if(e)e.textContent='';return}
+  if(t.dataset.za){zaElegir(t.dataset.za,t.value);return}
+  if(t.dataset.zrEstr){const k=t.dataset.zrEstr,o=t.dataset.o;S.ui.zrSel=o+'|'+k;zrGuardar(o,k,{estr:t.value});return}
   if(t.dataset.planT){const v=Math.round(+t.value);if(v>=10&&v<=600){S.ui.tOtro=false;guardarPlan(diaSel(),{tiempoDisponible:v})}else toast('Escribe entre 10 y 600 minutos.','bad');return}
   if(t.dataset.planMin){const f=diaSel(),ses=sesionDe(f),k=t.dataset.planMin;const pm={...(ses.planMin||{})};const raw=String(t.value).trim();
     if(raw==='')delete pm[k];else{const v=Math.max(0,Math.min(300,Math.round(+raw)||0));if(v===minsPlan(ses,f).sg[k])delete pm[k];else pm[k]=v}guardarPlan(f,{planMin:pm});return}
@@ -4171,8 +4732,12 @@ document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.planAdd){const b=t.dataset.planAdd;if(!t.value)return;const f=diaSel(),ses=sesionDe(f);const ids=obrasDe(b,ses).map(o=>o.id);ids.push(t.value);S.ui.addRow=null;guardarPlan(f,{planObras:{...(ses.planObras||{}),[b]:ids}});return}if(t.dataset.actChange==='bloque-sel'){if(S.timer.acc>0&&S.timer.bloque!==t.value){toast('Guarda o descarta el bloque actual antes de cambiar.','bad');t.value=S.timer.bloque;return}S.timer.bloque=t.value;guardarTimer();return}if(t.dataset.bind&&S.modal&&(t.dataset.rerender||t.type==='checkbox'||/^mantener\.\d+\.min$/.test(t.dataset.bind)))renderModal();if(t.dataset.bind&&S.modal&&(t.dataset.bind.startsWith('mapa')&&t.dataset.bind.endsWith('tipo')))renderModal()});
 document.addEventListener('submit',async e=>{
   const f=e.target;const k=f.dataset.form;if(!k)return;e.preventDefault();const fd=new FormData(f);
+  if(k==='pz-senal'){const ov=OV();if(!ov||!ov.senEd)return;const ed=ov.senEd,tp=pzSen(String(fd.get('tipo')));const z=Object.assign({},ed.z,{tipo:tp[0],c:tp[3],nota:String(fd.get('nota')||'').trim().slice(0,60)});S.ui.senTipo=tp[0];
+    if(ed.nueva){ov.anot.trazos.push(z);pzUndoPush({op:'add-trazo',item:z})}else{const i=ov.anot.trazos.findIndex(x=>x.id===z.id);if(i>=0){pzUndoPush({op:'edit-senal',antes:clone(ov.anot.trazos[i])});ov.anot.trazos[i]=z}}
+    ov.senEd=null;pzProgramarAnot();pzRender();toast(ed.nueva?'Señal puesta':'Señal actualizada');return}
   if(k==='pz-zona'){const ov=OV();if(!ov||!ov.zonaEd)return;const ed=ov.zonaEd;
     const z=Object.assign({},ed.z,{tipo:String(fd.get('tipo')||'otro'),compases:String(fd.get('compases')||'').trim().slice(0,40),escalon:Math.min(8,Math.max(1,+fd.get('escalon')||1)),nota:String(fd.get('nota')||'').trim().slice(0,500),resuelto:fd.get('resuelto')==='on'});
+    if(!z.resuelto)delete z.resF;else if(!ed.z.resuelto)z.resF=today();
     if(ed.nueva){ov.anot.zonas.push(z);pzUndoPush({op:'add-zona',item:z})}
     else{const i=ov.anot.zonas.findIndex(x=>x.id===z.id);if(i>=0){pzUndoPush({op:'edit-zona',antes:clone(ov.anot.zonas[i])});ov.anot.zonas[i]=z}}
     ov.zonaEd=null;pzProgramarAnot();pzRender();toast(ed.nueva?'Pasaje marcado':'Pasaje actualizado');return}
@@ -4285,16 +4850,18 @@ document.addEventListener('submit',async e=>{
     const data={nombre,email:S.email||null,ciclo:+fd.get('ciclo'),descanso:+fd.get('descanso'),creado:Date.now(),dias:{},racha:0,minutosMes:0,semanasMes:0,terminadasMes:0,puntaje:0,mes:today().slice(0,7),ultimaSesion:null,obrasActivas:0,rutinaPendiente:null,ultimaEvidencia:null};
     const btn=f.querySelector('button[type=submit]');btn.disabled=true;
     try{await S.db.doc('alumnos/'+S.uid).set(data)}catch(x){$('#o-err').textContent=errMsg(x);btn.disabled=false}return}
-  if(k==='nota'){const p='alumnos/'+S.uid+'/sesiones/'+today();const cur=clone(S.sesiones[today()]||{fecha:today(),seg:0,bloques:{},entradas:[]});cur.nota=(fd.get('nota')||'').trim();
-    try{await encolar(p,()=>S.db.doc(p).set(cur));toast('Guardado en tu diario')}catch(x){toast(errMsg(x),'bad')}return}
+  if(k==='nota'){const p='alumnos/'+S.uid+'/sesiones/'+today();const cur=clone(S.sesiones[today()]||{fecha:today(),seg:0,bloques:{},entradas:[]});const ci=Object.assign({},cur.cierre);nivelPide().cierre.forEach(k=>{const v=String(fd.get('c-'+k)||'').trim();if(v)ci[k]=v;else delete ci[k]});cur.cierre=ci;
+    cur.nota=notaDeCierre(ci);
+    try{await encolar(p,()=>S.db.doc(p).set(cur));toast(conEstado('Guardado en tu diario'))}catch(x){toast(errMsg(x),'bad')}return}
   if(k==='rutina'){const r=S.rutEdit;const bl=r.bloques.filter(b=>(b.n||'').trim()&&+b.min>0).map(b=>({id:b.id||('b'+uidGen().slice(-5)),n:b.n.trim(),min:+b.min}));
     if(!bl.length){$('#r-err').textContent='Agrega al menos un bloque con minutos.';return}
     const wk=weekKey(new Date()),p='alumnos/'+S.uid+'/rutinas/'+wk;
     try{await encolar(p,()=>S.db.doc(p).set({semana:wk,bloques:bl,meta:(r.meta||'').trim(),estado:'propuesta',comentario:'',enviada:Date.now()}));S.rutEdit=null;sincronizar({rutinaPendiente:wk});toast('Rutina enviada a tu profesora');render(true)}catch(x){$('#r-err').textContent=errMsg(x)}return}
   if(k==='evid'){const url=(fd.get('url')||'').trim();if(!/^https:\/\/(www\.)?picd\.in\/\S+/.test(url)){$('#e-err').textContent='Pega un enlace de picd.in, por ejemplo https://picd.in/abc123.';return}
+    const auto={};for(const q of AUTOEV){const v=fd.get('au-'+q[0]);if(!AUTOR[v]){$('#e-err').textContent='Responde: '+q[1];const r=f.querySelector('[name="au-'+q[0]+'"]');if(r)r.focus();return}auto[q[0]]=v}$('#e-err').textContent='';
     const ob=S.obras.find(o=>o.id===fd.get('obraId'));const id=uidGen(),p='alumnos/'+S.uid+'/evidencias/'+id;const creado=Date.now();
-    const data={semana:weekKey(new Date()),url,obraId:ob?ob.id:'',obraTitulo:ob?ob.titulo:'',detalle:(fd.get('detalle')||'').trim(),pregunta:(fd.get('pregunta')||'').trim(),creado,comentario:'',comentadoEn:null,visto:false};
-    try{await encolar(p,()=>S.db.doc(p).set(data));f.reset();sincronizar({ultimaEvidencia:{id,creado,revisada:false}});toast('Grabación enviada')}catch(x){$('#e-err').textContent=errMsg(x)}return}
+    const data={semana:weekKey(new Date()),url,obraId:ob?ob.id:'',obraTitulo:ob?ob.titulo:'',detalle:(fd.get('detalle')||'').trim(),pregunta:(fd.get('pregunta')||'').trim(),auto,creado,comentario:'',comentadoEn:null,visto:false};
+    try{await encolar(p,()=>S.db.doc(p).set(data));f.reset();sincronizar({ultimaEvidencia:{id,creado,revisada:false}});toast(conEstado(navigator.onLine===false?'Grabación guardada':'Grabación enviada'));render(true)}catch(x){$('#e-err').textContent=errMsg(x)}return}
   if(k==='tec-item'){const n=(fd.get('n')||'').trim();if(!n){$('#tb-err').textContent='Escribe el nombre del ejercicio.';return}
     const it={id:'t'+uidGen(),n,tipo:fd.get('tipo')||'otro',nivel:fd.get('nivel')||'todos',ind:(fd.get('ind')||'').trim()};
     const lib=((S.recursos||{}).biblioteca||[]).concat([it]);if(await guardarRecursos({biblioteca:lib},'Agregado a la biblioteca'))f.reset();return}
@@ -4310,7 +4877,7 @@ document.addEventListener('submit',async e=>{
 window.addEventListener('hashchange',()=>{if(location.hash==='#profesora'){render(true);window.scrollTo(0,0);return}const v=vistaDesdeHash();if(v!==S.view){S.view=v;S.calSel=null;if(S.role==='prof'&&v!=='alumnos')cerrarAlumno();render(true);window.scrollTo(0,0)}});
 
 /* ───────── Conexión ───────── */
-function sub(ref,fn){return ref.onSnapshot(fn,err=>{if(err&&(err.code==='revoked'||err.code==='unavailable')){S.estado='error';render(true)}})}
+function sub(ref,fn){return ref.onSnapshot(fn,err=>{if(err&&err.code==='sin-cache'&&S.role==='prof')toast('Sin conexión: estos datos todavía no están guardados en este dispositivo.','bad');if(err&&(err.code==='revoked'||err.code==='unavailable')){S.estado='error';render(true)}})}
 function iniciarAlumno(){
   const db=S.db,u=S.uid,base='alumnos/'+u;
   sub(db.doc(base),snap=>{
@@ -4323,18 +4890,20 @@ function iniciarAlumno(){
     if(nuevo)sincronizar();
   });
   sub(db.collection(base+'/obras').orderBy('creado','asc'),snap=>{S.obras=snap.docs.map(d=>({id:d.id,...d.data()}));if(S.perfil)render()});
-  sub(db.collection(base+'/sesiones').orderBy('fecha','desc').limit(150),snap=>{const m={};snap.docs.forEach(d=>{m[d.id]=d.data()});S.sesiones=m;recalcular();if(S.perfil)render()});
+  sub(db.collection(base+'/sesiones').orderBy('fecha','desc').limit(150),snap=>{const m={};snap.docs.forEach(d=>{m[d.id]=d.data()});S.sesiones=m;recalcular();const ya=S.sesListo;S.sesListo=true;if(S.perfil){render();if(ya||!snap.metadata.fromCache)sincronizar()}});
   sub(db.collection(base+'/rutinas').orderBy('semana','desc').limit(12),snap=>{S.rutinas=snap.docs.map(d=>({id:d.id,...d.data()}));if(S.perfil)render()});
   sub(db.collection(base+'/evidencias').orderBy('creado','desc').limit(60),snap=>{S.evidencias=snap.docs.map(d=>({id:d.id,...d.data()}));if(S.perfil)render()});
   sub(db.collection('eventos').orderBy('fecha','asc'),snap=>{S.eventos=snap.docs.map(d=>({id:d.id,...d.data()})).filter(e=>!e.cfg&&e.fecha);if(S.perfil)render()});
   sub(db.doc(REC_PATH),snap=>{S.recursos=snap.exists?snap.data():{};if(S.perfil)render()});
+  /* Trazos, zonas y cuadernos también quedan guardados para abrirlos sin señal */
+  if(S.sb)setTimeout(()=>['anotaciones','cuadernos'].forEach(c=>db.collection(base+'/'+c).get().catch(()=>{})),2500);
 }
 function iniciarProf(){
   S.estado='listo';S.view=vistaDesdeHash();render(true);
   sub(S.db.collection('alumnos'),snap=>{const all=snap.docs.map(d=>({id:d.id,...d.data()}));S.pruebaAl=all.find(a=>a.id===S.ownerId&&a.prueba)||null;const reales=all.filter(a=>a.nombre&&a.id!==S.ownerId&&!a.prueba);S.solicitudes=reales.filter(a=>a.estado==='pendiente').sort((x,y)=>(x.creado||0)-(y.creado||0));S.rechazados=reales.filter(a=>a.estado==='rechazado');S.papelera=reales.filter(a=>a.estado==='papelera').sort((x,y)=>(y.papeleraEn||0)-(x.papeleraEn||0));S.alumnos=reales.filter(a=>a.estado!=='pendiente'&&a.estado!=='rechazado'&&a.estado!=='papelera').sort((x,y)=>String(x.nombre).localeCompare(String(y.nombre)));render()});
   sub(S.db.collection('eventos').orderBy('fecha','asc'),snap=>{S.eventos=snap.docs.map(d=>({id:d.id,...d.data()})).filter(e=>!e.cfg&&e.fecha);render()});
   sub(S.db.doc(REC_PATH),snap=>{S.recursos=snap.exists?snap.data():{};render()});
-  sub(S.db.collection('biblioteca').orderBy('creado','asc'),snap=>{S.biblio=snap.docs.map(d=>({id:d.id,...d.data()}));if(S.view==='biblioteca'&&!S.bibImportando)render();if(!S.bibAutoHecho){S.bibAutoHecho=true;setTimeout(bibAutoCargar,300)}});
+  sub(S.db.collection('biblioteca').orderBy('creado','asc'),snap=>{S.biblio=snap.docs.map(d=>({id:d.id,...d.data()}));if(S.view==='biblioteca'&&!S.bibImportando)render();if(!S.bibAutoHecho&&!(snap.metadata&&snap.metadata.fromCache)){S.bibAutoHecho=true;setTimeout(bibAutoCargar,300)}});
 }
 function abrirAlumno(id,tab){
   cerrarAlumno();S.tSel=id;S.tTab=tab||'atril';S.t={obras:[],rutinas:[],evidencias:[],sesiones:{}};S.calSel=null;
@@ -4389,40 +4958,227 @@ async function borrarPrueba(){
 }
 
 /* ───────── Modo Supabase (sitio propio en Vercel y APK) ─────────
-   Imita la interfaz que ya usa la app: doc(), collection(), orderBy(), limit(), get(), onSnapshot(), set(), update(), delete().
+   Misma interfaz de siempre: doc(), collection(), orderBy(), limit(), get(), onSnapshot(), set(), update(), delete().
    Todo se guarda en la tabla «docs» (ver supabase/schema.sql); las reglas RLS deciden quién ve qué. */
-function crearSupabase(sb){
-  const T='docs',segs=p=>p.split('/'),parentOf=p=>segs(p).slice(0,-1).join('/');
-  const subs=new Set();
-  const mapErr=e=>{const m=(e&&e.message)||'';if((e&&e.code)==='42501'||/row-level security|permission/i.test(m))return {code:'invalid_argument',message:m};return {code:'unavailable',message:m}};
-  const snap=(path,row)=>({id:segs(path).pop(),exists:!!row,data:()=>row?JSON.parse(JSON.stringify(row.data)):undefined,metadata:{fromCache:false,hasPendingWrites:false}});
-  const leer=async path=>{const {data,error}=await sb.from(T).select('path,data').eq('path',path).maybeSingle();if(error)throw mapErr(error);return data};
-  /* Avisos en vivo: cuando cambia un documento, se vuelven a leer las suscripciones afectadas */
-  const pend=new Set();let tmr=null;
-  const avisar=path=>{pend.add(path);clearTimeout(tmr);tmr=setTimeout(()=>{const ps=[...pend];pend.clear();subs.forEach(s=>{if(ps.some(p=>s.kind==='doc'?p===s.key:parentOf(p)===s.key))s.run()})},120)};
-  try{sb.channel('octavia-docs').on('postgres_changes',{event:'*',schema:'public',table:T},pl=>{const p=(pl.new&&pl.new.path)||(pl.old&&pl.old.path);if(p)avisar(p);else subs.forEach(s=>s.run())}).subscribe()}catch(e){}
-  /* Si la pestaña vuelve a estar visible, refresca todo (por si se perdió algún aviso) */
-  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')subs.forEach(s=>s.run())});
-  const merge=(a,b)=>{for(const k in b){if(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k]))merge(a[k],b[k]);else a[k]=b[k]}};
-  const q=(col,o)=>{o=o||{};
-    const run=async()=>{const {data,error}=await sb.from(T).select('path,data').eq('parent',col);if(error)throw mapErr(error);
-      let ds=(data||[]).map(r=>snap(r.path,r));
-      if(o.ob){const [f,d]=o.ob;ds=ds.filter(x=>{const v=x.data()[f];return v!==undefined&&v!==null});ds.sort((a,b)=>{const x=a.data()[f],y=b.data()[f];return (x>y?1:x<y?-1:0)*(d==='desc'?-1:1)})}
-      if(o.lim)ds=ds.slice(0,o.lim);return {docs:ds,size:ds.length,empty:!ds.length,docChanges:()=>[],metadata:{}}};
-    return {orderBy:(f,d)=>q(col,{...o,ob:[f,d]}),limit:n=>q(col,{...o,lim:n}),where:()=>q(col,o),get:run,
-      onSnapshot:(n,onErr)=>{const s={kind:'col',key:col,run:()=>run().then(n,e=>onErr&&onErr(e))};subs.add(s);s.run();return ()=>subs.delete(s)},
-      doc:id=>dref(col+'/'+(id||uidGen())),add:async d=>{const r=dref(col+'/'+uidGen());await r.set(d);return r}}};
-  const dref=path=>({id:segs(path).pop(),path,
-    get:async()=>snap(path,await leer(path)),
-    set:async d=>{const {error}=await sb.from(T).upsert({path,parent:parentOf(path),data:JSON.parse(JSON.stringify(d))});if(error)throw mapErr(error);avisar(path)},
-    update:async d=>{const cur=await leer(path);if(!cur)throw {code:'invalid_argument',message:'No existe '+path};const nd=cur.data||{};merge(nd,JSON.parse(JSON.stringify(d)));
-      const {error}=await sb.from(T).update({data:nd}).eq('path',path);if(error)throw mapErr(error);avisar(path)},
-    delete:async()=>{const {error}=await sb.from(T).delete().eq('path',path);if(error)throw mapErr(error);avisar(path)},
-    onSnapshot:(n,onErr)=>{const s={kind:'doc',key:path,run:()=>leer(path).then(r=>n(snap(path,r)),e=>onErr&&onErr(e))};subs.add(s);s.run();return ()=>subs.delete(s)},
-    collection:c=>q(path+'/'+c)});
-  return {doc:dref,collection:c=>q(c)};
+/* ───────── Sin conexión ─────────
+   Todo se guarda primero en este dispositivo (IndexedDB «octavia-datos») y después se envía a Supabase.
+   · docs: última copia confirmada de cada documento   · cols: colecciones ya descargadas
+   · pend: cambios por enviar {k,uid,path,base,local,del,rev,t,err}. «base» es lo último confirmado al empezar a editar.
+   Un pendiente se borra solo cuando Supabase devuelve la fila guardada. Al enviar se lee la fila actual y se
+   mezclan los tres estados (base, local, remoto): repetir un envío no duplica ni pisa lo que llegó de otro equipo. */
+/*<mezcla>*/
+const canon=v=>{if(v===null||typeof v!=='object')return JSON.stringify(v===undefined?null:v);if(Array.isArray(v))return '['+v.map(canon).join(',')+']';return '{'+Object.keys(v).filter(k=>v[k]!==undefined).sort().map(k=>JSON.stringify(k)+':'+canon(v[k])).join(',')+'}'};
+const igual=(a,b)=>canon(a)===canon(b);
+const esObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+function claveItem(x){
+  if(!esObj(x))return 'v'+canon(x);
+  if(x.id!=null&&x.id!=='')return 'i'+x.id;
+  if(+x.t>1e11)return 't'+x.t+'|'+(x.bloque||'')+'|'+(x.seg||'');
+  if(typeof x.f==='string'&&x.f)return 'f'+x.f;
+  if(x.desde!=null&&x.desde!=='')return 'd'+x.desde+'-'+x.hasta+'|'+(x.letra||'');
+  return 'j'+canon(x);
 }
-function supabaseConfigurado(){const c=window.OCTAVIA_SUPABASE||{};return !!(c.url&&c.anonKey&&/^https:\/\//.test(c.url)&&!/TU_/.test(c.url+c.anonKey))}
+function unirListas(b,l,r){
+  const K=a=>{const m=new Map();(a||[]).forEach(x=>m.set(claveItem(x),x));return m};const B=K(b),L=K(l),R=K(r);
+  if(L.size!==l.length||R.size!==r.length)return l; /* claves repetidas: no se pueden emparejar con seguridad */
+  const out=[];
+  R.forEach((x,k)=>{if(L.has(k))out.push(k[0]==='v'||k[0]==='j'?x:unir3(B.get(k),L.get(k),x,k[0]==='f'?'max':''));else if(!B.has(k)||!igual(B.get(k),x))out.push(x)});
+  L.forEach((x,k)=>{if(!R.has(k)&&(!B.has(k)||!igual(B.get(k),x)))out.push(x)});
+  return out;
+}
+const unirTexto=(l,r,sep)=>{const a=String(l||'').trim(),b=String(r||'').trim();return !a?b:!b?a:b.includes(a)?b:a.includes(b)?a:b+sep+a};
+function unir3(b,l,r,modo){
+  if(igual(l,r)||igual(r,b))return l;if(igual(l,b))return r;
+  if(Array.isArray(l)&&Array.isArray(r))return unirListas(Array.isArray(b)?b:[],l,r);
+  if(esObj(l)&&esObj(r)){const B=esObj(b)?b:{},o={};
+    new Set([...Object.keys(r),...Object.keys(l)]).forEach(k=>{const il=k in l,ir=k in r,ib=k in B;
+      if(il&&ir)o[k]=unir3(B[k],l[k],r[k],modo==='texto'?'texto':k==='max'||modo==='max'?'max':'');
+      else if(il){if(!ib||!igual(B[k],l[k]))o[k]=l[k]}
+      else if(!ib||!igual(B[k],r[k]))o[k]=r[k]});
+    return o}
+  if(modo==='max'&&typeof l==='number'&&typeof r==='number')return Math.max(l,r);
+  if(modo==='texto')return unirTexto(l,r,' / ');
+  return l;
+}
+/* Día de práctica: suma solo las entradas que Supabase todavía no tiene */
+function unirSesion(b,l,r){
+  b=b||{};const o=unir3(b,l,r),K=new Set((r.entradas||[]).map(claveItem)),KB=new Set((b.entradas||[]).map(claveItem));
+  const nuevas=(l.entradas||[]).filter(e=>!K.has(claveItem(e))&&!KB.has(claveItem(e)));
+  o.entradas=(r.entradas||[]).concat(nuevas).sort((x,y)=>(+x.t||0)-(+y.t||0)).slice(-80);
+  o.seg=(+r.seg||0)+nuevas.reduce((s,e)=>s+(+e.seg||0),0);
+  o.bloques=Object.assign({},r.bloques);nuevas.forEach(e=>{const k=e.bloque||'libre';o.bloques[k]=(+o.bloques[k]||0)+(+e.seg||0)});
+  if(l.horaReal&&r.horaReal&&!igual(l.horaReal,b.horaReal)&&!igual(r.horaReal,b.horaReal))o.horaReal=Math.max(+l.horaReal,+r.horaReal);
+  if(esObj(l.cierre)&&esObj(r.cierre))o.cierre=unir3(b.cierre,l.cierre,r.cierre,'texto');
+  if(!igual(l.nota,b.nota)&&!igual(r.nota,b.nota)&&!igual(l.nota,r.nota))o.nota=esObj(o.cierre)&&Object.keys(o.cierre).length&&l.cierre&&r.cierre&&typeof notaDeCierre==='function'?notaDeCierre(o.cierre):unirTexto(l.nota,r.nota,' / ');
+  return o;
+}
+function unirDoc(path,b,l,r){
+  if(!r)return l;const tipo=path.split('/')[2];
+  if(tipo==='sesiones')return unirSesion(b,l,r);
+  if(tipo==='cuadernos'){const o=unir3(b,l,r);if(!igual(l.html,(b||{}).html)&&!igual(r.html,(b||{}).html))o.html=unirTexto(l.html,r.html,'<p>— Escrito en otro dispositivo —</p>');return o}
+  return unir3(b||{},l,r);
+}
+/*</mezcla>*/
+const copia=v=>v===undefined?undefined:JSON.parse(JSON.stringify(v));
+const conTope=(p,ms)=>new Promise((res,rej)=>{const t=setTimeout(()=>rej({code:'unavailable',message:'Sin respuesta'}),ms);Promise.resolve(p).then(v=>{clearTimeout(t);res(v)},e=>{clearTimeout(t);rej(e)})});
+const datosIdb=(()=>{let dbp;
+  const abrir=()=>dbp||(dbp=new Promise((res,rej)=>{const r=indexedDB.open('octavia-datos',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('docs',{keyPath:'k'}).createIndex('uid','uid');d.createObjectStore('cols',{keyPath:'k'}).createIndex('uid','uid');d.createObjectStore('pend',{keyPath:'k'}).createIndex('uid','uid')};
+    r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();dbp=null};d.onclose=()=>{dbp=null};res(d)};r.onerror=()=>{dbp=null;rej(r.error)};r.onblocked=()=>{dbp=null;rej(new Error('bloqueada'))}}));
+  /* fn recibe la transacción; se resuelve cuando el dispositivo confirma que quedó escrita */
+  const tx=async(almacenes,modo,fn)=>{let d=await abrir(),t;try{t=d.transaction(almacenes,modo)}catch(e){dbp=null;d=await abrir();t=d.transaction(almacenes,modo)}
+    return new Promise((res,rej)=>{let out;t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error||new Error('cancelada'));fn(t,v=>{out=v})})};
+  const todos=(a,uid)=>tx([a],'readonly',(t,ok)=>{const q=t.objectStore(a).index('uid').getAll(uid);q.onsuccess=()=>ok(q.result)});
+  return {tx,todos}})();
+/* Estado visible: {n pendientes, err, enviando}. Lo pinta pintarSync() */
+const SYNC={n:0,err:'',enviando:false,ahora:null};
+
+async function capaSinConexion(sb,uid,esProf){
+  const T='docs',segs=p=>p.split('/'),parentOf=p=>segs(p).slice(0,-1).join('/'),K=p=>uid+'|'+p;
+  const docs=new Map(),cols=new Set(),pend=new Map(),subs=new Set();let idbOk=true;
+  try{const [d,c,p]=await conTope(Promise.all([datosIdb.todos('docs',uid),datosIdb.todos('cols',uid),datosIdb.todos('pend',uid)]),6000);d.forEach(x=>docs.set(x.path,x.data));c.forEach(x=>cols.add(x.col));p.forEach(x=>pend.set(x.path,x))}catch(e){idbOk=false}
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
+  let canal=null;try{canal=new BroadcastChannel('octavia-datos')}catch(e){}
+  const mapErr=e=>{const m=(e&&e.message)||'';if((e&&e.code)==='42501'||/row-level security|permission denied/i.test(m))return {code:'invalid_argument',message:m};return {code:'unavailable',message:m}};
+  /* Lo que ve la app: lo confirmado más lo pendiente */
+  const ver=path=>{const p=pend.get(path);if(!p)return docs.get(path);if(p.del)return undefined;return unirDoc(path,p.base,p.local,docs.get(path))};
+  const snap=(path,deCache)=>{const v=ver(path);return {id:segs(path).pop(),exists:v!==undefined,data:()=>copia(v),metadata:{fromCache:!!deCache,hasPendingWrites:pend.has(path)}}};
+  const rutasDe=col=>{const s=new Set();docs.forEach((v,p)=>{if(parentOf(p)===col)s.add(p)});pend.forEach((v,p)=>{if(parentOf(p)===col)s.add(p)});return [...s].filter(p=>ver(p)!==undefined).sort()};
+  const lista=(col,o,deCache)=>{let ds=rutasDe(col).map(p=>snap(p,deCache));
+    if(o.ob){const [f,d]=o.ob;ds=ds.filter(x=>{const v=x.data()[f];return v!==undefined&&v!==null});ds.sort((a,b)=>{const x=a.data()[f],y=b.data()[f];return (x>y?1:x<y?-1:0)*(d==='desc'?-1:1)})}
+    if(o.lim)ds=ds.slice(0,o.lim);return {docs:ds,size:ds.length,empty:!ds.length,docChanges:()=>[],metadata:{fromCache:!!deCache}}};
+  const estado=()=>{SYNC.n=pend.size;const e=[...pend.values()].find(p=>p.err);SYNC.err=e?e.err:'';if(typeof pintarSync==='function')pintarSync()};
+  const tocados=new Set();let tocar=null;
+  const avisarLocal=path=>{tocados.add(path);if(!tocar)tocar=setTimeout(()=>{tocar=null;const ps=[...tocados];tocados.clear();subs.forEach(s=>{if(ps.some(x=>s.kind==='doc'?s.key===x:s.key===parentOf(x)))s.emitir(true)})},20)};
+  const guardarDocs=(m,col,quitar)=>datosIdb.tx(['docs','cols'],'readwrite',t=>{const s=t.objectStore('docs');m.forEach((data,path)=>s.put({k:K(path),uid,path,data}));(quitar||[]).forEach(p=>s.delete(K(p)));if(col)t.objectStore('cols').put({k:K(col),uid,col})}).catch(()=>{});
+  /* Lecturas remotas (con tope de tiempo: una señal mala no deja la app esperando) */
+  const red=async q=>{if(navigator.onLine===false)throw {code:'unavailable',message:'Sin conexión'};const r=await conTope(q,12000);if(r.error)throw mapErr(r.error);return r.data};
+  const bajarDoc=async path=>{const r=await red(sb.from(T).select('path,data').eq('path',path).maybeSingle());if(r)docs.set(path,r.data);else docs.delete(path);await guardarDocs(r?new Map([[path,r.data]]):new Map(),null,r?[]:[path]);return !!r};
+  const bajarCol=async col=>{const filas=[];for(let i=0;;i+=1000){const d=await red(sb.from(T).select('path,data').eq('parent',col).order('path').range(i,i+999))||[];filas.push(...d);if(d.length<1000)break}
+    const m=new Map(filas.map(r=>[r.path,r.data])),cambia=new Map(),fuera=[];
+    docs.forEach((v,p)=>{if(parentOf(p)===col&&!m.has(p))fuera.push(p)});fuera.forEach(p=>docs.delete(p));
+    m.forEach((v,p)=>{if(!docs.has(p)||!igual(docs.get(p),v)){docs.set(p,v);cambia.set(p,v)}});
+    if(cambia.size||fuera.length||!cols.has(col)){cols.add(col);await guardarDocs(cambia,col,fuera)}};
+
+  /* ── Guardar en el dispositivo ── */
+  async function anotar(path,cambio){ /* cambio(vista) → {local} o {del:true} o null si no hay nada que hacer */
+    const c=cambio(ver(path));if(!c)return;
+    const ant=pend.get(path),rev=uidGen(),nuevo={k:K(path),uid,path,base:ant?ant.base:copia(docs.get(path)),local:c.del?null:copia(c.local),del:!!c.del,rev,t:ant?ant.t:Date.now(),err:''};
+    if(nuevo.base===undefined)nuevo.base=null;
+    try{
+      const fin=await datosIdb.tx(['pend'],'readwrite',(t,ok)=>{const s=t.objectStore('pend'),q=s.get(nuevo.k);q.onsuccess=()=>{const otro=q.result;
+        /* Otra pestaña guardó algo de este mismo documento: se une, no se pisa */
+        if(otro&&(!ant||otro.rev!==ant.rev)&&!nuevo.del&&!otro.del){nuevo.local=unirDoc(path,otro.base,nuevo.local,otro.local);nuevo.base=otro.base;nuevo.t=otro.t}
+        s.put(nuevo);ok(nuevo)}});
+      pend.set(path,fin);
+    }catch(e){
+      /* El dispositivo no dejó guardar (espacio lleno o modo privado): se intenta enviar directo y, si no, se avisa */
+      idbOk=false;pend.set(path,nuevo);const r=await enviarUno(nuevo).catch(x=>x);
+      if(r!==true){pend.delete(path);if(ant)pend.set(path,ant);estado();throw r&&r.code?r:{code:'unavailable',message:'No se pudo guardar en este dispositivo'}}
+    }
+    if(canal)canal.postMessage({uid,path});
+    estado();avisarLocal(path);programar(0);
+  }
+  /* ── Enviar ── */
+  async function confirmar(p,data){
+    const sigue=await datosIdb.tx(['pend','docs'],'readwrite',(t,ok)=>{const s=t.objectStore('pend'),q=s.get(p.k);q.onsuccess=()=>{const act=q.result;let queda=null;
+      if(act&&act.rev!==p.rev){queda=Object.assign({},act,{base:data===undefined?null:data,local:act.del||p.del||data===undefined?act.local:unirDoc(p.path,p.local,act.local,data),err:''});s.put(queda)}else if(act)s.delete(p.k);
+      if(data===undefined)t.objectStore('docs').delete(p.k);else t.objectStore('docs').put({k:p.k,uid,path:p.path,data});ok(queda)}}).catch(e=>{if(idbOk)throw e;return null});
+    if(data===undefined)docs.delete(p.path);else docs.set(p.path,data);
+    if(sigue)pend.set(p.path,sigue);else pend.delete(p.path);
+    if(canal)canal.postMessage({uid,path:p.path});
+  }
+  async function enviarUno(p){
+    if(p.del){await red(sb.from(T).delete().eq('path',p.path).select('path'));await confirmar(p,undefined);return true}
+    for(let i=p.base===null&&!docs.has(p.path)?-1:0;i<5;i++){
+      /* documento nuevo: se inserta directo; si ya existía, Supabase lo dice y se une con lo que haya */
+      const r=i<0?null:await red(sb.from(T).select('path,data,updated_at').eq('path',p.path).maybeSingle());
+      const data=copia(r?unirDoc(p.path,p.base,p.local,r.data):p.local);
+      if(r&&igual(data,r.data)){await confirmar(p,r.data);return true} /* ya estaba: era un envío repetido */
+      let g;
+      if(r)g=await red(sb.from(T).update({data}).eq('path',p.path).eq('updated_at',r.updated_at).select('path,data'));
+      else{const x=await conTope(sb.from(T).insert({path:p.path,parent:parentOf(p.path),data}).select('path,data'),12000);if(x.error){if(x.error.code==='23505')continue;throw mapErr(x.error)}g=x.data}
+      if(g&&g.length){await confirmar(p,g[0].data);return true}
+      if(r&&i>2){const v=await red(sb.from(T).select('updated_at').eq('path',p.path).maybeSingle());if(v&&v.updated_at===r.updated_at)throw {code:'invalid_argument',message:'Sin permiso para cambiar este dato'}}
+      /* alguien lo cambió justo ahora: se vuelve a leer y unir */
+    }
+    throw {code:'unavailable',message:'El dato está cambiando en otro equipo'};
+  }
+  let enCurso=null,reloj=null,espera=0;
+  const programar=ms=>{clearTimeout(reloj);if(pend.size)reloj=setTimeout(()=>{enviar()},ms)};
+  const conCandado=f=>navigator.locks&&navigator.locks.request?navigator.locks.request('octavia-envio-'+uid,f):f();
+  function enviar(){return enCurso||(enCurso=(async()=>{
+      if(!pend.size)return true;SYNC.enviando=true;estado();let bien=true;
+      try{
+        if(navigator.onLine===false)throw {code:'unavailable'};
+        /* Sin una sesión válida de esta misma persona no se envía nada (los pendientes esperan) */
+        const s=await conTope(sb.auth.getSession(),12000);if(!s.data||!s.data.session||s.data.session.user.id!==uid)throw {code:'unavailable',message:'Sesión sin confirmar'};
+        await conCandado(async()=>{
+          /* primero las prácticas, después lo del alumno y al final la biblioteca; 4 a la vez */
+          const orden=p=>{const c=segs(p.path);return c[2]==='sesiones'?0:c[0]==='alumnos'?1:c[0]==='biblioteca'?3:2};
+          const fila=[...pend.values()].sort((a,b)=>orden(a)-orden(b)||a.t-b.t);let corte=null;
+          const obrero=async()=>{while(fila.length&&!corte){const p0=fila.shift();let p=p0;
+            if(idbOk){const act=await datosIdb.tx(['pend'],'readonly',(t,ok)=>{const q=t.objectStore('pend').get(p0.k);q.onsuccess=()=>ok(q.result||null)}).catch(()=>p0);if(!act){pend.delete(p0.path);continue}p=act;pend.set(p.path,p)}
+            try{await enviarUno(p);avisarLocal(p.path)}
+            catch(e){if(e&&e.code==='invalid_argument'){bien=false;p.err=e.message||'Sin permiso';pend.set(p.path,p);datosIdb.tx(['pend'],'readwrite',t=>{const st=t.objectStore('pend'),q=st.get(p.k);q.onsuccess=()=>{if(q.result&&q.result.rev===p.rev)st.put(p)}}).catch(()=>{})}else{corte=e}}
+          }};
+          await Promise.all([obrero(),obrero(),obrero(),obrero()]);if(corte)throw corte});
+        espera=0;
+      }catch(e){bien=false;espera=Math.min(60000,espera?espera*2:5000)}
+      return bien&&!pend.size;
+    })().finally(()=>{enCurso=null;SYNC.enviando=false;estado();if(pend.size)programar(espera||([...pend.values()].some(p=>!p.err)?300:60000))}))}
+  SYNC.ahora=()=>{espera=0;clearTimeout(reloj);return enviar()};
+  const volver=()=>{espera=0;programar(0);subs.forEach(s=>s.run())};
+  /* iPhone no permite enviar en segundo plano: se reintenta al volver la señal, al abrir y al volver a la app */
+  window.addEventListener('online',()=>setTimeout(volver,400));
+  window.addEventListener('offline',estado);
+  window.addEventListener('pageshow',e=>{if(e.persisted)volver()});
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')volver()});
+  if(canal)canal.onmessage=async e=>{const m=e.data||{};if(m.uid!==uid||!m.path)return;try{const [p,d]=await datosIdb.tx(['pend','docs'],'readonly',(t,ok)=>{const a=t.objectStore('pend').get(K(m.path)),b=t.objectStore('docs').get(K(m.path));b.onsuccess=()=>ok([a.result,b.result])});
+    if(p)pend.set(m.path,p);else pend.delete(m.path);if(d)docs.set(m.path,d.data);else docs.delete(m.path);estado();avisarLocal(m.path)}catch(x){}};
+  /* ── Avisos en vivo ── */
+  const cola=new Set();let tmr=null;
+  const avisar=path=>{cola.add(path);clearTimeout(tmr);tmr=setTimeout(()=>{const ps=[...cola];cola.clear();subs.forEach(s=>{if(ps.some(p=>s.kind==='doc'?p===s.key:parentOf(p)===s.key))s.run()})},120)};
+  try{sb.channel('octavia-docs').on('postgres_changes',{event:'*',schema:'public',table:T},pl=>{const p=(pl.new&&pl.new.path)||(pl.old&&pl.old.path);if(p)avisar(p);else subs.forEach(s=>s.run())}).subscribe()}catch(e){}
+
+  const suscribir=(kind,key,hay,sacar,bajar,n,onErr)=>{
+    let ult=null,vivo=true;const s={kind,key,
+      emitir:deCache=>{if(!vivo||!hay())return;const x=sacar(deCache),h=canon(kind==='doc'?[x.exists,x.data()]:x.docs.map(d=>[d.id,d.data()]))+(deCache?'':'|r');if(h===ult||h+'|r'===ult)return;ult=h;n(x)},
+      run:()=>bajar().then(()=>{if(!vivo)return;if(kind==='doc'&&!hay()){if(ult!=='no'){ult='no';n(sacar(false))}}else s.emitir(false)},e=>{if(vivo&&!hay()&&onErr)onErr(e.code==='invalid_argument'?e:{code:key==='alumnos/'+uid?'unavailable':'sin-cache'})})};
+    subs.add(s);setTimeout(()=>{s.emitir(true);s.run()},0);return ()=>{vivo=false;subs.delete(s)}};
+  const esPerfil=k=>!esProf&&k==='alumnos/'+uid;
+  const q=(col,o)=>{o=o||{};const hay=()=>cols.has(col)||rutasDe(col).length>0;
+    return {orderBy:(f,d)=>q(col,{...o,ob:[f,d]}),limit:n=>q(col,{...o,lim:n}),where:()=>q(col,o),
+      get:async()=>{let c=false;try{await bajarCol(col)}catch(e){if(!cols.has(col))throw e;c=true}return lista(col,o,c)},
+      onSnapshot:(n,onErr)=>suscribir('col',col,hay,c=>lista(col,o,c),()=>bajarCol(col),n,onErr),
+      doc:id=>dref(col+'/'+(id||uidGen())),add:async d=>{const r=dref(col+'/'+uidGen());await r.set(d);return r}}};
+  const mezclar=(a,b)=>{for(const k in b){if(esObj(b[k])&&esObj(a[k]))mezclar(a[k],b[k]);else a[k]=b[k]}return a};
+  const dref=path=>({id:segs(path).pop(),path,
+    get:async()=>{let c=false;try{await conTope(bajarDoc(path),docs.has(path)||pend.has(path)?4000:12500)}catch(e){if(ver(path)===undefined&&!docs.has(path)){const col=parentOf(path);if(!cols.has(col))throw e}c=true}return snap(path,c)},
+    set:async d=>anotar(path,v=>{d=copia(d);if(esPerfil(path)&&v===undefined)d.estado='pendiente';return v!==undefined&&igual(v,d)?null:{local:d}}),
+    update:async d=>{if(ver(path)===undefined){try{await bajarDoc(path)}catch(e){throw e}if(ver(path)===undefined)throw {code:'invalid_argument',message:'No existe '+path}}
+      return anotar(path,v=>{const nd=mezclar(copia(v),copia(d));return igual(nd,v)?null:{local:nd}})},
+    delete:async()=>anotar(path,v=>{if(v===undefined&&!pend.has(path)&&cols.has(parentOf(path)))return null;return {del:true}}),
+    onSnapshot:(n,onErr)=>suscribir('doc',path,()=>ver(path)!==undefined,c=>snap(path,c),()=>bajarDoc(path),n,onErr),
+    collection:c=>q(path+'/'+c)});
+  estado();programar(0);
+  return {doc:dref,collection:c=>q(c),
+    pendientes:()=>pend.size,
+    olvidar:()=>datosIdb.tx(['docs','cols'],'readwrite',t=>['docs','cols'].forEach(a=>{const q=t.objectStore(a).index('uid').openCursor(uid);q.onsuccess=()=>{const c=q.result;if(c){c.delete();c.continue()}}})).catch(()=>{})};
+}
+/* Sesión guardada en el dispositivo: permite abrir sin señal aunque el permiso haya vencido */
+function sesionGuardada(url){try{const v=localStorage.getItem('sb-'+new URL(url).hostname.split('.')[0]+'-auth-token');if(!v)return null;const s=JSON.parse(v);return s&&s.user&&s.user.id?s:null}catch(e){return null}}
+/* «Guardado» / «Pendiente de enviar» en la barra (celular y tablet) y en el menú lateral (laptop) */
+let syncPinta=null;
+function pintarSync(){
+  clearTimeout(syncPinta);const conSenal=navigator.onLine!==false;
+  /* con señal, un guardado normal tarda menos de un segundo: no se avisa de más */
+  syncPinta=setTimeout(()=>{const n=SYNC.n,h=!S.sb||S.estado!=='listo'?'':!n?'<span class="sy ok">'+ic('check','sm')+'Guardado</span>':
+    '<span class="sy" title="'+esc(SYNC.err||'Está guardado en este dispositivo. Se enviará solo cuando haya señal.')+'">'+(SYNC.err?'No se pudo enviar':'Pendiente de enviar')+(n>1?' · '+n:'')+'</span><button type="button" class="btn btn-sm" data-act="sync-ahora"'+(SYNC.enviando?' disabled':'')+'>'+(SYNC.enviando?'Enviando…':'Enviar ahora')+'</button>';
+    document.querySelectorAll('[data-sync]').forEach(e=>{if(e.innerHTML!==h)e.innerHTML=h})},SYNC.n&&conSenal&&!SYNC.err&&!document.querySelector('[data-act="sync-ahora"]')?900:0);
+}
+/* Texto honesto al guardar: sin señal, el dato está en el dispositivo y falta enviarlo */
+const conEstado=t=>S.sb&&navigator.onLine===false?t+'. Pendiente de enviar':t;
+function supabaseConfigurado(){const c=window.OCTAVIA_SUPABASE||{};return !!(c.url&&c.anonKey&&/^(https:\/\/|http:\/\/localhost[:/])/.test(c.url)&&!/TU_/.test(c.url+c.anonKey))}
 
 /* ───────── Modo local (cuando Octavia se abre fuera de Claude) ───────── */
 function crearLocal(){
@@ -4446,13 +5202,18 @@ function crearLocal(){
   return {doc:dref,collection:c=>q(c)};
 }
 
+if('serviceWorker' in navigator&&!NATIVA&&!(window.claude&&window.claude.use)&&supabaseConfigurado())window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+/* Si la app quedó abierta de un día para otro, al volver muestra el día nuevo */
+{let dia=today();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&today()!==dia){dia=today();if(S.perfil){recalcular();render()}}})}
 (async function init(){
   let c=window.claude;
   if((!c||!c.use)&&supabaseConfigurado()){
     if(!window.supabase){S.estado='error';render(true);return}
     const cfg=window.OCTAVIA_SUPABASE;
     const sb=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});S.sb=sb;
-    let session=null;try{session=(await sb.auth.getSession()).data.session}catch(e){}
+    /* Sin señal (o con mala señal) se entra con la sesión guardada; Supabase la renueva cuando vuelva la conexión */
+    let session=null;if(navigator.onLine!==false||!sesionGuardada(cfg.url)){try{session=(await conTope(sb.auth.getSession(),5000)).data.session}catch(e){}}
+    if(!session)session=sesionGuardada(cfg.url);
     S.acceso=cfg.acceso||'libre';
     const libre=S.acceso==='libre';
     if(!session&&libre){const r=await sb.auth.signInAnonymously();
@@ -4460,8 +5221,11 @@ function crearLocal(){
       session=r.data.session}
     if(!session){S.estado='login';render(true);return}
     S.anon=!!session.user.is_anonymous;
-    let prof=false;try{const r=await sb.rpc('es_profesora');prof=!!r.data}catch(e){}
-    const sdb=crearSupabase(sb),uid=session.user.id;S.email=session.user.email;S.metaNombre=((session.user.user_metadata||{}).nombre)||'';
+    const uid=session.user.id,kr='octavia.rol.'+uid;let prof=ls.get(kr,null);
+    const verRol=async ms=>{try{const r=await conTope(sb.rpc('es_profesora'),ms);if(!r.error){const v=!!r.data;ls.set(kr,v);return v}}catch(e){}return null};
+    if(prof===null)prof=!!(await verRol(12000));
+    else{const antes=prof,ver=()=>verRol(12000).then(v=>{if(v!==null&&v!==antes)location.reload()});ver();window.addEventListener('online',()=>setTimeout(ver,1500))}
+    const sdb=await capaSinConexion(sb,uid,prof);S.email=session.user.email;S.metaNombre=((session.user.user_metadata||{}).nombre)||'';
     sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.reload()});
     c={use:async n=>n==='db'?sdb:n==='user'?{isOwner:async()=>prof,id:async()=>uid}:null};
   }

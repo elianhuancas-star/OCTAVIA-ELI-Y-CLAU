@@ -1,0 +1,215 @@
+{
+  "_instrucciones": "Fundamentos de Octavia: el «¿Por qué lo hacemos así?» de cada paso. Puedes editar los textos y las fuentes sin tocar el código. Campos: id (no lo cambies: la app lo usa para enlazar), tema (Cómo practicar · Técnica · Memoria y presentación · Salud), titulo, explicacion, explicacion_simple (opcional, para el ciclo básico), que_hacer, tipo_de_evidencia (Estudio experimental · Estudio de casos · Revisión · Tradición pedagógica), limite y fuentes [{autor, año, titulo, revista, enlace, por_verificar}]. por_verificar: true = no se pudo confirmar la fuente original.",
+  "temas": [
+    "Cómo practicar",
+    "Técnica",
+    "Memoria y presentación",
+    "Salud"
+  ],
+  "fundamentos": [
+    {
+      "id": "calidad-sobre-cantidad",
+      "tema": "Cómo practicar",
+      "titulo": "Calidad antes que cantidad",
+      "explicacion": "En un estudio con pianistas, ni las horas ni el número de repeticiones predijeron quién tocaba mejor al día siguiente. Lo que sí lo predijo fue el porcentaje de intentos tocados bien: detectar el error exacto, corregirlo y repetir bien.",
+      "explicacion_simple": "No importa repetir muchas veces, sino que salga bien. En un estudio, tocaron mejor al día siguiente quienes más veces lo hicieron bien.",
+      "que_hacer": "Cuenta las veces que te sale bien, no los minutos ni las repeticiones.",
+      "tipo_de_evidencia": "Estudio de casos",
+      "limite": "17 pianistas de nivel universitario, un solo pasaje de 3 compases; es una correlación, no prueba la causa.",
+      "fuentes": [
+        {"autor": "Duke, R. A., Simmons, A. L. y Cash, C. D.", "año": 2009, "titulo": "It's not how much; it's how: Characteristics of practice behavior and retention of performance skills", "revista": "Journal of Research in Music Education, 56(4)", "enlace": "https://doi.org/10.1177/0022429408328851"},
+        {"autor": "Structural Learning (resumen en inglés)", "año": 2009, "titulo": "Practise the hard bit: what actually predicted better performance", "revista": "Resumen divulgativo del estudio anterior", "enlace": "https://www.structural-learning.com/research-briefings/practise-the-hard-bit"}
+      ]
+    },
+    {
+      "id": "corregir-al-error",
+      "tema": "Cómo practicar",
+      "titulo": "Corregir al momento del error",
+      "explicacion": "Cuando algo sale mal, detente justo ahí, encuentra qué falló y repite ese lugar hasta que salga bien varias veces seguidas. Así tu mano se acostumbra a la versión correcta y no a la equivocada.",
+      "explicacion_simple": "Si algo sale mal, para ahí mismo. Arregla ese lugar y repítelo hasta que salga bien.",
+      "que_hacer": "Para en el error y repite ese lugar hasta 3 veces seguidas bien.",
+      "tipo_de_evidencia": "Tradición pedagógica",
+      "limite": "El número 3 es una regla práctica de clase; el estudio de Duke y col. mide el porcentaje de intentos correctos, no un número fijo.",
+      "fuentes": [
+        {"autor": "Duke, R. A., Simmons, A. L. y Cash, C. D.", "año": 2009, "titulo": "It's not how much; it's how: Characteristics of practice behavior and retention of performance skills", "revista": "Journal of Research in Music Education, 56(4)", "enlace": "https://doi.org/10.1177/0022429408328851"}
+      ]
+    },
+    {
+      "id": "repartir-en-dias",
+      "tema": "Cómo practicar",
+      "titulo": "Repartir la obra en varios días",
+      "explicacion": "Músicos que practicaron una secuencia en el piano con 24 horas (una noche) entre sesiones mejoraron su precisión; con pausas de 5 minutos o 6 horas, no. Practicar cada obra un poco cada día fija mejor que concentrarlo todo en un día.",
+      "explicacion_simple": "Es mejor tocar un poco cada día que mucho en un solo día. Tus manos aprenden de un día para otro.",
+      "que_hacer": "Toca cada obra activa varios días por semana, aunque sea poco tiempo.",
+      "tipo_de_evidencia": "Estudio experimental",
+      "limite": "29 músicos que no eran pianistas, aprendiendo una secuencia de 9 notas, no una obra completa.",
+      "fuentes": [
+        {"autor": "Simmons, A. L.", "año": 2011, "titulo": "Distributed practice and procedural memory consolidation in musicians' skill learning", "revista": "Journal of Research in Music Education", "enlace": "https://doi.org/10.1177/0022429411424798"}
+      ]
+    },
+    {
+      "id": "sueno-y-consolidacion",
+      "tema": "Cómo practicar",
+      "titulo": "Lo aprendido se fija al dormir",
+      "explicacion": "Después de una noche de sueño, las secuencias de dedos se tocan más rápido y mejor que después de un día despierto, en músicos y en no músicos. Por eso el avance muchas veces aparece al día siguiente.",
+      "explicacion_simple": "Mientras duermes, tu cerebro guarda lo que practicaste. A veces mañana sale lo que hoy no salió.",
+      "que_hacer": "No te frustres si hoy no sale: duerme y vuelve a probar mañana.",
+      "tipo_de_evidencia": "Estudio experimental",
+      "limite": "La tarea fue teclear una secuencia de números, no tocar una obra.",
+      "fuentes": [
+        {"autor": "Tucker, M. A., Nguyen, N. y Stickgold, R.", "año": 2016, "titulo": "Experience playing a musical instrument and overnight sleep enhance performance on a sequential typing task", "revista": "PLoS One, 11(7)", "enlace": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4966959/"}
+      ]
+    },
+    {
+      "id": "intercalar",
+      "tema": "Cómo practicar",
+      "titulo": "Intercalar pasajes",
+      "explicacion": "Alternar entre pasajes cada pocos minutos cuesta más en el momento, pero se recuerda mejor al día siguiente que repetir un solo pasaje mucho rato seguido.",
+      "explicacion_simple": "Cambiar de pasaje cada pocos minutos cuesta más, pero mañana lo recuerdas mejor.",
+      "que_hacer": "Rota entre 2 o 3 pasajes cada 3 a 5 minutos.",
+      "tipo_de_evidencia": "Estudio experimental",
+      "limite": "10 clarinetistas avanzados; bloques de 3 minutos frente a 12 minutos.",
+      "fuentes": [
+        {"autor": "Carter, C. E. y Grahn, J. A.", "año": 2016, "titulo": "Optimizing music learning: Exploring how blocked and interleaved practice schedules affect advanced performance", "revista": "Frontiers in Psychology, 7:1251", "enlace": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4989027/"}
+      ]
+    },
+    {
+      "id": "tempo-lento-como-herramienta",
+      "tema": "Cómo practicar",
+      "titulo": "El tempo lento es una herramienta",
+      "explicacion": "Tocar lento ayuda a fijar las notas y el gesto correcto. Pero la obra se toca a otra velocidad: hay que subir pronto hacia el tempo real, de a pocos.",
+      "explicacion_simple": "Tocar lento te ayuda a poner bien las notas. Después sube la velocidad de a poquitos.",
+      "que_hacer": "Cuando salga bien 3 veces seguidas, sube el metrónomo 4 a 8 puntos.",
+      "tipo_de_evidencia": "Tradición pedagógica",
+      "limite": "No se pudo abrir la tesis citada para confirmar sus datos.",
+      "fuentes": [
+        {"autor": "Tesis doctoral sobre práctica lenta (autor por verificar)", "año": null, "titulo": "Resumen de la disertación", "revista": "Universität Hamburg", "enlace": "https://ediss.sub.uni-hamburg.de/bitstream/ediss/9763/1/dissSummary_finalFINAL18.8.pdf", "por_verificar": true}
+      ]
+    },
+    {
+      "id": "practica-mental",
+      "tema": "Cómo practicar",
+      "titulo": "Practicar sin piano",
+      "explicacion": "Pianistas expertos que practicaron solo con la mente (imaginando el sonido y los movimientos) mejoraron su ejecución, aunque menos que tocando. Leer, escuchar por dentro y digitar sobre la mesa también es estudiar.",
+      "explicacion_simple": "También puedes practicar sin tocar: imagina cómo suena y cómo se mueven tus manos. Ayuda, aunque tocar ayuda más.",
+      "que_hacer": "Antes de tocar un pasaje, recórrelo en tu mente con su sonido y su digitación.",
+      "tipo_de_evidencia": "Estudio experimental",
+      "limite": "16 pianistas de conservatorio; la práctica mental mejoró menos que la práctica con piano.",
+      "fuentes": [
+        {"autor": "Bernardi, N. F., De Buglio, M., Trimarchi, P. D., Chielli, A. y Bricolo, E.", "año": 2013, "titulo": "Mental practice promotes motor anticipation: evidence from skilled music performance", "revista": "Frontiers in Human Neuroscience, 7:451", "enlace": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3747442/"}
+      ]
+    },
+    {
+      "id": "foco-en-el-sonido",
+      "tema": "Cómo practicar",
+      "titulo": "Escuchar el resultado",
+      "explicacion": "Pensar en el sonido y en la frase que quieres lograr, en vez de pensar en cómo se mueven los dedos, ayuda a tocar mejor.",
+      "explicacion_simple": "Piensa en cómo quieres que suene, no en tus dedos. Así sale mejor.",
+      "que_hacer": "Mientras tocas, escucha la frase y el sonido, no mires tus dedos.",
+      "tipo_de_evidencia": "Estudio experimental",
+      "limite": "Estudios con tareas cortas; los efectos pueden variar según la persona.",
+      "fuentes": [
+        {"autor": "Duke, R. A., Cash, C. D. y Allen, S. E.", "año": 2011, "titulo": "Focus of attention affects performance of motor skills in music", "revista": "Journal of Research in Music Education", "enlace": "https://doi.org/10.1177/0022429410396093"},
+        {"autor": "Jentzsch, I. y Braun, Y.", "año": 2022, "titulo": "Effects of attention focus instructions on amateur piano performance", "revista": "Psychology of Music", "enlace": "https://doi.org/10.1177/03057356221101431"}
+      ]
+    },
+    {
+      "id": "diario-y-autorregulacion",
+      "tema": "Cómo practicar",
+      "titulo": "Planificar, observarse y reflexionar",
+      "explicacion": "Los músicos que antes de practicar se ponen una meta, mientras tocan se observan y al final reflexionan, aprenden mejor. Esto se puede entrenar.",
+      "explicacion_simple": "Antes de tocar, elige una meta. Al final, piensa qué salió bien y qué falta. Así aprendes mejor.",
+      "que_hacer": "Empieza con una meta concreta y termina anotando qué salió y qué falta.",
+      "tipo_de_evidencia": "Estudio experimental",
+      "limite": "Estudios con pocos participantes, de nivel universitario.",
+      "fuentes": [
+        {"autor": "Osborne, M. S., McPherson, G. E., Miksza, P. y Evans, P.", "año": 2020, "titulo": "Using a microanalysis intervention to examine shifts in musicians' self-regulated learning", "revista": "Psychology of Music", "enlace": "https://doi.org/10.1177/0305735620915265"},
+        {"autor": "McPherson, G. E., Osborne, M. S., Evans, P. y Miksza, P.", "año": 2017, "titulo": "Applying self-regulated learning microanalysis to study musicians' practice", "revista": "Psychology of Music", "enlace": "https://doi.org/10.1177/0305735617731614"},
+        {"autor": "Miksza, P.", "año": 2013, "titulo": "Estudio sobre práctica autorregulada (referencia por completar)", "revista": "", "enlace": "", "por_verificar": true}
+      ]
+    },
+    {
+      "id": "fases-de-la-obra",
+      "tema": "Cómo practicar",
+      "titulo": "Cada fase de la obra pide algo distinto",
+      "explicacion": "Al aprender un movimiento primero entendemos qué hacer, después lo afinamos y al final sale casi solo. Una obra nueva, una en construcción y una en pulido necesitan estrategias distintas.",
+      "explicacion_simple": "Una obra nueva no se estudia igual que una que ya casi sale. Cada momento pide algo distinto.",
+      "que_hacer": "Mira en qué fase está tu obra y usa la estrategia de esa fase.",
+      "tipo_de_evidencia": "Tradición pedagógica",
+      "limite": "Es un modelo general del aprendizaje motor; la tesis sobre piano no se pudo abrir para confirmarla.",
+      "fuentes": [
+        {"autor": "Fitts, P. M. y Posner, M. I.", "año": 1967, "titulo": "Human performance", "revista": "Brooks/Cole (libro)", "enlace": ""},
+        {"autor": "Wilson, N.", "año": 2025, "titulo": "Tesis doctoral (título por verificar)", "revista": "Auburn University", "enlace": "https://etd.auburn.edu/bitstream/10415/9859/2/FINAL_July%202025_Nile%20Wilson%20Dissertation%20.pdf", "por_verificar": true}
+      ]
+    },
+    {
+      "id": "tecnica-eficiente",
+      "tema": "Técnica",
+      "titulo": "Técnica con todo el brazo",
+      "explicacion": "Una buena técnica usa el peso del brazo, la rotación del antebrazo y los músculos grandes, para que los dedos trabajen con poco esfuerzo. Así se toca con menos tensión y más control.",
+      "explicacion_simple": "Toca con todo el brazo suelto, no solo con los dedos. Así te cansas menos.",
+      "que_hacer": "En el calentamiento, deja caer el peso del brazo y suelta la muñeca entre notas.",
+      "tipo_de_evidencia": "Revisión",
+      "limite": "Revisiones y textos pedagógicos, no un experimento.",
+      "fuentes": [
+        {"autor": "James, B.", "año": 2018, "titulo": "Pianism: Performance communication and the playing technique", "revista": "Frontiers in Psychology, 9:2125", "enlace": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6231422/"},
+        {"autor": "Melo, L. B. y Gerling, C. C.", "año": 2021, "titulo": "Os sete pilares da técnica pianística", "revista": "Orfeu, 6(1)", "enlace": "https://revistas.udesc.br/index.php/orfeu/pt_BR/article/download/18567/12956/75169"},
+        {"autor": "Álvarez Lorca", "año": 2024, "titulo": "Tesis doctoral (título por verificar)", "revista": "", "enlace": "https://tesisenred.net/handle/10803/690114", "por_verificar": true}
+      ]
+    },
+    {
+      "id": "ficha-de-reconocimiento",
+      "tema": "Memoria y presentación",
+      "titulo": "Primero la visión global",
+      "explicacion": "Una pianista profesional, al aprender obras nuevas, empezó por tener una idea de la obra completa (cómo suena, su forma, su carácter) antes de trabajar los detalles.",
+      "explicacion_simple": "Antes de estudiar por partes, conoce la obra entera: cómo suena y qué se repite. Así empezó una gran pianista que estudiaron.",
+      "que_hacer": "Antes de estudiar por partes, escucha la obra, léela de corrido y marca su forma.",
+      "tipo_de_evidencia": "Estudio de casos",
+      "limite": "Estudios de una sola pianista experta.",
+      "fuentes": [
+        {"autor": "Chaffin, R., Imreh, G., Lemieux, A. F. y Chen, C.", "año": 2003, "titulo": "\"Seeing the big picture\": Piano practice as expert problem solving", "revista": "Music Perception, 20(4)", "enlace": "https://musiclab.uconn.edu/wp-content/uploads/sites/290/2013/10/Seeing-the-Big-Picture-Piano-Practice-as-Expert-Chaffin-2003.pdf"},
+        {"autor": "Chaffin, R.", "año": 2007, "titulo": "Learning Clair de Lune: Retrieval practice and expert memorization", "revista": "Music Perception, 24(4)", "enlace": "https://musiclab.uconn.edu/wp-content/uploads/sites/290/2019/03/2007-Chaffin-Debussy.pdf"}
+      ]
+    },
+    {
+      "id": "senales-de-interpretacion",
+      "tema": "Memoria y presentación",
+      "titulo": "Señales en la partitura",
+      "explicacion": "La memoria más segura se apoya en puntos de referencia de la obra: dónde empieza una sección, un cambio de armonía, un gesto expresivo. Esos puntos ayudan a no perderse y a tocar con más expresión.",
+      "explicacion_simple": "Pon marcas en la partitura, como señales en un camino. Te ayudan a no perderte y a tocar con más sentimiento.",
+      "que_hacer": "Marca en la partitura 3 a 5 señales: dónde empiezan las secciones y qué quieres expresar.",
+      "tipo_de_evidencia": "Estudio de casos",
+      "limite": "Estudio de una pianista a lo largo de varios años.",
+      "fuentes": [
+        {"autor": "Chaffin, R., Gerling, C. C. y Demos, A. P.", "año": 2024, "titulo": "How secure memorization promotes expression: A longitudinal case study of performing Chopin's Barcarolle, Op. 60", "revista": "Musicae Scientiae", "enlace": "https://doi.org/10.1177/10298649241241405"}
+      ]
+    },
+    {
+      "id": "simular-la-presentacion",
+      "tema": "Memoria y presentación",
+      "titulo": "Ensayar como si fuera el concierto",
+      "explicacion": "Los solistas se preparan tocando la obra completa como en el concierto. Una pasada grabada, sin parar y al tempo real, te muestra cómo suena de verdad.",
+      "explicacion_simple": "Grábate tocando todo sin parar, como en un concierto. Luego escúchate: así sabes cómo suena de verdad.",
+      "que_hacer": "Una vez por semana, graba una pasada completa sin detenerte.",
+      "tipo_de_evidencia": "Estudio de casos",
+      "limite": "Estudios de solistas profesionales; la grabación semanal es una aplicación de clase.",
+      "fuentes": [
+        {"autor": "Chaffin, R. y Lisboa, T.", "año": 2008, "titulo": "Practicing perfection: How concert soloists prepare for performance", "revista": "Ictus", "enlace": "https://production.wordpress.uconn.edu/musiclab/wp-content/uploads/sites/290/2013/10/Chaffin-Lisboa-ictus-2008.pdf"}
+      ]
+    },
+    {
+      "id": "pausas-y-lesiones",
+      "tema": "Salud",
+      "titulo": "Calentar y hacer pausas",
+      "explicacion": "Entre estudiantes de piano, quienes practican más horas, no calientan y no hacen pausas tienen más dolores y lesiones por tocar.",
+      "explicacion_simple": "Calienta antes de tocar y descansa un ratito. Los estudiantes que no lo hacen tienen más dolores.",
+      "que_hacer": "Calienta antes de tocar y haz una pausa de 2 a 5 minutos cada 45 minutos.",
+      "tipo_de_evidencia": "Estudio de casos",
+      "limite": "Encuesta a 363 estudiantes de conservatorio en China: muestra una asociación, no la causa. El límite de 45 minutos es una regla práctica.",
+      "fuentes": [
+        {"autor": "Zhao, L., Wang, Y. y Zhang, Z.", "año": 2024, "titulo": "Playing-related musculoskeletal disorders among Chinese conservatoire piano students: prevalence, risk factors and preventive interventions", "revista": "Frontiers in Psychology, 15:1386661", "enlace": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11513592/"},
+        {"autor": "Bruno, S., Lorusso, A. y L'Abbate, N.", "año": 2008, "titulo": "Playing-related disabling musculoskeletal disorders in young and adult classical piano students", "revista": "International Archives of Occupational and Environmental Health", "enlace": "https://doi.org/10.1007/s00420-007-0279-8"}
+      ]
+    }
+  ]
+}
